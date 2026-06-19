@@ -4,6 +4,7 @@ import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry } from "
 import { matchTeamPairFromSlug } from "./utils";
 
 const KEY = process.env.FOOTBALL_DATA_KEY;
+const inflight = new Map<string, Promise<unknown>>();
 
 async function fetchJSON<T>(endpoint: string, signal?: AbortSignal): Promise<T | null> {
   if (!KEY) return null;
@@ -18,6 +19,14 @@ async function fetchJSON<T>(endpoint: string, signal?: AbortSignal): Promise<T |
   } catch {
     return null;
   }
+}
+
+async function dedupedFetch<T>(key: string, fn: () => Promise<T>): Promise<T> {
+  const existing = inflight.get(key) as Promise<T> | undefined;
+  if (existing) return existing;
+  const promise = fn().finally(() => inflight.delete(key));
+  inflight.set(key, promise);
+  return promise;
 }
 
 function parseStatus(raw: string): Match["status"] {
@@ -105,8 +114,8 @@ export async function getFixtures(): Promise<Match[]> {
   const cached = getCached<Match[]>(cacheKey);
   if (cached) return cached;
 
-  const data = await fetchJSON<FDMatchResponse>(
-    `/competitions/${WORLD_CUP_COMPETITION_ID}/matches`
+  const data = await dedupedFetch<FDMatchResponse | null>(cacheKey, () =>
+    fetchJSON<FDMatchResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/matches`)
   );
 
   if (data?.matches) {
@@ -164,8 +173,8 @@ export async function getStandings(): Promise<GroupData[]> {
   const cached = getCached<GroupData[]>(cacheKey);
   if (cached) return cached;
 
-  const data = await fetchJSON<FDStandingsResponse>(
-    `/competitions/${WORLD_CUP_COMPETITION_ID}/standings`
+  const data = await dedupedFetch<FDStandingsResponse | null>("standings", () =>
+    fetchJSON<FDStandingsResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/standings`)
   );
 
   if (data?.standings) {
@@ -223,8 +232,8 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
   const cached = getCached<ScorerEntry[]>(cacheKey);
   if (cached) return cached;
 
-  const data = await fetchJSON<FDScorersResponse>(
-    `/competitions/${WORLD_CUP_COMPETITION_ID}/scorers`
+  const data = await dedupedFetch<FDScorersResponse | null>(cacheKey, () =>
+    fetchJSON<FDScorersResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/scorers`)
   );
 
   if (data?.scorers) {
@@ -262,7 +271,9 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
-  const data = await fetchJSON<FDMatch>(`/matches/${id}`, controller.signal);
+  const data = await dedupedFetch<FDMatch | null>(`match-${id}`, () =>
+    fetchJSON<FDMatch>(`/matches/${id}`, controller.signal)
+  );
   clearTimeout(timeout);
   if (data?.id) {
     const match = mapMatch(data);
