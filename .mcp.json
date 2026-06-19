@@ -7,6 +7,13 @@
     "sanity": {
       "type": "http",
       "url": "https://mcp.sanity.io"
+    },
+    "clustova": {
+      "command": "npx",
+      "args": ["-y", "clustova-mcp"],
+      "env": {
+        "CLUSTOVA_API_TOKEN": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI0OWI5NDA3MS00N2NiLTRhYzItYWFmYS1jMjhjYzAxZjM5YjAiLCJpYXQiOjE3ODE5MDY1NjYsImV4cCI6MjA5NzI2NjU2Nn0.VMLw5Drt8NjN_dEDY5E0IgesOqP0DHW56bGQhGfUL-0"
+      }
     }
   }
 }

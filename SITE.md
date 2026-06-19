@@ -8,9 +8,11 @@
 - **Fonts:** Space Grotesk (headlines) + DM Sans (body)
 
 ## Pages
+- **Articles** (`/articles`) — 10 in-depth World Cup 2026 articles covering results, standings, schedule, Golden Boot race, bracket predictions, USMNT, host cities, tournament format, players to watch, and upset stories. Each article has its own page at `/articles/[slug]` with SEO metadata.
 - **Fixtures** (`/`) — All World Cup 2026 matches, grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows date, team crests, group letter, score, and LIVE/HT/FT status.
 - **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
+- **Articles** (`/articles`) — Blog posts about World Cup 2026 results, standings, schedule, Golden Boot race, bracket predictions, and more. Each article has its own page with markdown-rendered content.
 - **Match Detail** (`/match/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, and local time display. URLs use descriptive slugs (e.g., `/match/germany-vs-brazil-123`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO.
 
 ## API Routes
@@ -42,6 +44,7 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 20, 2026: Added Articles section with 10 full-length blog posts — World Cup 2026 Results Today, Group Standings, Schedule, Golden Boot Race, Bracket Predictions, USMNT Guide, Host Cities, Format Explained, Players to Watch, and Upset Stories. Each article has its own page at `/articles/[slug]` with SEO metadata. Articles link added to nav.
 - June 20, 2026: Removed elapsed match minute display (e.g., "34'") — live matches now simply show "LIVE" since the minute calculation was unreliable due to kickoff time differences
 - June 20, 2026: Site is now fully mobile responsive — all pages adapt to phone screens with tighter spacing, truncated text, hidden secondary columns, and better touch targets
 - June 20, 2026: Match detail page URLs are now SEO-friendly (e.g., `/match/germany-vs-brazil-123` instead of `/match/123`)
@@ -81,3 +84,16 @@ The site is fully responsive and works great on phones:
 ### Environment Variables
 Set these in Cloudflare dashboard → your project → Settings → Environment Variables:
 - `FOOTBALL_DATA_KEY` — Your football-data.org API key
+
+## Recent Changes
+- **June 20, 2026:** Added full article body content for all 10 articles in `lib/articles.ts`:
+  - World Cup 2026 Results — full daily recap guide
+  - Group Standings — how the 12-group format works
+  - Schedule — dates, timezones, broadcast info
+  - Golden Boot — top scorers race and favorites
+  - Bracket & Predictions — expanded knockout format analysis
+  - USMNT — complete team preview for the home World Cup
+  - Host Cities & Stadiums — 16-venue fan guide
+  - 48-Team Format — groups and knockouts explained
+  - Players to Watch — stars lighting up the tournament
+  - Biggest Upsets — underdog stories and breakout moments

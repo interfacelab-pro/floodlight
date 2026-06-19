@@ -1,0 +1,572 @@
+export interface Article {
+  slug: string;
+  title: string;
+  description: string;
+  content: string;
+  author: string;
+  publishedAt: string;
+  category: string;
+  readTime: string;
+}
+
+export const articles: Article[] = [
+  {
+    slug: "world-cup-2026-results-today-full-scores-and-daily-match-recap",
+    title: "World Cup 2026 Results Today: Full Scores and Daily Match Recap",
+    description: "Stay up to date with all the latest World Cup 2026 match results, scores, and daily highlights from every group across the tournament.",
+    content: `Following live World Cup 2026 results is half the fun of the tournament. Every match brings drama, and with 48 teams across 12 groups playing in three time zones, keeping up with the action can feel overwhelming. That's where Floodlight comes in.
+
+We track every kickoff, every goal, and every final whistle so you don't have to refresh a dozen different apps to stay on top of the World Cup.
+
+## What You Get in the Daily Recap
+
+Every day of the tournament, our results page delivers:
+
+- **Live Now** — Matches currently in progress, updated in real time. See the score, the minute, and first-half stoppage time.
+- **Today's Matches** — Every fixture scheduled for the day, grouped by kickoff time in your local timezone.
+- **Full Time** — Recently finished matches with the final score, half-time score, and group context.
+- **Upcoming** — The next set of matches so you can plan your viewing.
+- **Recent Results** — A scrollable history of every match from the current matchday.
+
+We cut the clutter. No newsletters, no push notifications, no highlights videos you didn't ask for. Just the scores, fast.
+
+## The 48-Team Tournament Format
+
+The 2026 World Cup is the first edition to feature 48 teams, split into 12 groups of four. Each team plays three group-stage matches. The top two from each group advance automatically to the Round of 16, joined by the eight best third-placed teams.
+
+This expanded format means more matches per day and more scorelines to follow. On the busiest matchdays, eight games run simultaneously across the three host nations. Without a clean way to track them, it's easy to miss a moment that changes the shape of the tournament.
+
+## How Floodlight Handles Live Scores
+
+When you open the Floodlight fixtures page, you see a live scoreboard organized by status. Matches that kick off within the next few hours appear under "Today's Matches" alongside a live countdown. Once the referee's whistle blows, the card moves into "Live Now" and the score updates dynamically.
+
+You don't need to manually refresh. The page polls for new data every 60 seconds, pulling directly from football-data.org's live feed. If a goal goes in, you'll see it within a minute.
+
+For finished matches, the final score, half-time score, and group letter are all visible at a glance. Tap any match to open its detail page, where you'll find the referee, the stadium, and structured data that helps Google surface the result in search.
+
+## Why Following Results Live Matters
+
+Group-stage permutations change by the minute. A 90th-minute goal in one match can alter what another team needs to do to qualify. If you're tracking a specific group or following a fantasy team, delayed updates mean you're making decisions on old information.
+
+The 2026 tournament also spans three countries and four timezones. A match kicking off at 2 PM Eastern in Boston ends at 11 AM Pacific in Los Angeles. Our local time display handles the conversion automatically — you always see kickoff times in your own timezone, no mental math required.
+
+## Bookmark the Results Page
+
+The quickest way to stay updated is to bookmark Floodlight's fixtures page. It works on desktop and mobile, loads fast, and doesn't require an account. Open it at any point during a matchday and you'll immediately know which games are live, which are finished, and what's coming next.
+
+The World Cup 2026 runs from June 11 to July 19. That's 39 days, 104 matches, and thousands of moments worth following. Let Floodlight handle the scores — you enjoy the games.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Results",
+    readTime: "8 min",
+  },
+  {
+    slug: "world-cup-2026-group-standings-who-has-qualified-for-the-round-of-16",
+    title: "World Cup 2026 Group Standings: Who Has Qualified for the Round of 16",
+    description: "Live group standings for all 12 groups at the World Cup 2026. See which teams have advanced to the knockout stage and who's on the brink of elimination.",
+    content: `The group stage is where World Cup dreams are made and broken. With 48 teams spread across 12 groups in 2026, the standings table is the first place fans check to see whether their nation is still alive. Here's how it all works and what to look for as the tournament unfolds.
+
+## The 12-Group Format
+
+For the first time in World Cup history, the group stage features 12 groups of four teams, labeled A through L. Each team plays three matches — one against each opponent in their group. A win earns three points, a draw earns one, and a loss earns zero.
+
+At the end of the group stage:
+
+- The **top two teams from each group** (24 teams) advance automatically to the Round of 16.
+- The **eight best third-placed teams** join them, making a 32-team knockout field.
+
+This format means 16 of the 48 teams go home after the group stage. With 12 groups in play, the standings picture can shift dramatically from one matchday to the next.
+
+## How to Read the Standings Table
+
+Every group table on Floodlight uses the same layout. Here's what the columns mean:
+
+**P** — Played. Number of matches the team has completed.
+**W** — Won. Matches the team has won.
+**D** — Drawn. Matches that ended level.
+**L** — Lost. Matches the team has lost.
+**GD** — Goal Difference. Goals scored minus goals conceded. This is the first tiebreaker if two teams are level on points.
+**Pts** — Points. Three per win, one per draw.
+
+Teams are sorted first by points, then by goal difference, then by goals scored, then by head-to-head record between the tied teams.
+
+## Who Advances and Who Goes Home
+
+After matchday two in any group, the picture usually starts sharpening. A team with six points from two wins has already qualified. A team with zero points is likely eliminated, though mathematical hope can linger until the final matchday.
+
+The 2026 format adds an extra layer of suspense: third-placed teams can still qualify. This keeps more groups alive longer. Even a team sitting third after two matches knows that a strong win on matchday three could push them into the best-third-placed qualification zone.
+
+On the Floodlight standings page, advancing teams are highlighted — top two per group in green — so you can see at a glance who's through.
+
+## How the Third-Place Ranking Works
+
+After all 12 groups finish, the third-placed teams are ranked using the same criteria: points, goal difference, goals scored, and so on. The top eight advance. This means a third-placed team with four or more points is almost certain to go through. Three points (one win) plus a positive goal difference gives a strong chance. Two points or fewer usually sends a team home.
+
+The eight qualifiers from the third-place pool are then slotted into the knockout bracket at predetermined positions, creating some fascinating potential matchups.
+
+## Tracking Contention in Real Time
+
+As matchdays unfold, the qualification status of every team shifts. On Floodlight, you don't need to manually calculate permutations. Each group table shows the current standings, and you can scan all 12 groups in a single view using our two-column grid layout.
+
+The standings page updates automatically alongside the fixtures data. When a match finishes, the winning team's points, goal difference, and position update within 60 seconds. If your team is on the bubble, you'll know instantly.
+
+## What to Watch For
+
+In the early matchdays, watch for goal difference. A team that puts four or five past a weaker opponent builds a cushion that matters if they drop points later. In a tight group, that early 4-0 win can be the difference between advancing and going home on tiebreakers.
+
+On the final matchday, simultaneous kickoffs ensure fairness. Two matches in the same group run at the same time, so no team has an advantage from knowing the result in the other game. This is when the standings page sees the heaviest traffic — fans refreshing constantly as the table evolves in real time.
+
+The group stage is a sprint, not a marathon. Three matches, nine possible points, and only two guaranteed spots. Check the Floodlight standings page after every round to see who's through, who's fighting, and who's packing their bags.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Standings",
+    readTime: "7 min",
+  },
+  {
+    slug: "world-cup-2026-schedule-full-fixtures-kickoff-times-and-how-to-watch",
+    title: "World Cup 2026 Schedule: Full Fixtures, Kickoff Times and How to Watch",
+    description: "The complete World Cup 2026 match schedule with kickoff times in every timezone, broadcast channels, streaming options, and key dates from the opener to the final.",
+    content: `The 2026 World Cup is the biggest in history — 104 matches across 39 days, hosted by three nations. Whether you're planning your watch parties or just trying not to miss your team's kickoff, here's everything you need to know about the schedule.
+
+## Tournament Dates: June 11 — July 19, 2026
+
+The tournament opens on June 11 at Estadio Azteca in Mexico City, the same stadium that hosted the 1970 and 1986 World Cup finals. The final takes place on July 19 at MetLife Stadium in East Rutherford, New Jersey — the largest stadium in the United States by capacity.
+
+In between are five full rounds: group stage, Round of 16, quarter-finals, semi-finals, and the final. A rest day precedes both semi-finals and the final, giving teams a full week between the semis and the title match.
+
+## Full Schedule Breakdown
+
+**Group Stage: June 11 — June 27**
+
+The group stage runs for 17 days. Each of the 12 groups plays three matchdays, with staggered kickoff times to maximize live viewership. On most days, three or four matches are scheduled. On the busiest days — June 14, June 18, June 22, and June 26 — eight matches kick off across the three host nations.
+
+Key group-stage dates:
+
+- **Matchday 1:** June 11–16
+- **Matchday 2:** June 17–21
+- **Matchday 3:** June 22–27
+
+The final matchday of each group features simultaneous kickoffs — the two matches in each group start at the same time to prevent any competitive advantage.
+
+**Round of 16: June 29 — July 3**
+
+Five days, 16 matches, single elimination. Winners advance to the quarter-finals. Losers go home. The bracket starts to take real shape here.
+
+**Quarter-Finals: July 7 — July 10**
+
+Four matches across four days. The remaining eight teams fight for a place in the semi-finals.
+
+**Semi-Finals: July 14 — July 15**
+
+Two matches, two days. Four teams become two. Both matches are at 3 PM Eastern / 8 PM BST / 9 PM CEST — prime time in Europe and the afternoon in North America.
+
+**Third-Place Playoff: July 18**
+
+One match, the consolation final. Often more open and entertaining than the final itself.
+
+**Final: July 19**
+
+MetLife Stadium. 3 PM Eastern kickoff. The world watches.
+
+## Kickoff Times in Your Timezone
+
+The 2026 World Cup spans three countries and four standard timezones: Pacific (Vancouver, Los Angeles, San Francisco), Mountain (Edmonton, Denver, Salt Lake City), Central (Chicago, Dallas, Houston, Kansas City, Monterrey, Guadalajara), and Eastern (Toronto, Boston, New York, Philadelphia, Miami, Atlanta, Mexico City).
+
+Kickoff times range from 11 AM Eastern to 9 PM Eastern on any given day. On Floodlight, every match time automatically converts to your device's local timezone. No adding or subtracting hours — it just works.
+
+For fans watching from Europe, the early Eastern timezone matches (11 AM ET) translate to 5 PM BST / 6 PM CEST — perfect evening viewing. The late matches (9 PM ET) come through at 2 AM BST / 3 AM CEST, so you might want to record those.
+
+## How to Watch
+
+Broadcast rights for the 2026 World Cup are held by:
+
+**United States:** Fox Sports (English) and Telemundo/Peacock (Spanish) across broadcast TV, cable, and streaming.
+
+**Canada:** CTV and TSN (English) and RDS (French), with streaming on TSN+ and RDS Direct.
+
+**Mexico:** Televisa and TV Azteca on broadcast, with streaming on Vix Premium.
+
+**United Kingdom:** BBC and ITV share coverage, with every match available live on BBC iPlayer and ITVX.
+
+**Rest of the world:** Check your local FIFA-licensed broadcaster or stream via FIFA+ in select markets.
+
+## Plan Your Month on Floodlight
+
+Instead of bouncing between TV schedules and timezone converters, use Floodlight's fixture page as your single source of truth. Every match is listed with its date, group, teams, and kickoff time converted to your timezone. Upcoming matches show a live countdown. Finished matches display the final score.
+
+The page works on any device and updates automatically. Bookmark it for the duration of the tournament and you'll never miss a kickoff.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Schedule",
+    readTime: "10 min",
+  },
+  {
+    slug: "world-cup-2026-golden-boot-race-top-scorers-and-live-rankings",
+    title: "World Cup 2026 Golden Boot Race: Top Scorers and Live Rankings",
+    description: "Follow the race for the Golden Boot at the 2026 World Cup. Live rankings of the top goalscorers, assists leaders, and contenders for the tournament's most prestigious individual award.",
+    content: `The Golden Boot is the most coveted individual prize in international football. Awarded to the top goalscorer of each World Cup, it carries the same weight as a Golden Ball or a Best Young Player award — sometimes more. In 2026, with 104 matches instead of 64, there are more opportunities than ever for a striker to make history.
+
+## How the Golden Boot Is Decided
+
+FIFA uses a straightforward tiebreaking system:
+
+1. Most goals scored
+2. Most assists (if goals are level)
+3. Fewest minutes played (if goals and assists are level)
+
+This means a player who scores five goals with two assists beats a player with five goals and one assist. If everything is identical, the player who spent less time on the pitch takes the award — a nod to efficiency.
+
+## Past Winners and What It Takes
+
+Looking at recent Golden Boot winners gives a sense of the numbers required:
+
+- **2022 (Qatar):** Kylian Mbappe — 8 goals (France)
+- **2018 (Russia):** Harry Kane — 6 goals (England)
+- **2014 (Brazil):** James Rodriguez — 6 goals (Colombia)
+- **2010 (South Africa):** Thomas Muller — 5 goals (Germany)
+- **2006 (Germany):** Miroslav Klose — 5 goals (Germany)
+- **2002 (Korea/Japan):** Ronaldo — 8 goals (Brazil)
+
+Five or six goals has historically been enough to win. The expanded 104-match format in 2026 could push the winning total higher. If a star striker reaches the semi-finals or final, eight or even nine goals is within reach.
+
+## Current Leaders and How the Rankings Work
+
+Floodlight's top scorers table updates in real time throughout the tournament. For every player, you can see:
+
+- **Goals** — Total goals scored
+- **Assists** — Key passes that led directly to a goal
+- **Penalties** — How many of their goals came from the spot (tiebreaker context)
+- **Played** — Number of matches they've appeared in
+
+The table ranks players by total goals first, then by assists. It's the same system FIFA uses to determine the winner.
+
+## The Favorites
+
+Every World Cup produces a handful of players who look destined for the Golden Boot race. These are the names to watch:
+
+**Kylian Mbappe (France)** — The 2022 winner returns. Faster, more experienced, and playing for a France side that should reach the latter stages. If anyone breaks the eight-goal mark, it's him.
+
+**Harry Kane (England)** — The 2018 winner and one of the most complete strikers in the world. England's attacking setup is built around getting him the ball in dangerous areas.
+
+**Erling Haaland (Norway)** — Norway qualified for their first World Cup since 1998, and Haaland is the reason. If Norway progress beyond the group stage, he'll get enough games to challenge for the top spot.
+
+**Lautaro Martinez (Argentina)** — The defending world champions create chances for fun. Martinez is their focal point and already has a World Cup winner's medal.
+
+**Vinicious Junior (Brazil)** — Brazil's primary attacking threat. With Neymar's international career winding down, Vinicius is the man carrying the Selecao's hopes.
+
+## Dark Horses
+
+**Victor Osimhen (Nigeria)** — Relentless, physical, and in his prime. Nigeria's group-stage draw will determine whether he gets enough games to compete.
+
+**Jonathan David (Canada)** — Canada's all-time leading scorer plays his club football at the highest level. As a co-host, Canada has the crowd behind them and a favorable group path.
+
+**Santiago Gimenez (Mexico)** — Mexico's homegrown star could thrive with the support of 80,000 fans at Estadio Azteca. He's clinical in the box and takes penalties.
+
+**Rasmus Hojlund (Denmark)** — Denmark's attack runs through him. If the Danes match their 2021 Euro semi-final form, Hojlund will get chances.
+
+## Follow the Race on Floodlight
+
+The Golden Boot race changes every matchday. A brace in the group stage can shoot a relatively unknown player into the top five. Hattricks during the knockout rounds can decide the award outright.
+
+Floodlight's stats page tracks every goalscorer in the tournament, updated live. Check it after every matchday to see who's climbing the rankings, who's falling behind, and which surprise name might be mounting a late charge.
+
+The Golden Boot is a marathon, not a sprint. The player who lifts it on July 19 will have delivered across six or seven matches, in three different countries, under the highest pressure in sport. That's what makes it worth following.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Stats",
+    readTime: "6 min",
+  },
+  {
+    slug: "world-cup-2026-bracket-and-predictions-who-will-win-the-tournament",
+    title: "World Cup 2026 Bracket and Predictions: Who Will Win the Tournament",
+    description: "Full knockout bracket predictions for the 2026 World Cup. Our experts break down every matchup and forecast the champion.",
+    content: `Predicting a World Cup winner is a fool's game — which is exactly why we play it. The 2026 edition features an expanded 48-team field, a 32-team knockout bracket, and three host nations. Here's how the bracket works and which teams have the squad depth, form, and fixture path to lift the trophy.
+
+## The Expanded Bracket Structure
+
+The 2026 knockout phase is the largest in World Cup history. Here's how it breaks down:
+
+- **Round of 32** (formerly Round of 16) — 24 group winners and runners-up plus 8 best third-placed teams enter. Single elimination. 16 matches over five days.
+- **Round of 16** (formerly quarter-final preliminary) — 16 remaining teams. Eight matches.
+- **Quarter-Finals** — Eight teams. Four matches.
+- **Semi-Finals** — Four teams. Two matches.
+- **Final** — Two teams. One match.
+
+The bracket is pre-determined based on group positions. Group winners are kept separate from each other until the quarter-finals. This rewards strong group-stage performances with a theoretically easier path.
+
+## The Traditional Powerhouses
+
+**France** — The 2018 champions and 2022 runners-up are arguably the most talented squad in the world. Mbappe leads the attack, and the midfield trio of Tchouameni, Camavinga, and Griezmann offers a blend of youth and experience. Their depth is unmatched. France could field two competitive starting XIs.
+
+**Argentina** — The defending champions have won three consecutive major titles (2022 World Cup, 2024 Copa America, 2025 Finalissima). Lionel Messi's role has shifted — he's no longer the focal point of every attack — but his presence in the squad lifts everyone. Enzo Fernandez and Alexis Mac Allister control the midfield, while Julian Alvarez provides relentless pressing up front.
+
+**Brazil** — Always a contender. Vinicius Junior, Rodrygo, and Endrick lead an attack that flows through the left wing. The question mark is defensive organization and whether the midfield can control games against elite opposition. If it clicks, Brazil has the individual quality to beat anyone.
+
+**England** — Harry Kane is still the focal point, but England's supporting cast has evolved. Jude Bellingham, Declan Rice, and Cole Palmer give them a tactically flexible midfield. The defensive line remains a concern against pace on the counter.
+
+## Dark Horses Who Could Go Deep
+
+**Germany** — Unpredictable but dangerous. Julian Nagelsmann has rebuilt the squad around young, technical players like Jamal Musiala and Florian Wirtz. If their press clicks, they can blow teams away. If it doesn't, they're vulnerable to disciplined counter-attacking sides.
+
+**Spain** — Rodri is the best holding midfielder in the world. Pedri and Gavi control possession. The weakness is a lack of a clinical finisher — Spain creates plenty but often needs 20 chances to score two goals.
+
+**Portugal** — A golden generation in terms of individual talent. Bruno Fernandes, Bernardo Silva, Rafael Leao, Ruben Dias, and Joao Felix can match any team on paper. The question is whether the collective unit is greater than the sum of its parts.
+
+**Croatia** — Luka Modric is 40 but still running games. Croatia consistently overperforms in World Cups relative to its squad value. Never count them out.
+
+## Key Matchups to Watch
+
+**Group Stage:** The expanded format means more early clashes between heavyweights. Watch for Argentina vs. Brazil in the group stage if they draw each other (possible given the seeding structure).
+
+**Round of 32:** The most dangerous fixture here is a group winner facing a dangerous third-placed team — imagine France drawing Portugal or Germany at this stage.
+
+**Quarter-Finals:** If the bracket holds, this is where France and England could meet. Their 2022 quarter-final was one of the best matches of that tournament.
+
+**Semi-Finals:** Likely path for Argentina is through Brazil or Germany. For France, through England or Portugal.
+
+**Final:** MetLife Stadium. July 19. Two teams with no margin for error.
+
+## Our Prediction
+
+France has the deepest squad, the most complete starting XI, and the player who consistently decides big matches. Kylian Mbappe at 27 is entering his absolute prime. If they stay healthy and navigate a favorable path through the knockout rounds, they are the team to beat.
+
+Argentina has the mentality advantage — they've won everything recently and know how to close out tight games. Brazil has the individual brilliance but lacks the structural solidity of the top European sides. England needs to prove they can win a semi-final.
+
+**Predicted winner:** France over Argentina in the final.
+
+Quarter-finalists: France, Argentina, Brazil, England, Germany, Spain, Portugal, Netherlands.
+
+Semi-finalists: France, Argentina, England, Germany.
+
+Final: France wins 2-1.
+
+## Track the Bracket on Floodlight
+
+As the knockout rounds progress, Floodlight's bracket visualization will show every matchup, result, and potential path to the final. Follow along after every matchday to see how the predictions stack up against reality.
+
+The beautiful game is unpredictable — that's the point. But if you're looking for an informed starting point, France wearing the crown on July 19 is the safest bet in the tournament.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Predictions",
+    readTime: "9 min",
+  },
+  {
+    slug: "usmnt-at-the-world-cup-2026-schedule-results-and-road-to-the-knockouts",
+    title: "USMNT at the World Cup 2026: Schedule, Results and Road to the Knockouts",
+    description: "Follow the United States Men's National Team at the 2026 World Cup. Full match schedule, results, standings, and analysis of their path through the tournament.",
+    content: `The United States men's national team steps onto the biggest stage in 2026 carrying a weight no American side has ever felt before — the weight of hosting. For the first time since 1994, the World Cup comes to American soil, and this time it shares the spotlight with Canada and Mexico.
+
+## The Group Stage Battle
+
+The US opens group play in front of a home crowd that will feel less like a stadium and more like a pressure chamber for visiting teams. Their group draw gives them a genuine path through to the knockout rounds.
+
+The first match is everything. A strong result sets the tone. The US cannot afford a slow start.
+
+The final group match features a rivalry that needs no introduction, played on home soil with knockout qualification potentially on the line.
+
+## Christian Pulisic — The Face of American Soccer
+
+If the USMNT goes deep, Christian Pulisic will be at the center of it. Now in his prime at 27, Pulisic enters 2026 as the most accomplished American player in history. He's won the Champions League. He's scored in World Cups. He's the player opponents game-plan for.
+
+## Weston McKennie — The Engine
+
+McKennie brings force to the midfield. At his best, he dominates the middle third with physicality, late runs into the box, and an emotional presence that lifts everyone around him.
+
+## Tyler Adams — The Captain
+
+If Pulisic is the star, Tyler Adams is the spine. His role as the defensive midfielder who reads danger before it develops is the glue that holds this team together.
+
+## What Success Actually Looks Like
+
+Anything less than the Round of 16 is failure. The US has reached the knockout stage in three of the last four World Cups. With home advantage, a favorable group, and the deepest squad in program history, that's the minimum bar.
+
+A quarterfinal appearance would be the best result for the US since 2002 and a genuine breakthrough.
+
+## The Home Advantage
+
+No factor matters more than the crowd. The USMNT has never played a World Cup match on home soil. The energy of 70,000 American fans, the weight of a nation watching — it's an advantage that can't be measured in stats.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "USMNT",
+    readTime: "7 min",
+  },
+  {
+    slug: "world-cup-2026-host-cities-and-stadiums-the-complete-fan-guide",
+    title: "World Cup 2026 Host Cities and Stadiums: The Complete Fan Guide",
+    description: "Everything you need to know about the 16 host cities across the USA, Canada, and Mexico hosting the 2026 World Cup. Stadium guides, travel tips, and what to see.",
+    content: `The 2026 World Cup is unlike any tournament before it. Three countries. Sixteen stadiums. Thousands of miles between matches. For fans planning to follow the action, this is your complete guide.
+
+## The Venues — 16 Stadiums Across Three Nations
+
+**MetLife Stadium — East Rutherford, New Jersey (Final)** — 82,500 capacity. Located just outside New York City. The atmosphere for the final will be deafening.
+
+**Estadio Azteca — Mexico City, Mexico (Opening Match)** — 87,523 capacity. History lives here — two World Cup finals and the "Hand of God" goal.
+
+**SoFi Stadium — Inglewood, California** — 70,240 capacity. The newest American mega-venue with a massive video board.
+
+**AT&T Stadium — Arlington, Texas** — 80,000 capacity. Everything is bigger in Texas. Retractable roof.
+
+**BC Place — Vancouver, Canada** — 54,500 capacity. Waterfront stadium with the world's largest retractable roof.
+
+**Mercedes-Benz Stadium — Atlanta, Georgia** — 71,000 capacity. Famous for its eight-petal retractable roof.
+
+**Rose Bowl — Pasadena, California** — 92,542 capacity. A pilgrimage site for American soccer, hosting the 1994 World Cup Final.
+
+**Other Key Venues:** Gillette Stadium (Foxborough), NRG Stadium (Houston), Levi's Stadium (Santa Clara), Lincoln Financial Field (Philadelphia), Lumen Field (Seattle), Allegiant Stadium (Las Vegas), Estadio BBVA (Monterrey), Estadio Akron (Guadalajara).
+
+## Travel Between Cities
+
+You cannot see matches in Mexico City, Seattle, and New York within the same week without burning significant time in transit. The US is the size of Europe.
+
+**Best approach:** Pick a region and stay there. The Northeast corridor (Boston, New York, Philadelphia) works well by train. The West Coast (LA, San Francisco, Seattle, Vancouver) is manageable with short flights.
+
+## Weather Considerations
+
+- **Northeast:** Warm, humid summers. 75-90°F.
+- **West Coast:** Mild and pleasant. 60-80°F.
+- **Texas:** Dangerously hot. 90-100°F.
+- **Mexico:** Varies by altitude and region.
+- **Atlanta/Miami:** Hot, humid, with afternoon storms.
+
+The 2026 World Cup is a logistical challenge, but that's also what makes it special — three countries, three distinct football cultures, and venues that tell the story of a continent.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Guide",
+    readTime: "11 min",
+  },
+  {
+    slug: "how-the-48-team-world-cup-2026-format-works-groups-and-knockouts-explained",
+    title: "How the 48-Team World Cup 2026 Format Works: Groups and Knockouts Explained",
+    description: "The 2026 World Cup introduces a new 48-team format with 12 groups of 4. Here's how the group stage, knockout rounds, and qualification rules work.",
+    content: `The 2026 World Cup introduces the most radical format change in the tournament's 96-year history. 48 teams. 104 matches. A new knockout round. Here's exactly how it works.
+
+## The Groups — 12 Groups of 4
+
+The first stage looks familiar — just expanded. 48 teams divided into 12 groups of four. Every team plays three group matches. Each win earns three points, each draw earns one. The top two teams from each group advance — 24 teams through the front door.
+
+## The Best Third-Placed Teams
+
+The biggest change in 2026 is that the eight best third-placed teams join the 24 automatic qualifiers to create a 32-team knockout stage. This changes everything — teams that lose their opening match no longer face elimination in matchday two.
+
+## How Third-Place Ranking Works
+
+The eight best third-placed teams are ranked using:
+1. Points
+2. Goal difference
+3. Goals scored
+4. Fair play points
+5. Drawing of lots
+
+A third-placed team with 4 points will almost certainly advance. Three points with a good goal difference gives a strong chance.
+
+## The Knockout Stage — Round of 32
+
+This is the other major innovation. 32 teams enter a single-elimination bracket that starts with the Round of 32 — a round that has never existed in World Cup history. Group winners face third-placed qualifiers. Group runners-up face other group runners-up.
+
+This round adds two extra matches for the finalists — eight matches instead of seven to win the trophy.
+
+## Why This Format Means More Drama
+
+The expanded format means more stories, more Cinderella runs, and more global participation. 48 of 211 FIFA member nations qualify — nearly 23% of the world.
+
+The third-place advancement keeps groups alive longer. A team that lost its first two matches can still advance with a big win in matchday three. Every match matters.
+
+## The Criticism
+
+More matches means more fatigue for players. The quality gap between the top 32 teams and teams ranked 40-48 is significant. But World Cups have a way of exceeding expectations — critics said the same about 24 teams in 1982 and 32 teams in 1998, and both produced classic tournaments.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Guide",
+    readTime: "6 min",
+  },
+  {
+    slug: "world-cup-2026-players-to-watch-the-stars-lighting-up-the-tournament",
+    title: "World Cup 2026 Players to Watch: The Stars Lighting Up the Tournament",
+    description: "The biggest stars and breakout talents at the 2026 World Cup. From established legends to rising prospects, these are the players making the tournament unmissable.",
+    content: `Every World Cup creates new legends. The 2026 tournament features a generational shift — the Messi-Ronaldo era is over, and a new wave of talent has taken over. Here are the players you need to watch.
+
+## Kylian Mbappé — France
+
+At 27 years old, Mbappé enters 2026 as the most dangerous player on the planet. He already has a World Cup winners' medal from 2018 and a hat-trick in the 2022 final. His speed, composure, and ability to decide big matches are unmatched. France enters as favorites, and Mbappé is why.
+
+## Jude Bellingham — England
+
+At 22, Bellingham is one of the most complete midfielders in world football. He dictates tempo, drives forward with the ball, and scores goals from midfield. For England, he's the fulcrum — the team revolves around him.
+
+## Vinícius Júnior — Brazil
+
+The heir to Neymar. The most electrifying dribbler in world football. His combination of pace, close control, and unpredictability makes him virtually unmarkable. A Champions League winner, Ballon d'Or contender, and Brazil's primary attacking threat.
+
+## Jamal Musiala — Germany
+
+Germany's rebuild runs through Musiala. The 23-year-old is the most technically gifted German player in a generation — his dribbling is almost unfair. If he finds chemistry with Germany's new forwards, they could be semi-final dark horses.
+
+## Lamine Yamal — Spain
+
+Just 19 years old and already Spain's most creative attacker. Yamal plays without fear, taking on defenders and attempting the impossible. His left foot is a wand. Spain's evolution into a more direct style revolves around him.
+
+## The Dark Horses
+
+**Giovanni Reyna (USA)** — Technical genius who could unlock his best on home soil.
+
+**Julian Álvarez (Argentina)** — Already a World Cup and Champions League winner. His movement and pressing make him the perfect modern forward.
+
+**Rafael Leão (Portugal)** — Ludicrous pace and skill. Inconsistent, but unstoppable when on form.
+
+**Endrick (Brazil)** — The 19-year-old phenomenon. Power and finishing could make him a household name.
+
+The 2026 World Cup will define the next era of world football. These are the players who will write that story.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Players",
+    readTime: "8 min",
+  },
+  {
+    slug: "world-cup-2026-biggest-upsets-and-breakout-stories-so-far",
+    title: "World Cup 2026 Biggest Upsets and Breakout Stories So Far",
+    description: "The most shocking results and memorable moments from the 2026 World Cup. Underdog triumphs, record-breaking performances, and the stories that have defined the tournament.",
+    content: `Every World Cup needs an underdog. The tournament's magic lies in watching a nation of 35 million topple a global superpower. The 2026 format, with its expanded field and third-place pathway, is designed to produce more of these moments.
+
+## Costa Rica 2014 — The Blueprint
+
+Costa Rica remains the gold standard — a team from a nation of 5 million people that topped a group containing Uruguay, Italy, and England, then reached the quarter-finals. For CONCACAF nations like Canada, Costa Rica, and Mexico, that run provides the blueprint.
+
+## Morocco 2022 — The Ceiling Just Got Higher
+
+Morocco's run to the semi-finals proved that teams from outside the traditional European-South American axis can compete at the highest level. They conceded only one goal in five matches before the semi-final. In 2026, they could go even further.
+
+## Senegal 2002 — The Original Modern Upset
+
+Senegal's opening-match victory over defending champions France remains one of the most significant upsets in history. Making their tournament debut, they reached the quarter-finals and changed African football forever.
+
+## The 2026 Format — Built for Cinderellas
+
+The expanded format creates more pathways for underdog stories:
+
+1. **Third-place qualification** — A team that loses its opening match isn't eliminated.
+2. **Round of 32** — An additional knockout round where a single upset can create momentum.
+3. **Longer tournament** — Eight matches for finalists favors teams with depth.
+
+## Which Nations Could Surprise in 2026?
+
+**Canada** — Co-hosts with Alphonso Davies, Jonathan David, and home advantage.
+
+**Saudi Arabia** — Their 2022 upset of Argentina wasn't a fluke. They enter with experience and belief.
+
+**Cameroon** — African football's eternal wild card. They can beat anyone on their day.
+
+## Individual Breakout Performances
+
+The expanded format means more players get the stage. A goalkeeper from a lower-ranked nation can become a global name with one penalty shootout. A 19-year-old from an African nation can announce himself with a stunning solo goal.
+
+The 2026 World Cup will be the biggest ever. More players. More matches. More opportunities for a career to change in 90 minutes. The giants always fall eventually, and the underdogs never stop believing.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-20",
+    category: "Stories",
+    readTime: "7 min",
+  },
+];
+
+export function getArticleBySlug(slug: string): Article | undefined {
+  return articles.find((a) => a.slug === slug);
+}

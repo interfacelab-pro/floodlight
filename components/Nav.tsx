@@ -8,6 +8,7 @@ const links = [
   { href: "/", label: "Matches" },
   { href: "/standings", label: "Standings" },
   { href: "/stats", label: "Stats" },
+  { href: "/articles", label: "Articles" },
 ];
 
 export default function Nav() {
