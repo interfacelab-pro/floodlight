@@ -111,13 +111,13 @@ export default async function MatchPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(matchJsonLd(match)) }}
       />
-      <div className="mx-auto max-w-4xl px-4 py-6">
+      <div className="mx-auto max-w-4xl px-3 py-4 sm:px-4 sm:py-6">
         <div className="mx-auto max-w-xl overflow-hidden rounded-lg border border-stone-200 bg-white">
           {/* Header */}
-          <div className="relative border-b border-stone-100 bg-stone-50 px-5 py-3 text-center text-xs font-semibold uppercase tracking-widest text-stone-400">
+          <div className="relative border-b border-stone-100 bg-stone-50 px-4 py-2.5 text-center text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:px-5 sm:py-3 sm:text-xs">
             <Link
               href="/"
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-sm text-stone-400 hover:text-stone-700 transition-colors"
+              className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400 hover:text-stone-700 transition-colors sm:left-4"
             >
               &larr;
             </Link>
@@ -126,35 +126,35 @@ export default async function MatchPage({
           </div>
 
           {/* Scoreboard */}
-          <div className="px-5 py-8">
-            <div className="flex items-center justify-center gap-4">
+          <div className="px-3 py-4 sm:px-5 sm:py-8">
+            <div className="flex items-center justify-center gap-1 sm:gap-4">
               {/* Home team */}
-              <div className="flex flex-1 flex-col items-center gap-3">
+              <div className="flex flex-1 flex-col items-center gap-1 sm:gap-3">
                 {match.homeTeam.crest && (
                   <img
                     src={match.homeTeam.crest}
                     alt={`${match.homeTeam.name} crest`}
-                    className="h-14 w-14 object-contain"
+                    className="h-8 w-8 object-contain sm:h-14 sm:w-14"
                   />
                 )}
-                <span className="text-center text-sm font-bold text-stone-800 leading-tight">
+                <span className="max-w-[90px] truncate text-center text-[10px] font-bold text-stone-800 leading-tight sm:max-w-none sm:text-sm">
                   {match.homeTeam.name}
                 </span>
               </div>
 
               {/* Score / vs */}
-              <div className="flex flex-col items-center gap-2">
+              <div className="flex flex-col items-center gap-1 sm:gap-2">
                 {hasScore ? (
-                  <div className="text-5xl font-black tracking-tight text-stone-900 tabular-nums">
+                  <div className="text-2xl font-black tracking-tight text-stone-900 tabular-nums sm:text-5xl">
                     <span>{match.homeScore}</span>
-                    <span className="mx-2 text-stone-300">&ndash;</span>
+                    <span className="mx-0.5 text-stone-300 sm:mx-2">&ndash;</span>
                     <span>{match.awayScore}</span>
                   </div>
                 ) : (
-                  <div className="text-2xl font-bold text-stone-300">VS</div>
+                  <div className="text-lg font-bold text-stone-300 sm:text-2xl">VS</div>
                 )}
                 {hasHT && (
-                  <div className="text-xs text-stone-400 tabular-nums">
+                  <div className="text-[10px] text-stone-400 tabular-nums sm:text-xs">
                     HT {match.halfTimeScore?.home} &ndash; {match.halfTimeScore?.away}
                   </div>
                 )}
@@ -168,15 +168,15 @@ export default async function MatchPage({
               </div>
 
               {/* Away team */}
-              <div className="flex flex-1 flex-col items-center gap-3">
+              <div className="flex flex-1 flex-col items-center gap-1 sm:gap-3">
                 {match.awayTeam.crest && (
                   <img
                     src={match.awayTeam.crest}
                     alt={`${match.awayTeam.name} crest`}
-                    className="h-14 w-14 object-contain"
+                    className="h-8 w-8 object-contain sm:h-14 sm:w-14"
                   />
                 )}
-                <span className="text-center text-sm font-bold text-stone-800 leading-tight">
+                <span className="max-w-[90px] truncate text-center text-[10px] font-bold text-stone-800 leading-tight sm:max-w-none sm:text-sm">
                   {match.awayTeam.name}
                 </span>
               </div>
@@ -184,16 +184,16 @@ export default async function MatchPage({
           </div>
 
           {/* Divider */}
-          <div className="mx-5 border-t border-stone-100" />
+          <div className="mx-4 border-t border-stone-100 sm:mx-5" />
 
           {/* Info section */}
-          <div className="px-5 py-4">
-            <div className="text-center text-sm text-stone-500">
+          <div className="px-4 py-3 sm:px-5 sm:py-4">
+            <div className="text-center text-xs text-stone-500 sm:text-sm">
               <LocalTimeDisplay utcDate={match.utcDate} date={match.date} time={match.time} />
             </div>
 
             {match.status === "scheduled" && (
-              <div className="mt-2 text-center text-sm font-medium text-[var(--accent)]">
+              <div className="mt-1.5 text-center text-xs font-medium text-[var(--accent)] sm:mt-2 sm:text-sm">
                 Kickoff in <Countdown targetUtc={match.utcDate} />
               </div>
             )}
@@ -202,23 +202,23 @@ export default async function MatchPage({
           {/* Divider */}
           {(match.venue || match.referees.length > 0) && (
             <>
-              <div className="mx-5 border-t border-stone-100" />
-              <div className="px-5 py-4">
-                <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="mx-4 border-t border-stone-100 sm:mx-5" />
+              <div className="px-4 py-3 sm:px-5 sm:py-4">
+                <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 sm:gap-4 sm:text-sm">
                   {match.venue && (
                     <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-stone-400">
+                      <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">
                         Venue
                       </span>
-                      <p className="mt-1 text-stone-700">{match.venue}</p>
+                      <p className="mt-0.5 text-stone-700 sm:mt-1">{match.venue}</p>
                     </div>
                   )}
                   {match.referees.length > 0 && (
                     <div>
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-stone-400">
+                      <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">
                         Referee
                       </span>
-                      <p className="mt-1 text-stone-700">
+                      <p className="mt-0.5 text-stone-700 sm:mt-1">
                         {match.referees.find((r) => r.type === "REFEREE")?.name
                           ?? match.referees[0]?.name
                           ?? "—"}

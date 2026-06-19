@@ -26,16 +26,6 @@ function parseStatus(raw: string): Match["status"] {
   return "scheduled";
 }
 
-function computeMinute(utcDate: string, rawStatus: string): number | null {
-  if (rawStatus !== "IN_PLAY") return null;
-  const kickoff = new Date(utcDate).getTime();
-  const elapsed = (Date.now() - kickoff) / 60000;
-  if (elapsed < 0) return null;
-  if (elapsed < 45) return Math.floor(elapsed);
-  if (elapsed < 60) return 45;
-  return Math.min(Math.floor(elapsed - 15), 90);
-}
-
 interface FDTeam {
   id: number;
   name: string;
@@ -155,7 +145,7 @@ function mapMatch(m: FDMatch): Match {
     utcDate: m.utcDate ?? "",
     status: parseStatus(m.status),
     rawStatus: m.status,
-    minute: computeMinute(m.utcDate, m.status),
+    minute: null,
     homeTeam: { id: m.homeTeam.id, name: m.homeTeam.name, crest: m.homeTeam.crest },
     awayTeam: { id: m.awayTeam.id, name: m.awayTeam.name, crest: m.awayTeam.crest },
     homeScore: m.score?.fullTime?.home ?? null,

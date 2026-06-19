@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import type { Match } from "@/lib/types";
 import { matchSlug } from "@/lib/utils";
 import Link from "next/link";
@@ -33,23 +32,11 @@ function localTime(m: Match): string {
   }
 }
 
-function computeLiveMinute(m: Match): number | null {
-  if (m.rawStatus !== "IN_PLAY") return null;
-  const kickoff = new Date(m.utcDate).getTime();
-  const elapsed = (Date.now() - kickoff) / 60000;
-  if (elapsed < 0) return null;
-  if (elapsed < 45) return Math.floor(elapsed);
-  if (elapsed < 60) return 45;
-  return Math.min(Math.floor(elapsed - 15), 90);
-}
-
-function statusLabel(m: Match, liveMinute: number | null): { text: string; className: string } {
+function statusLabel(m: Match): { text: string; className: string } {
   if (m.status === "live") {
-    if (m.rawStatus === "PAUSED") {
+    const pastHalftime = m.goals.some((g) => g.minute > 45);
+    if (m.rawStatus === "PAUSED" && !pastHalftime) {
       return { text: "HT", className: "text-amber-600 font-semibold" };
-    }
-    if (liveMinute !== null) {
-      return { text: `${liveMinute}'`, className: "text-green-600 font-semibold tabular-nums" };
     }
     return { text: "LIVE", className: "text-green-600 font-semibold animate-pulse" };
   }
@@ -60,59 +47,46 @@ function statusLabel(m: Match, liveMinute: number | null): { text: string; class
 }
 
 export default function MatchCard({ match }: { match: Match }) {
-  const [liveMinute, setLiveMinute] = useState<number | null>(
-    () => computeLiveMinute(match)
-  );
-
-  useEffect(() => {
-    if (match.status !== "live" || match.rawStatus !== "IN_PLAY") return;
-    setLiveMinute(computeLiveMinute(match));
-    const interval = setInterval(() => {
-      setLiveMinute(computeLiveMinute(match));
-    }, 10_000);
-    return () => clearInterval(interval);
-  }, [match]);
-
-  const s = statusLabel(match, liveMinute);
+  const s = statusLabel(match);
   const hasScore = match.homeScore !== null && match.awayScore !== null;
 
   return (
     <Link
       href={`/worldcup/${matchSlug(match)}`}
-      className="flex items-center gap-3 rounded-lg border border-stone-200 bg-white px-4 py-3 transition-shadow hover:shadow-sm"
+      className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2 py-2 transition-shadow hover:shadow-sm sm:gap-3 sm:px-4 sm:py-3"
     >
-      <span className="w-16 text-center text-xs font-medium uppercase text-stone-400">
-        Group {match.group}
+      <span className="w-10 shrink-0 text-center text-[9px] font-medium uppercase text-stone-400 sm:w-16 sm:text-xs">
+        {match.group ? `Group ${match.group}` : ""}
       </span>
 
-      <div className="flex flex-1 flex-col items-center gap-0.5">
-        <span className="text-[10px] text-stone-400">
+      <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
+        <span className="text-[9px] text-stone-400 sm:text-[10px]">
           {localDate(match)}
         </span>
-        <div className="flex w-full items-center gap-1.5">
-          <span className="flex flex-1 items-center justify-end gap-1 overflow-hidden text-right text-sm font-medium">
+        <div className="flex w-full items-center gap-0.5 sm:gap-1.5">
+          <span className="flex min-w-0 flex-1 items-center justify-end gap-1 overflow-hidden text-right text-[11px] font-medium sm:text-sm">
             <span className="truncate">{match.homeTeam.name}</span>
             {match.homeTeam.crest && (
-              <img src={match.homeTeam.crest} alt="" className="h-4 w-4 shrink-0 object-contain" />
+              <img src={match.homeTeam.crest} alt="" className="h-3 w-3 shrink-0 object-contain sm:h-4 sm:w-4" />
             )}
           </span>
-          <span className="shrink-0 text-xs text-stone-400">vs</span>
-          <span className="flex flex-1 items-center justify-start gap-1 overflow-hidden text-sm font-medium">
+          <span className="hidden shrink-0 text-[9px] text-stone-400 sm:inline sm:text-xs">vs</span>
+          <span className="flex min-w-0 flex-1 items-center justify-start gap-1 overflow-hidden text-[11px] font-medium sm:text-sm">
             {match.awayTeam.crest && (
-              <img src={match.awayTeam.crest} alt="" className="h-4 w-4 shrink-0 object-contain" />
+              <img src={match.awayTeam.crest} alt="" className="h-3 w-3 shrink-0 object-contain sm:h-4 sm:w-4" />
             )}
             <span className="truncate">{match.awayTeam.name}</span>
           </span>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-4 text-right">
+      <div className="flex shrink-0 items-center gap-1.5 text-right sm:gap-4">
         {hasScore ? (
-          <span className="text-base font-bold tabular-nums">
+          <span className="text-sm font-bold tabular-nums sm:text-base">
             {match.homeScore}–{match.awayScore}
           </span>
         ) : null}
-        <span className={`text-xs ${s.className}`}>
+        <span className={`text-[10px] sm:text-xs ${s.className}`}>
           {s.text}
         </span>
       </div>

@@ -8,10 +8,10 @@
 - **Fonts:** Space Grotesk (headlines) + DM Sans (body)
 
 ## Pages
-- **Fixtures** (`/`) — All World Cup 2026 matches, grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows date, team crests, group letter, score, and elapsed match minute for live games.
+- **Fixtures** (`/`) — All World Cup 2026 matches, grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows date, team crests, group letter, score, and LIVE/HT/FT status.
 - **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
-- **Match Detail** (`/match/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, status badge with elapsed minute for live matches, kickoff countdown for upcoming matches, and local time display. URLs use descriptive slugs (e.g., `/match/germany-vs-brazil-123`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO.
+- **Match Detail** (`/match/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, and local time display. URLs use descriptive slugs (e.g., `/match/germany-vs-brazil-123`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO.
 
 ## API Routes
 - `/api/fixtures` — Returns all World Cup fixtures as JSON
@@ -27,12 +27,23 @@
 - **Nav** — Sticky top bar with "Floodlight" logo, Matches / Standings / Stats links. Active page highlighted in red.
 - **LiveFixtures** — Client component that fetches `/api/fixtures` every 60 seconds. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results.
 - **MatchCard** — Single match row showing group letter, team crests, team names, date, score, and status (elapsed minute like "34'" for live, "HT" for halftime, "FT" for finished, or kickoff time in local timezone). Links to SEO-friendly slug URLs like `/match/brazil-vs-argentina-123`. All times shown in user's local time.
-- **LiveBadge** — Status badge for the match detail page showing the elapsed minute ("34'") for live matches, "Half Time" during halftime, or just "Live" when minute can't be calculated. Updates every 10 seconds.
+- **LiveBadge** — Status badge for the match detail page showing "Live" with a pulsing dot, or "Half Time" during the break.
 - **GroupTable** — Full standings table for one group with team crest, position, P/W/D/L/GD/Pts columns. Top 2 highlighted with green background.
 - **Countdown** — Live countdown timer for upcoming matches, showing time remaining until kickoff.
 - **LocalTimeDisplay** — Converts UTC match times to the user's local timezone.
 
+## Mobile Responsiveness
+The site is fully responsive and works great on phones:
+- **Navigation bar** — Compact on mobile with smaller logo and tighter link spacing
+- **Match cards** — Team names truncate on narrow screens, "vs" label hides on small phones, smaller padding and text
+- **Group tables** — Table cells use smaller padding on mobile, team names truncate, horizontal scroll if needed
+- **Stats table** — "Pen" and "Played" columns hide on mobile (shown on wider screens), player and team names truncate
+- **Match detail** — Team crests size down on mobile, team names truncate, tighter spacing throughout
+- **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
+
 ## Recent Changes
+- June 20, 2026: Removed elapsed match minute display (e.g., "34'") — live matches now simply show "LIVE" since the minute calculation was unreliable due to kickoff time differences
+- June 20, 2026: Site is now fully mobile responsive — all pages adapt to phone screens with tighter spacing, truncated text, hidden secondary columns, and better touch targets
 - June 20, 2026: Match detail page URLs are now SEO-friendly (e.g., `/match/germany-vs-brazil-123` instead of `/match/123`)
 - June 20, 2026: Added dynamic meta titles and descriptions for every match page, plus JSON-LD SportsEvent structured data for Google/AEO
 - June 20, 2026: Live matches now show elapsed minute (e.g., "34'") instead of just "LIVE". Halftime shows "HT". Works on both match list and match detail page, updating every 10 seconds.
