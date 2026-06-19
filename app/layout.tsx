@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk, DM_Sans } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 import Nav from "@/components/Nav";
 
 export const viewport: Viewport = {
@@ -57,7 +58,10 @@ export default function RootLayout({
           <div className="mx-auto max-w-4xl px-4">
             <p className="font-semibold text-stone-500">Floodlight</p>
             <p className="mt-1">FIFA World Cup 2026 &middot; Live scores, fixtures &amp; standings</p>
-            <p className="mt-1">&copy; {new Date().getFullYear()} Floodlight</p>
+            <p className="mt-1">
+              &copy; {new Date().getFullYear()} Floodlight &middot;{" "}
+              <Link href="/policy" className="hover:text-stone-600 transition-colors">Privacy Policy</Link>
+            </p>
           </div>
         </footer>
       </body>
