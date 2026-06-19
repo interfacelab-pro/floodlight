@@ -74,7 +74,7 @@ The World Cup 2026 runs from June 11 to July 19. That's 39 days, 104 matches, an
   },
   {
     slug: "world-cup-2026-group-standings-who-has-qualified-for-the-round-of-16",
-    title: "World Cup 2026 Group Standings: How the Tables Work and Who Advances",
+    title: "World Cup 2026 Group Standings: How the Tables and Knockout Qualification Work",
     description: "Live group standings for all 12 groups at the World Cup 2026. See which teams have advanced to the knockout stage and who's on the brink of elimination.",
     content: `The group stage is where World Cup dreams are made and broken. With 48 teams spread across 12 groups in 2026, the standings table is the first place fans check to see whether their nation is still alive. Here's how it all works and what to look for as the tournament unfolds.
 
