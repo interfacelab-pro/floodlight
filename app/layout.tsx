@@ -26,6 +26,10 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: "Live scores, fixtures, and group standings for the FIFA World Cup 2026. Fast, mobile-friendly, always current.",
+  icons: {
+    icon: "/favicon.png",
+    apple: "/favicon.png",
+  },
   openGraph: {
     title: "Floodlight — FIFA World Cup 2026 Live Scores",
     description: "Live scores, fixtures, and group standings for the FIFA World Cup 2026. Fast, mobile-friendly, always current.",
