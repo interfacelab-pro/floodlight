@@ -114,15 +114,18 @@ export default async function MatchPage({
       <div className="mx-auto max-w-4xl px-3 py-4 sm:px-4 sm:py-6">
         <div className="mx-auto max-w-xl overflow-hidden rounded-lg border border-stone-200 bg-white">
           {/* Header */}
-          <div className="relative border-b border-stone-100 bg-stone-50 px-4 py-2.5 text-center text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:px-5 sm:py-3 sm:text-xs">
+          <div className="flex items-center border-b border-stone-100 bg-stone-50 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:px-5 sm:py-3 sm:text-xs">
             <Link
               href="/"
-              className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-stone-400 hover:text-stone-700 transition-colors sm:left-4"
+              className="shrink-0 text-sm text-stone-400 hover:text-stone-700 transition-colors leading-none"
             >
               &larr;
             </Link>
-            {stageLabel(match.stage)}
-            {match.group && <span className="ml-2 text-[var(--accent)]">Group {match.group}</span>}
+            <span className="flex-1 text-center">
+              {stageLabel(match.stage)}
+              {match.group && <span className="ml-2 text-[var(--accent)]">Group {match.group}</span>}
+            </span>
+            <span className="w-4 shrink-0 sm:w-[18px]" />
           </div>
 
           {/* Scoreboard */}
