@@ -18,7 +18,7 @@ export default function Nav() {
     <header className="sticky top-0 z-50 border-b border-stone-200 bg-[var(--background)]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center" onClick={() => setMenuOpen(false)}>
-          <img src="/floodlight-logo.svg" alt="Floodlight" className="h-8 sm:h-10" />
+          <img src="/floodlight-logo.svg" alt="Floodlight" className="h-6 sm:h-8" />
         </Link>
         <nav className="hidden gap-1 sm:flex">
           {links.map((link) => {
