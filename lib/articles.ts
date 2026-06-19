@@ -12,7 +12,7 @@ export interface Article {
 export const articles: Article[] = [
   {
     slug: "world-cup-2026-results-today-full-scores-and-daily-match-recap",
-    title: "World Cup 2026 Results Today: Full Scores and Daily Match Recap",
+    title: "World Cup 2026 Live Scores: How to Follow Every Match",
     description: "Stay up to date with all the latest World Cup 2026 match results, scores, and daily highlights from every group across the tournament.",
     content: `Following live World Cup 2026 results is half the fun of the tournament. Every match brings drama, and with 48 teams across 12 groups playing in three time zones, keeping up with the action can feel overwhelming. That's where Floodlight comes in.
 
@@ -50,7 +50,19 @@ Group-stage permutations change by the minute. A 90th-minute goal in one match c
 
 The 2026 tournament also spans three countries and four timezones. A match kicking off at 2 PM Eastern in Boston ends at 11 AM Pacific in Los Angeles. Our local time display handles the conversion automatically — you always see kickoff times in your own timezone, no mental math required.
 
-## Bookmark the Results Page
+## Where to Follow the Action
+
+Floodlight is the fastest way to check live scores, standings, and match details — but here are other great resources for following the 2026 World Cup:
+
+- **FIFA.com** — The official tournament hub with schedules, stats, and video highlights
+- **Fox Sports** (US) — English-language broadcast coverage across TV and streaming
+- **Telemundo / Peacock** (US) — Spanish-language coverage with full match streaming
+- **BBC Sport / ITV** (UK) — Free live coverage of every match on iPlayer and ITVX
+- **TSN / CTV** (Canada) — English broadcast and streaming coverage
+- **ESPN / FotMob** — Mobile apps with push notifications for goals and results
+- **SofaScore / Flashscore** — Real-time score tracking with lineups and stats
+
+## Bookmark the Floodlight Page
 
 The quickest way to stay updated is to bookmark Floodlight's fixtures page. It works on desktop and mobile, loads fast, and doesn't require an account. Open it at any point during a matchday and you'll immediately know which games are live, which are finished, and what's coming next.
 
@@ -62,7 +74,7 @@ The World Cup 2026 runs from June 11 to July 19. That's 39 days, 104 matches, an
   },
   {
     slug: "world-cup-2026-group-standings-who-has-qualified-for-the-round-of-16",
-    title: "World Cup 2026 Group Standings: Who Has Qualified for the Round of 16",
+    title: "World Cup 2026 Group Standings: How the Tables Work and Who Advances",
     description: "Live group standings for all 12 groups at the World Cup 2026. See which teams have advanced to the knockout stage and who's on the brink of elimination.",
     content: `The group stage is where World Cup dreams are made and broken. With 48 teams spread across 12 groups in 2026, the standings table is the first place fans check to see whether their nation is still alive. Here's how it all works and what to look for as the tournament unfolds.
 
@@ -124,7 +136,7 @@ The group stage is a sprint, not a marathon. Three matches, nine possible points
   },
   {
     slug: "world-cup-2026-schedule-full-fixtures-kickoff-times-and-how-to-watch",
-    title: "World Cup 2026 Schedule: Full Fixtures, Kickoff Times and How to Watch",
+    title: "World Cup 2026 Schedule: Fixtures, Kickoff Times and How to Watch",
     description: "The complete World Cup 2026 match schedule with kickoff times in every timezone, broadcast channels, streaming options, and key dates from the opener to the final.",
     content: `The 2026 World Cup is the biggest in history — 104 matches across 39 days, hosted by three nations. Whether you're planning your watch parties or just trying not to miss your team's kickoff, here's everything you need to know about the schedule.
 
@@ -202,7 +214,7 @@ The page works on any device and updates automatically. Bookmark it for the dura
   },
   {
     slug: "world-cup-2026-golden-boot-race-top-scorers-and-live-rankings",
-    title: "World Cup 2026 Golden Boot Race: Top Scorers and Live Rankings",
+    title: "World Cup 2026 Golden Boot Race: Top Scorers and Contenders",
     description: "Follow the race for the Golden Boot at the 2026 World Cup. Live rankings of the top goalscorers, assists leaders, and contenders for the tournament's most prestigious individual award.",
     content: `The Golden Boot is the most coveted individual prize in international football. Awarded to the top goalscorer of each World Cup, it carries the same weight as a Golden Ball or a Best Young Player award — sometimes more. In 2026, with 104 matches instead of 64, there are more opportunities than ever for a striker to make history.
 
@@ -278,7 +290,7 @@ The Golden Boot is a marathon, not a sprint. The player who lifts it on July 19 
   },
   {
     slug: "world-cup-2026-bracket-and-predictions-who-will-win-the-tournament",
-    title: "World Cup 2026 Bracket and Predictions: Who Will Win the Tournament",
+    title: "World Cup 2026 Predictions: Bracket Analysis and Tournament Pick",
     description: "Full knockout bracket predictions for the 2026 World Cup. Our experts break down every matchup and forecast the champion.",
     content: `Predicting a World Cup winner is a fool's game — which is exactly why we play it. The 2026 edition features an expanded 48-team field, a 32-team knockout bracket, and three host nations. Here's how the bracket works and which teams have the squad depth, form, and fixture path to lift the trophy.
 
@@ -352,7 +364,7 @@ The beautiful game is unpredictable — that's the point. But if you're looking 
   },
   {
     slug: "usmnt-at-the-world-cup-2026-schedule-results-and-road-to-the-knockouts",
-    title: "USMNT at the World Cup 2026: Schedule, Results and Road to the Knockouts",
+    title: "USMNT at the World Cup 2026: Team Guide and Key Players",
     description: "Follow the United States Men's National Team at the 2026 World Cup. Full match schedule, results, standings, and analysis of their path through the tournament.",
     content: `The United States men's national team steps onto the biggest stage in 2026 carrying a weight no American side has ever felt before — the weight of hosting. For the first time since 1994, the World Cup comes to American soil, and this time it shares the spotlight with Canada and Mexico.
 
@@ -392,7 +404,7 @@ No factor matters more than the crowd. The USMNT has never played a World Cup ma
   },
   {
     slug: "world-cup-2026-host-cities-and-stadiums-the-complete-fan-guide",
-    title: "World Cup 2026 Host Cities and Stadiums: The Complete Fan Guide",
+    title: "World Cup 2026 Host Cities and Stadiums: Fan Guide",
     description: "Everything you need to know about the 16 host cities across the USA, Canada, and Mexico hosting the 2026 World Cup. Stadium guides, travel tips, and what to see.",
     content: `The 2026 World Cup is unlike any tournament before it. Three countries. Sixteen stadiums. Thousands of miles between matches. For fans planning to follow the action, this is your complete guide.
 
@@ -436,7 +448,7 @@ The 2026 World Cup is a logistical challenge, but that's also what makes it spec
   },
   {
     slug: "how-the-48-team-world-cup-2026-format-works-groups-and-knockouts-explained",
-    title: "How the 48-Team World Cup 2026 Format Works: Groups and Knockouts Explained",
+    title: "How the 48-Team World Cup Format Works",
     description: "The 2026 World Cup introduces a new 48-team format with 12 groups of 4. Here's how the group stage, knockout rounds, and qualification rules work.",
     content: `The 2026 World Cup introduces the most radical format change in the tournament's 96-year history. 48 teams. 104 matches. A new knockout round. Here's exactly how it works.
 
@@ -481,7 +493,7 @@ More matches means more fatigue for players. The quality gap between the top 32 
   },
   {
     slug: "world-cup-2026-players-to-watch-the-stars-lighting-up-the-tournament",
-    title: "World Cup 2026 Players to Watch: The Stars Lighting Up the Tournament",
+    title: "World Cup 2026 Players to Watch: Stars and Rising Talents",
     description: "The biggest stars and breakout talents at the 2026 World Cup. From established legends to rising prospects, these are the players making the tournament unmissable.",
     content: `Every World Cup creates new legends. The 2026 tournament features a generational shift — the Messi-Ronaldo era is over, and a new wave of talent has taken over. Here are the players you need to watch.
 
@@ -523,8 +535,8 @@ The 2026 World Cup will define the next era of world football. These are the pla
   },
   {
     slug: "world-cup-2026-biggest-upsets-and-breakout-stories-so-far",
-    title: "World Cup 2026 Biggest Upsets and Breakout Stories So Far",
-    description: "The most shocking results and memorable moments from the 2026 World Cup. Underdog triumphs, record-breaking performances, and the stories that have defined the tournament.",
+    title: "World Cup History's Biggest Upsets: From Senegal to Morocco",
+    description: "The most shocking results in World Cup history. Underdog triumphs from Senegal 2002 to Morocco 2022 and the stories that defined them.",
     content: `Every World Cup needs an underdog. The tournament's magic lies in watching a nation of 35 million topple a global superpower. The 2026 format, with its expanded field and third-place pathway, is designed to produce more of these moments.
 
 ## Costa Rica 2014 — The Blueprint
