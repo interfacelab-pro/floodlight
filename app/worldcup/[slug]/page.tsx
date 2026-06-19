@@ -1,5 +1,4 @@
-import { getMatchById } from "@/lib/api";
-import { matchIdFromSlug } from "@/lib/utils";
+import { getMatchBySlug } from "@/lib/api";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -36,11 +35,10 @@ function statusBadge(status: string) {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const { id: rawId } = await params;
-  const id = matchIdFromSlug(rawId) ?? rawId;
-  const match = await getMatchById(id);
+  const { slug } = await params;
+  const match = await getMatchBySlug(slug);
   if (!match) return { title: "Match Not Found" };
 
   const home = match.homeTeam.name;
@@ -98,11 +96,10 @@ function matchJsonLd(match: import("@/lib/types").Match): object {
 export default async function MatchPage({
   params,
 }: {
-  params: Promise<{ id: string }>;
+  params: Promise<{ slug: string }>;
 }) {
-  const { id: rawId } = await params;
-  const id = matchIdFromSlug(rawId) ?? rawId;
-  const match = await getMatchById(id);
+  const { slug } = await params;
+  const match = await getMatchBySlug(slug);
   if (!match) notFound();
 
   const hasScore = match.homeScore !== null && match.awayScore !== null;

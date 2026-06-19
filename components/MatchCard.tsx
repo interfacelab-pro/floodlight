@@ -78,7 +78,7 @@ export default function MatchCard({ match }: { match: Match }) {
 
   return (
     <Link
-      href={`/match/${matchSlug(match)}`}
+      href={`/worldcup/${matchSlug(match)}`}
       className="flex items-center gap-3 rounded-lg border border-stone-200 bg-white px-4 py-3 transition-shadow hover:shadow-sm"
     >
       <span className="w-16 text-center text-xs font-medium uppercase text-stone-400">

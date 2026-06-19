@@ -1,6 +1,7 @@
 import { getCached, setCache } from "./cache";
 import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_MS } from "./constants";
 import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry } from "./types";
+import { matchTeamPairFromSlug } from "./utils";
 
 const KEY = process.env.FOOTBALL_DATA_KEY;
 
@@ -278,4 +279,30 @@ export async function getMatchById(id: string): Promise<Match | null> {
   }
 
   return null;
+}
+
+export async function getMatchBySlug(slug: string): Promise<Match | null> {
+  const fixtures = await getFixtures();
+  const pair = matchTeamPairFromSlug(slug);
+  if (!pair) return null;
+
+  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+  const candidates = fixtures.filter((m) => {
+    const homeName = m.homeTeam?.name;
+    const awayName = m.awayTeam?.name;
+    if (!homeName || !awayName) return false;
+    return normalize(homeName) === normalize(pair.home) && normalize(awayName) === normalize(pair.away);
+  });
+
+  if (candidates.length === 0) return null;
+  if (candidates.length === 1) return candidates[0];
+
+  const live = candidates.find((m) => m.status === "live");
+  if (live) return live;
+  const upcoming = candidates.find((m) => m.status === "scheduled");
+  if (upcoming) return upcoming;
+  return candidates.sort(
+    (a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime()
+  )[0];
 }
