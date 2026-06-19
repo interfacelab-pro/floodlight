@@ -12,9 +12,6 @@ export default function Home() {
         </p>
       </div>
       <LiveFixtures />
-      <footer className="mt-12 border-t border-stone-200 pt-4 text-center text-xs text-stone-400">
-        Floodlight &middot; FIFA World Cup 2026
-      </footer>
     </div>
   );
 }

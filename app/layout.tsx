@@ -53,6 +53,13 @@ export default function RootLayout({
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6KJSGTN" height="0" width="0" style={{display: "none", visibility: "hidden"}}></iframe></noscript>
         <Nav />
         {children}
+        <footer className="border-t border-stone-200 py-6 text-center text-xs text-stone-400">
+          <div className="mx-auto max-w-4xl px-4">
+            <p className="font-semibold text-stone-500">Floodlight</p>
+            <p className="mt-1">FIFA World Cup 2026 &middot; Live scores, fixtures &amp; standings</p>
+            <p className="mt-1">&copy; {new Date().getFullYear()} Floodlight</p>
+          </div>
+        </footer>
       </body>
     </html>
   );
