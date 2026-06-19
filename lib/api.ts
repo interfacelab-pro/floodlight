@@ -10,7 +10,7 @@ async function fetchJSON<T>(endpoint: string, signal?: AbortSignal): Promise<T |
   try {
     const res = await fetch(`${API_BASE}${endpoint}`, {
       headers: { "X-Auth-Token": KEY },
-      next: { revalidate: 60 },
+      cache: "no-store",
       signal,
     });
     if (!res.ok) return null;
@@ -246,16 +246,18 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
   return [];
 }
 
-export async function getMatchById(id: string): Promise<Match | null> {
-  const cacheKey = `match-${id}`;
-  const cached = getCached<Match>(cacheKey);
-  if (cached) return cached;
+export async function getMatchById(id: string, force = false): Promise<Match | null> {
+  if (!force) {
+    const cacheKey = `match-${id}`;
+    const cached = getCached<Match>(cacheKey);
+    if (cached) return cached;
 
-  const fixtures = await getFixtures();
-  const fromFixtures = fixtures.find((m) => m.id.toString() === id) ?? null;
-  if (fromFixtures) {
-    setCache(cacheKey, fromFixtures, CACHE_TTL_MS);
-    return fromFixtures;
+    const fixtures = await getFixtures();
+    const fromFixtures = fixtures.find((m) => m.id.toString() === id) ?? null;
+    if (fromFixtures) {
+      setCache(cacheKey, fromFixtures, CACHE_TTL_MS);
+      return fromFixtures;
+    }
   }
 
   const controller = new AbortController();
@@ -264,7 +266,6 @@ export async function getMatchById(id: string): Promise<Match | null> {
   clearTimeout(timeout);
   if (data?.id) {
     const match = mapMatch(data);
-    setCache(cacheKey, match, CACHE_TTL_MS);
     return match;
   }
 
@@ -286,13 +287,18 @@ export async function getMatchBySlug(slug: string): Promise<Match | null> {
   });
 
   if (candidates.length === 0) return null;
-  if (candidates.length === 1) return candidates[0];
 
-  const live = candidates.find((m) => m.status === "live");
-  if (live) return live;
-  const upcoming = candidates.find((m) => m.status === "scheduled");
-  if (upcoming) return upcoming;
-  return candidates.sort(
-    (a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime()
-  )[0];
+  const match = candidates.length === 1
+    ? candidates[0]
+    : (candidates.find((m) => m.status === "live")
+      ?? candidates.find((m) => m.status === "scheduled")
+      ?? candidates.sort((a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime())[0]);
+
+  // For live matches, fetch individual match data directly (skip cache)
+  if (match.status === "live" || match.rawStatus === "IN_PLAY" || match.rawStatus === "PAUSED") {
+    const fresh = await getMatchById(match.id.toString(), true);
+    if (fresh) return fresh;
+  }
+
+  return match;
 }

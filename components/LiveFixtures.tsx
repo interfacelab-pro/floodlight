@@ -22,7 +22,7 @@ export default function LiveFixtures() {
     }
 
     fetchFixtures();
-    const interval = setInterval(fetchFixtures, 60_000);
+    const interval = setInterval(fetchFixtures, 30_000);
     return () => clearInterval(interval);
   }, []);
 
