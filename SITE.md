@@ -1,0 +1,72 @@
+# Floodlight
+
+> Live scores, fixtures, and group standings for the FIFA World Cup 2026.
+
+## Brand Identity
+- **Personality:** Fast, focused, reliable — like a stadium floodlight cutting through the dark
+- **Colors:** Off-white background (`#fafaf9`), off-black text (`#1c1917`), red accent (`#dc2626`)
+- **Fonts:** Space Grotesk (headlines) + DM Sans (body)
+
+## Pages
+- **Fixtures** (`/`) — All World Cup 2026 matches, grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows date, team crests, group letter, score, and elapsed match minute for live games.
+- **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
+- **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
+- **Match Detail** (`/match/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, status badge with elapsed minute for live matches, kickoff countdown for upcoming matches, and local time display. URLs use descriptive slugs (e.g., `/match/germany-vs-brazil-123`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO.
+
+## API Routes
+- `/api/fixtures` — Returns all World Cup fixtures as JSON
+- `/api/standings` — Returns all group standings as JSON
+- `/api/match/[id]` — Returns a single match's data
+
+## Data Source
+- **Primary:** football-data.org (v4) — fetches live data for the 2026 World Cup
+- **Caching:** In-memory cache with 60-second TTL to protect API quota
+- **API Key:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
+
+## Components
+- **Nav** — Sticky top bar with "Floodlight" logo, Matches / Standings / Stats links. Active page highlighted in red.
+- **LiveFixtures** — Client component that fetches `/api/fixtures` every 60 seconds. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results.
+- **MatchCard** — Single match row showing group letter, team crests, team names, date, score, and status (elapsed minute like "34'" for live, "HT" for halftime, "FT" for finished, or kickoff time in local timezone). Links to SEO-friendly slug URLs like `/match/brazil-vs-argentina-123`. All times shown in user's local time.
+- **LiveBadge** — Status badge for the match detail page showing the elapsed minute ("34'") for live matches, "Half Time" during halftime, or just "Live" when minute can't be calculated. Updates every 10 seconds.
+- **GroupTable** — Full standings table for one group with team crest, position, P/W/D/L/GD/Pts columns. Top 2 highlighted with green background.
+- **Countdown** — Live countdown timer for upcoming matches, showing time remaining until kickoff.
+- **LocalTimeDisplay** — Converts UTC match times to the user's local timezone.
+
+## Recent Changes
+- June 20, 2026: Match detail page URLs are now SEO-friendly (e.g., `/match/germany-vs-brazil-123` instead of `/match/123`)
+- June 20, 2026: Added dynamic meta titles and descriptions for every match page, plus JSON-LD SportsEvent structured data for Google/AEO
+- June 20, 2026: Live matches now show elapsed minute (e.g., "34'") instead of just "LIVE". Halftime shows "HT". Works on both match list and match detail page, updating every 10 seconds.
+- June 2026: Replaced text "Floodlight" logo in navbar with SVG logo
+- June 2026: Removed "Data refreshes every 60s" from homepage footer
+- June 2026: Removed country name from top scorers table
+- June 19, 2026: Switched API key to football-data.org
+- June 19, 2026: Added match detail page with stage, group, team crests, half-time scores, referee info, and kickoff countdown
+- June 19, 2026: Added Stats page with top scorers leaderboard
+- June 19, 2026: Added team crests to MatchCard, GroupTable, and match detail page
+- June 19, 2026: All times now display in user's local timezone
+- June 19, 2026: Improved match detail layout with card-style design and consistent border radius
+
+## How to Customize
+- **To change colors:** Edit `app/globals.css` — the `--accent` variable controls the red theme
+- **To add a new page:** Create a folder in `app/` with a `page.tsx` file (e.g., `app/about/page.tsx`)
+- **To swap API key:** Update `FOOTBALL_DATA_KEY` in `.env.local`
+- **To add new leagues:** Update `lib/constants.ts` with new competition IDs and seasons
+
+## Deployment
+- **Domain:** playfloodlight.com
+- **Hosting:** Cloudflare Pages (via OpenNext)
+- **Analytics:** Not yet wired up (planned)
+- **AdSense:** Application not yet submitted
+
+### Deploy to Cloudflare
+
+1. Run `npm run deploy` to build and deploy to Cloudflare Workers
+2. Or connect your GitHub repo to Cloudflare Pages dashboard:
+   - Framework preset: **None** (use custom build)
+   - Build command: `npm run deploy`
+   - Build output: `.open-next`
+   - Set environment variable `FOOTBALL_DATA_KEY` in Cloudflare dashboard
+
+### Environment Variables
+Set these in Cloudflare dashboard → your project → Settings → Environment Variables:
+- `FOOTBALL_DATA_KEY` — Your football-data.org API key
