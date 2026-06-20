@@ -9,7 +9,7 @@ export default function PolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-2xl font-bold tracking-tight text-stone-900">Privacy Policy</h1>
-      <p className="mt-1 text-sm text-stone-500">Last updated: June 20, 2026</p>
+      <p className="mt-1 text-sm text-stone-500">Last updated: June 21, 2026</p>
 
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-stone-700">
         <section>
@@ -21,6 +21,7 @@ export default function PolicyPage() {
             <li><strong>Usage Data:</strong> Anonymous page views and interactions via Google Tag Manager to understand how visitors use the site.</li>
             <li><strong>Device Information:</strong> Browser type, operating system, and screen size for analytics and responsive design improvements.</li>
             <li><strong>Location (optional):</strong> Your timezone is detected client-side to display match times in your local time. This data never leaves your browser.</li>
+            <li><strong>Poll Votes:</strong> When you participate in match prediction polls, we store your vote (which team you predict will win) and an anonymous identifier stored in your browser to prevent duplicate voting. This cannot be traced back to you personally.</li>
           </ul>
         </section>
 
@@ -31,6 +32,7 @@ export default function PolicyPage() {
             <li>To convert match times to your local timezone</li>
             <li>To improve site performance and user experience</li>
             <li>To monitor for errors and technical issues</li>
+            <li>To display match prediction poll results</li>
           </ul>
         </section>
 
@@ -41,6 +43,7 @@ export default function PolicyPage() {
             <li><strong>Google Tag Manager</strong> — For basic analytics and site measurement</li>
             <li><strong>football-data.org</strong> — To fetch live match data, standings, and statistics</li>
             <li><strong>Cloudflare Pages</strong> — To host and serve the website</li>
+            <li><strong>Supabase</strong> — To store match prediction poll votes. We use Supabase's managed PostgreSQL database. Only anonymous poll data is stored (match ID, vote choice, anonymous voter ID).</li>
           </ul>
           <p className="mt-2">
             These services may collect anonymized usage data in accordance with their own privacy policies.
@@ -79,9 +82,12 @@ export default function PolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Contact</h2>
+          <h2 className="text-base font-semibold text-stone-900">Developer</h2>
           <p className="mt-2">
-            If you have questions about this privacy policy, please contact us through the GitHub repository at <a href="https://github.com/interfacelab-pro/floodlight" className="text-[var(--accent)] hover:underline">github.com/interfacelab-pro/floodlight</a>.
+            Floodlight is developed and maintained by <strong>InterfaceLab OÜ</strong>, a software development company.
+          </p>
+          <p className="mt-1">
+            If you have questions about this privacy policy, contact us at <a href="mailto:contact@interfacelab.pro" className="text-[var(--accent)] hover:underline">contact@interfacelab.pro</a>.
           </p>
         </section>
 
