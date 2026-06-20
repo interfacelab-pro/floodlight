@@ -2,7 +2,6 @@
 
 import type { Match } from "@/lib/types";
 import { matchSlug } from "@/lib/utils";
-import Link from "next/link";
 
 function localDate(m: Match): string {
   if (!m.utcDate) return m.date;
@@ -51,7 +50,7 @@ export default function MatchCard({ match }: { match: Match }) {
   const hasScore = match.homeScore !== null && match.awayScore !== null;
 
   return (
-    <Link
+    <a
       href={`/worldcup/${matchSlug(match)}`}
       className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2 py-2 transition-shadow hover:shadow-sm sm:gap-3 sm:px-4 sm:py-3"
     >
@@ -90,6 +89,6 @@ export default function MatchCard({ match }: { match: Match }) {
           {s.text}
         </span>
       </div>
-    </Link>
+    </a>
   );
 }
