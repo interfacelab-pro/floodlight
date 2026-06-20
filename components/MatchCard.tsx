@@ -73,6 +73,9 @@ export default function MatchCard({ match }: { match: Match }) {
       console.error("[MATCHCARD_CLICK] ERROR generating slug:", err);
       e.preventDefault();
     }
+    // Force full page navigation — client-side soft nav doesn't work in Ship Studio preview iframe
+    e.preventDefault();
+    window.location.href = href;
   }
 
   return (
