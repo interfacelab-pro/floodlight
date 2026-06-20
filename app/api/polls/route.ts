@@ -68,28 +68,20 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "already voted" }, { status: 409 });
   }
 
-  // Insert vote
-  const { error: voteError } = await supabase
-    .from("poll_votes")
-    .insert({ match_id: id, voter_id: voterId, vote });
-
-  if (voteError) {
-    return NextResponse.json({ error: voteError.message }, { status: 500 });
-  }
-
-  // Upsert tally
-  const column = vote === "home" ? "home_votes" : vote === "away" ? "away_votes" : "draw_votes";
+  // Upsert match_polls row first (so foreign key exists for poll_votes)
   const { data: existingPoll } = await supabase
     .from("match_polls")
     .select("*")
     .eq("match_id", id)
-    .single();
+    .maybeSingle();
 
   if (existingPoll) {
+    const inc =
+      vote === "home" ? "home_votes" : vote === "away" ? "away_votes" : "draw_votes";
     await supabase
       .from("match_polls")
       .update({
-        [column]: existingPoll[column as keyof typeof existingPoll] + 1,
+        [inc]: existingPoll[inc as keyof typeof existingPoll] + 1,
         total_votes: existingPoll.total_votes + 1,
         updated_at: new Date().toISOString(),
       })
@@ -104,6 +96,15 @@ export async function POST(request: Request) {
         draw_votes: vote === "draw" ? 1 : 0,
         total_votes: 1,
       });
+  }
+
+  // Now insert vote (foreign key exists)
+  const { error: voteError } = await supabase
+    .from("poll_votes")
+    .insert({ match_id: id, voter_id: voterId, vote });
+
+  if (voteError) {
+    return NextResponse.json({ error: voteError.message }, { status: 500 });
   }
 
   // Return updated poll
