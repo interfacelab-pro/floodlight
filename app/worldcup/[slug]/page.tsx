@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import LocalTimeDisplay from "@/components/LocalTimeDisplay";
 import Countdown from "@/components/Countdown";
 import LiveBadge from "@/components/LiveBadge";
+import MatchPoll from "@/components/MatchPoll";
 
 function stageLabel(stage: string): string {
   if (stage === "GROUP_STAGE") return "Group Stage";
@@ -237,6 +238,12 @@ export default async function MatchPage({
             </>
           )}
         </div>
+
+        {match.status === "scheduled" && (
+          <div className="mx-auto mt-4 max-w-xl">
+            <MatchPoll matchId={match.id} homeTeam={match.homeTeam.name} awayTeam={match.awayTeam.name} />
+          </div>
+        )}
       </div>
     </>
   );
