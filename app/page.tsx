@@ -1,7 +1,5 @@
 import LiveFixtures from "@/components/LiveFixtures";
 
-export const dynamic = "force-dynamic";
-
 export default function Home() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-6">
