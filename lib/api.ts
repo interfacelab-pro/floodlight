@@ -300,11 +300,13 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
 }
 
 export async function getMatchBySlug(slug: string): Promise<Match | null> {
-  const fixtures = await getFixtures();
   const pair = matchTeamPairFromSlug(slug);
   if (!pair) return null;
 
   const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+  // First try: fetch match directly from API by searching fixtures
+  const fixtures = await getFixtures();
 
   const candidates = fixtures.filter((m) => {
     const homeName = m.homeTeam?.name;
@@ -321,7 +323,7 @@ export async function getMatchBySlug(slug: string): Promise<Match | null> {
       ?? candidates.find((m) => m.status === "scheduled")
       ?? candidates.sort((a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime())[0]);
 
-  // For live matches, fetch individual match data directly (skip cache)
+  // For live matches, fetch fresh data directly from the individual match API
   if (match.status === "live" || match.rawStatus === "IN_PLAY" || match.rawStatus === "PAUSED") {
     const fresh = await getMatchById(match.id.toString(), true);
     if (fresh) return fresh;
