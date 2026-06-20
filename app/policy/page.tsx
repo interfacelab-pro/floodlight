@@ -42,7 +42,7 @@ export default function PolicyPage() {
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li><strong>Google Tag Manager</strong> — For basic analytics and site measurement</li>
             <li><strong>football-data.org</strong> — To fetch live match data, standings, and statistics</li>
-            <li><strong>Cloudflare Pages</strong> — To host and serve the website</li>
+            <li><strong>Vercel</strong> — To host and serve the website</li>
             <li><strong>Supabase</strong> — To store match prediction poll votes. We use Supabase's managed PostgreSQL database. Only anonymous poll data is stored (match ID, vote choice, anonymous voter ID).</li>
           </ul>
           <p className="mt-2">
