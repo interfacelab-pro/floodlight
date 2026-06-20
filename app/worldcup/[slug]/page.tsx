@@ -1,6 +1,5 @@
 import { getMatchBySlug, getMatchBySlugCached } from "@/lib/api";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import LocalTimeDisplay from "@/components/LocalTimeDisplay";
 import Countdown from "@/components/Countdown";
@@ -120,12 +119,12 @@ export default async function MatchPage({
         <div className="mx-auto max-w-xl overflow-hidden rounded-lg border border-stone-200 bg-white">
           {/* Header */}
           <div className="flex items-center border-b border-stone-100 bg-stone-50 px-3 py-2.5 text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:px-5 sm:py-3 sm:text-xs">
-            <Link
+            <a
               href="/"
               className="shrink-0 text-sm text-stone-400 hover:text-stone-700 transition-colors leading-none"
             >
               &larr;
-            </Link>
+            </a>
             <span className="flex-1 text-center">
               {stageLabel(match.stage)}
               {match.group && <span className="ml-2 text-[var(--accent)]">Group {match.group}</span>}

@@ -11,6 +11,11 @@ const links = [
   { href: "/articles", label: "Articles" },
 ];
 
+function navTo(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+  e.preventDefault();
+  window.location.href = href;
+}
+
 export default function Nav() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -18,7 +23,7 @@ export default function Nav() {
   return (
     <header className="sticky top-0 z-50 border-b border-stone-200 bg-[var(--background)]/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3">
-        <Link href="/" className="flex items-center" onClick={() => setMenuOpen(false)}>
+        <Link href="/" className="flex items-center" onClick={(e) => { setMenuOpen(false); navTo(e, "/"); }}>
           <img src="/floodlight-logo.svg" alt="Floodlight" className="h-5 sm:h-7" />
         </Link>
         <nav className="hidden gap-1 sm:flex">
@@ -28,6 +33,7 @@ export default function Nav() {
               <Link
                 key={link.href}
                 href={link.href}
+                onClick={(e) => navTo(e, link.href)}
                 className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
                   active
                     ? "bg-[var(--accent)] text-white"
@@ -68,7 +74,7 @@ export default function Nav() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setMenuOpen(false)}
+                  onClick={(e) => { setMenuOpen(false); navTo(e, link.href); }}
                   className={`rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
                     active
                       ? "bg-[var(--accent)] text-white"
