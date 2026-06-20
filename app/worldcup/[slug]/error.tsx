@@ -1,7 +1,8 @@
 "use client";
 
+import Link from "next/link";
+
 export default function MatchError({
-  error,
   reset,
 }: {
   error: Error & { digest?: string };
@@ -19,12 +20,20 @@ export default function MatchError({
         <p className="mt-2 text-sm text-stone-500">
           The match data service is temporarily unavailable. Please try again.
         </p>
-        <button
-          onClick={reset}
-          className="mt-6 rounded-lg bg-stone-800 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-700"
-        >
-          Try again
-        </button>
+        <div className="mt-6 flex items-center justify-center gap-3">
+          <button
+            onClick={reset}
+            className="rounded-lg bg-stone-800 px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-stone-700"
+          >
+            Try again
+          </button>
+          <Link
+            href="/"
+            className="rounded-lg border border-stone-200 px-6 py-2.5 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-50"
+          >
+            Back to matches
+          </Link>
+        </div>
       </div>
     </div>
   );

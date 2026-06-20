@@ -73,10 +73,14 @@ export async function getIoTodaysFixtures(): Promise<IoMatch[]> {
   if (cached) return cached;
 
   try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5_000);
     const res = await fetch(`${IO_API_BASE}/fixtures/today`, {
       headers: { Authorization: `Bearer ${KEY}` },
       cache: "no-store",
+      signal: controller.signal,
     });
+    clearTimeout(timeout);
     if (!res.ok) return [];
     const json = (await res.json()) as IoTodaysResponse;
     if (!json.success) return [];

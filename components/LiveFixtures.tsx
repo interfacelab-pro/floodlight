@@ -1,19 +1,32 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import type { Match } from "@/lib/types";
 import MatchCard from "./MatchCard";
+import { loadCached, saveCached, CACHE_TTL } from "@/lib/client-storage";
+
+const FIXTURES_KEY = "fixtures";
 
 export default function LiveFixtures() {
   const [fixtures, setFixtures] = useState<Match[]>([]);
   const [loading, setLoading] = useState(true);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
+    const cached = loadCached<Match[]>(FIXTURES_KEY);
+    if (cached && cached.length > 0) {
+      setFixtures(cached);
+      setLoading(false);
+    }
+
     async function fetchFixtures() {
       try {
         const res = await fetch("/api/fixtures");
         const data = await res.json();
-        if (Array.isArray(data)) setFixtures(data);
+        if (Array.isArray(data) && data.length > 0) {
+          setFixtures(data);
+          saveCached(FIXTURES_KEY, data, CACHE_TTL.fixtures);
+        }
       } catch {
         // keep previous data on error
       } finally {
@@ -22,9 +35,38 @@ export default function LiveFixtures() {
     }
 
     fetchFixtures();
-    const interval = setInterval(fetchFixtures, 30_000);
-    return () => clearInterval(interval);
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
   }, []);
+
+  useEffect(() => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+
+    const hasLive = fixtures.some((m) => m.status === "live");
+    if (hasLive) {
+      intervalRef.current = setInterval(async () => {
+        try {
+          const res = await fetch("/api/fixtures");
+          const data = await res.json();
+          if (Array.isArray(data) && data.length > 0) {
+            setFixtures(data);
+            saveCached(FIXTURES_KEY, data, CACHE_TTL.fixtures);
+          }
+        } catch {
+          // keep previous data on error
+        }
+      }, 60_000);
+    }
+
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [fixtures]);
 
   const now = new Date();
   const todayStr = now.toISOString().split("T")[0];

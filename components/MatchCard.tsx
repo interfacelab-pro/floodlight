@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import type { Match } from "@/lib/types";
 import { matchSlug } from "@/lib/utils";
 
@@ -50,7 +51,7 @@ export default function MatchCard({ match }: { match: Match }) {
   const hasScore = match.homeScore !== null && match.awayScore !== null;
 
   return (
-    <a
+    <Link
       href={`/worldcup/${matchSlug(match)}`}
       className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2 py-2 transition-shadow hover:shadow-sm sm:gap-3 sm:px-4 sm:py-3"
     >
@@ -89,6 +90,6 @@ export default function MatchCard({ match }: { match: Match }) {
           {s.text}
         </span>
       </div>
-    </a>
+    </Link>
   );
 }

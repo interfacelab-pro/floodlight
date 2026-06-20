@@ -1,6 +1,8 @@
 import { getStandings } from "@/lib/api";
 import GroupTable from "@/components/GroupTable";
 
+export const revalidate = 600;
+
 export default async function StandingsPage() {
   const groups = await getStandings();
 

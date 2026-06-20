@@ -1,5 +1,5 @@
 import { getCached, setCache } from "./cache";
-import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_MS } from "./constants";
+import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_FIXTURES, CACHE_TTL_STANDINGS, CACHE_TTL_SCORERS } from "./constants";
 import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry } from "./types";
 import { matchTeamPairFromSlug } from "./utils";
 import { getIoTodaysFixtures, matchIoExtra } from "./io-api";
@@ -154,7 +154,7 @@ export async function getFixtures(): Promise<Match[]> {
       }
     }
 
-    setCache(cacheKey, fixtures, CACHE_TTL_MS);
+    setCache(cacheKey, fixtures, CACHE_TTL_FIXTURES);
     return fixtures;
   }
 
@@ -229,7 +229,7 @@ export async function getStandings(): Promise<GroupData[]> {
           points: t.points,
         })),
       }));
-    setCache(cacheKey, groups, CACHE_TTL_MS);
+    setCache(cacheKey, groups, CACHE_TTL_STANDINGS);
     return groups;
   }
 
@@ -282,7 +282,7 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
       penalties: s.penalties,
       played: s.playedMatches,
     }));
-    setCache(cacheKey, scorers, CACHE_TTL_MS);
+    setCache(cacheKey, scorers, CACHE_TTL_SCORERS);
     return scorers;
   }
 
@@ -298,7 +298,7 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
     const fixtures = await getFixtures();
     const fromFixtures = fixtures.find((m) => m.id.toString() === id) ?? null;
     if (fromFixtures) {
-      setCache(cacheKey, fromFixtures, CACHE_TTL_MS);
+      setCache(cacheKey, fromFixtures, CACHE_TTL_FIXTURES);
       return fromFixtures;
     }
   }

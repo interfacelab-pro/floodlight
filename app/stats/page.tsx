@@ -1,5 +1,7 @@
 import { getTopScorers } from "@/lib/api";
 
+export const revalidate = 900;
+
 export default async function StatsPage() {
   const scorers = await getTopScorers();
 
@@ -58,10 +60,10 @@ export default async function StatsPage() {
                     {s.goals}
                   </td>
                   <td className="hidden px-1.5 py-2 text-center text-stone-500 sm:table-cell sm:px-3 sm:py-3">
-                    {s.assists ?? "—"}
+                    {s.assists ?? "\u2014"}
                   </td>
                   <td className="hidden px-1.5 py-2 text-center text-stone-500 sm:table-cell sm:px-3 sm:py-3">
-                    {s.penalties ?? "—"}
+                    {s.penalties ?? "\u2014"}
                   </td>
                   <td className="hidden px-1.5 py-2 text-center text-stone-500 sm:table-cell sm:px-3 sm:py-3">
                     {s.played}

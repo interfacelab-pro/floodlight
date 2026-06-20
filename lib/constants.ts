@@ -8,7 +8,9 @@ export const WORLD_CUP_LEAGUE_ID = 50;
 
 export const WORLD_CUP_SEASON_ID = 618;
 
-export const CACHE_TTL_MS = 30_000;
+export const CACHE_TTL_FIXTURES = 30_000;
+export const CACHE_TTL_STANDINGS = 300_000;
+export const CACHE_TTL_SCORERS = 600_000;
 
 export const GROUPS = [
   "A", "B", "C", "D", "E", "F",
