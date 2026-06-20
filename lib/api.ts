@@ -307,6 +307,38 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
   return null;
 }
 
+export function getMatchBySlugCached(slug: string): Match | null {
+  const idPrefix = slug.match(/^(\d+)-/);
+  if (idPrefix) {
+    const cacheKey = `match-${idPrefix[1]}`;
+    const cached = getCached<Match>(cacheKey);
+    if (cached) return cached;
+  }
+
+  const fixtures = getCached<Match[]>("fixtures");
+  if (!fixtures) return null;
+
+  const pair = matchTeamPairFromSlug(slug);
+  if (!pair) return null;
+
+  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+
+  const candidates = fixtures.filter((m) => {
+    const homeName = m.homeTeam?.name;
+    const awayName = m.awayTeam?.name;
+    if (!homeName || !awayName) return false;
+    return normalize(homeName) === normalize(pair.home) && normalize(awayName) === normalize(pair.away);
+  });
+
+  if (candidates.length === 0) return null;
+
+  return candidates.length === 1
+    ? candidates[0]
+    : (candidates.find((m) => m.status === "live")
+      ?? candidates.find((m) => m.status === "scheduled")
+      ?? candidates.sort((a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime())[0]);
+}
+
 export async function getMatchBySlug(slug: string): Promise<Match | null> {
   const idPrefix = slug.match(/^(\d+)-/);
   if (idPrefix) {

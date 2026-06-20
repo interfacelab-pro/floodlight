@@ -1,12 +1,10 @@
-import { Suspense } from "react";
-import { getMatchBySlug } from "@/lib/api";
+import { getMatchBySlug, getMatchBySlugCached } from "@/lib/api";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import LocalTimeDisplay from "@/components/LocalTimeDisplay";
 import Countdown from "@/components/Countdown";
 import LiveBadge from "@/components/LiveBadge";
-import MatchLoading from "./loading";
 
 function stageLabel(stage: string): string {
   if (stage === "GROUP_STAGE") return "Group Stage";
@@ -40,7 +38,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const match = await getMatchBySlug(slug);
+  const match = getMatchBySlugCached(slug);
   if (!match) return { title: "Match Not Found" };
 
   const home = match.homeTeam.name;
@@ -101,15 +99,6 @@ export default async function MatchPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-
-  return (
-    <Suspense fallback={<MatchLoading />}>
-      <MatchContent slug={slug} />
-    </Suspense>
-  );
-}
-
-async function MatchContent({ slug }: { slug: string }) {
   const match = await getMatchBySlug(slug);
   if (!match) notFound();
 
