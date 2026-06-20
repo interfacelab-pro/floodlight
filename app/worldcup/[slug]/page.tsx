@@ -202,6 +202,65 @@ export default async function MatchPage({
             )}
           </div>
 
+          {/* xG & Odds from footballdata.io */}
+          {match.ioExtra && match.ioExtra.xg && (
+            <>
+              <div className="mx-4 border-t border-stone-100 sm:mx-5" />
+              <div className="px-4 py-3 sm:px-5 sm:py-4">
+                <div className="grid grid-cols-2 gap-4 text-xs sm:text-sm">
+                  <div>
+                    <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">xG</span>
+                    <div className="mt-1 flex items-center gap-3">
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between text-stone-600">
+                          <span>{match.homeTeam.name}</span>
+                          <span className="font-semibold tabular-nums">{match.ioExtra.xg.home.toFixed(1)}</span>
+                        </div>
+                        <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                          <div
+                            className="h-full rounded-full bg-stone-600 transition-all"
+                            style={{ width: `${Math.min((match.ioExtra.xg.home / 4) * 100, 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between text-stone-600">
+                          <span>{match.awayTeam.name}</span>
+                          <span className="font-semibold tabular-nums">{match.ioExtra.xg.away.toFixed(1)}</span>
+                        </div>
+                        <div className="mt-0.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-100">
+                          <div
+                            className="h-full rounded-full bg-stone-600 transition-all"
+                            style={{ width: `${Math.min((match.ioExtra.xg.away / 4) * 100, 100)}%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {match.ioExtra.odds && match.status !== "finished" && (
+                    <div>
+                      <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">Odds</span>
+                      <div className="mt-1 space-y-0.5 text-stone-600">
+                        <div className="flex justify-between">
+                          <span>{match.homeTeam.name}</span>
+                          <span className="font-semibold tabular-nums">{match.ioExtra.odds.homeWin.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Draw</span>
+                          <span className="font-semibold tabular-nums">{match.ioExtra.odds.draw.toFixed(2)}</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>{match.awayTeam.name}</span>
+                          <span className="font-semibold tabular-nums">{match.ioExtra.odds.awayWin.toFixed(2)}</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+
           {/* Divider */}
           {(match.venue || match.referees.length > 0) && (
             <>

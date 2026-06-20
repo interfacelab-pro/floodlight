@@ -2,6 +2,7 @@ import { getCached, setCache } from "./cache";
 import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_MS } from "./constants";
 import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry } from "./types";
 import { matchTeamPairFromSlug } from "./utils";
+import { getIoTodaysFixtures, matchIoExtra } from "./io-api";
 
 const KEY = process.env.FOOTBALL_DATA_KEY;
 const inflight = new Map<string, Promise<unknown>>();
@@ -144,6 +145,15 @@ export async function getFixtures(): Promise<Match[]> {
 
   if (data?.matches) {
     const fixtures = data.matches.map(mapMatch);
+
+    // Enrich with footballdata.io data (xG, odds, probabilities)
+    const ioMatches = await getIoTodaysFixtures();
+    if (ioMatches.length > 0) {
+      for (const match of fixtures) {
+        match.ioExtra = matchIoExtra(ioMatches, match.homeTeam.name, match.awayTeam.name, match.utcDate);
+      }
+    }
+
     setCache(cacheKey, fixtures, CACHE_TTL_MS);
     return fixtures;
   }
@@ -301,6 +311,10 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
   clearTimeout(timeout);
   if (data?.id) {
     const match = mapMatch(data);
+    const ioMatches = await getIoTodaysFixtures();
+    if (ioMatches.length > 0) {
+      match.ioExtra = matchIoExtra(ioMatches, match.homeTeam.name, match.awayTeam.name, match.utcDate);
+    }
     return match;
   }
 

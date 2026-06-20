@@ -13,17 +13,18 @@
 - **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 - **Articles** (`/articles`) — Blog posts about World Cup 2026 results, standings, schedule, Golden Boot race, bracket predictions, and more. Each article has its own page with markdown-rendered content.
-- **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, and local time display. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Shows a loading skeleton while data is being fetched, and has an error screen if something goes wrong.
+- **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, local time display, xG (expected goals) bar chart, and betting odds when available. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Shows a loading skeleton while data is being fetched, and has an error screen if something goes wrong.
 
 ## API Routes
 - `/api/fixtures` — Returns all World Cup fixtures as JSON
 - `/api/standings` — Returns all group standings as JSON
 - `/api/match/[id]` — Returns a single match's data
 
-## Data Source
-- **Primary:** football-data.org (v4) — fetches live data for the 2026 World Cup
-- **Caching:** In-memory cache with 60-second TTL to protect API quota
-- **API Key:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
+## Data Sources
+- **football-data.org** (v4) — Main data source for fixtures, group standings, top scorers, referees, goal events, half-time scores, and venue info.
+- **footballdata.io** (v1) — Secondary data source for xG (expected goals), betting odds, win probabilities, and team logo URLs. Merged into match detail pages when available.
+- **Caching:** In-memory cache with 30-second TTL for football-data.org, 120-second TTL for footballdata.io (to stay within rate limits).
+- **API Keys:** Set via `FOOTBALL_DATA_KEY` and `FOOTBALL_DATA_IO_KEY` in `.env.local`
 
 ## Components
 - **MatchDetail Skeleton** — A loading skeleton shown on the match detail page while data is being fetched. Displays placeholder boxes for the header, scoreboard, and info section so the page doesn't appear blank.

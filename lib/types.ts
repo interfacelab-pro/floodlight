@@ -25,6 +25,12 @@ export interface Goal {
   assist: string | null;
 }
 
+export interface IoExtra {
+  xg: { home: number; away: number; total: number } | null;
+  odds: { homeWin: number; draw: number; awayWin: number } | null;
+  probabilities: { homeWin: number; draw: number; awayWin: number } | null;
+}
+
 export interface Match {
   id: number;
   date: string;
@@ -43,6 +49,7 @@ export interface Match {
   venue: string | null;
   referees: Referee[];
   goals: Goal[];
+  ioExtra?: IoExtra | null;
 }
 
 export interface GroupStanding {
