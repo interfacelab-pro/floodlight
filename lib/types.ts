@@ -1,6 +1,7 @@
 export interface TeamInfo {
   id: number;
   name: string;
+  shortName: string;
   crest: string;
 }
 
@@ -33,16 +34,43 @@ export interface Match {
   status: "scheduled" | "live" | "finished";
   rawStatus: string;
   minute: number | null;
+  matchday: number;
+  duration: string;
   homeTeam: TeamInfo;
   awayTeam: TeamInfo;
   homeScore: number | null;
   awayScore: number | null;
   halfTimeScore: ScoreDetail | null;
+  extraTimeScore: ScoreDetail | null;
+  penaltyScore: ScoreDetail | null;
   group: string;
   stage: string;
   venue: string | null;
   referees: Referee[];
   goals: Goal[];
+}
+
+export interface Player {
+  id: number;
+  name: string;
+  position: string;
+  dateOfBirth: string;
+  nationality: string;
+}
+
+export interface TeamDetail {
+  id: number;
+  name: string;
+  shortName: string;
+  tla: string;
+  crest: string;
+  address: string;
+  website: string;
+  founded: number;
+  clubColors: string;
+  venue: string;
+  coach: { name: string } | null;
+  squad: Player[];
 }
 
 export interface GroupStanding {
