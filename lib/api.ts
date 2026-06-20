@@ -309,18 +309,34 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
 }
 
 export function getMatchBySlugCached(slug: string): Match | null {
+  console.log("[GETMATCH_DEBUG] getMatchBySlugCached called with slug:", slug);
+
   const idPrefix = slug.match(/^(\d+)-/);
   if (idPrefix) {
     const cacheKey = `match-${idPrefix[1]}`;
     const cached = getCached<Match>(cacheKey);
-    if (cached) return cached;
+    if (cached) {
+      console.log("[GETMATCH_DEBUG] Found by cached ID:", idPrefix[1], "match:", cached.homeTeam?.name, "vs", cached.awayTeam?.name);
+      return cached;
+    }
+    console.log("[GETMATCH_DEBUG] No cached match for ID:", idPrefix[1]);
+  } else {
+    console.log("[GETMATCH_DEBUG] No numeric ID prefix found in slug");
   }
 
   const fixtures = getCached<Match[]>("fixtures");
-  if (!fixtures) return null;
+  if (!fixtures) {
+    console.log("[GETMATCH_DEBUG] No cached fixtures available");
+    return null;
+  }
+  console.log("[GETMATCH_DEBUG] Cached fixtures count:", fixtures.length);
 
   const pair = matchTeamPairFromSlug(slug);
-  if (!pair) return null;
+  if (!pair) {
+    console.log("[GETMATCH_DEBUG] Failed to parse team pair from slug");
+    return null;
+  }
+  console.log("[GETMATCH_DEBUG] Lookup pair:", JSON.stringify(pair));
 
   const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 
@@ -328,28 +344,49 @@ export function getMatchBySlugCached(slug: string): Match | null {
     const homeName = m.homeTeam?.name;
     const awayName = m.awayTeam?.name;
     if (!homeName || !awayName) return false;
-    return normalize(homeName) === normalize(pair.home) && normalize(awayName) === normalize(pair.away);
+    const match = normalize(homeName) === normalize(pair.home) && normalize(awayName) === normalize(pair.away);
+    if (match) console.log("[GETMATCH_DEBUG] candidate match:", m.homeTeam?.name, "vs", m.awayTeam?.name, "id:", m.id);
+    return match;
   });
+
+  console.log("[GETMATCH_DEBUG] Candidates found:", candidates.length);
 
   if (candidates.length === 0) return null;
 
-  return candidates.length === 1
+  const result = candidates.length === 1
     ? candidates[0]
     : (candidates.find((m) => m.status === "live")
       ?? candidates.find((m) => m.status === "scheduled")
       ?? candidates.sort((a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime())[0]);
+
+  console.log("[GETMATCH_DEBUG] Selected match:", result.homeTeam?.name, "vs", result.awayTeam?.name, "id:", result.id);
+  return result;
 }
 
 export async function getMatchBySlug(slug: string): Promise<Match | null> {
+  console.log("[GETMATCH_DEBUG] getMatchBySlug called with slug:", slug);
+
   const idPrefix = slug.match(/^(\d+)-/);
   if (idPrefix) {
     const byId = await getMatchById(idPrefix[1]);
-    if (byId) return byId;
+    if (byId) {
+      console.log("[GETMATCH_DEBUG] Found by ID:", idPrefix[1], "match:", byId.homeTeam?.name, "vs", byId.awayTeam?.name);
+      return byId;
+    }
+    console.log("[GETMATCH_DEBUG] Not found by ID:", idPrefix[1]);
+  } else {
+    console.log("[GETMATCH_DEBUG] No numeric ID prefix in slug");
   }
 
   const fixtures = await getFixtures();
+  console.log("[GETMATCH_DEBUG] Total fixtures:", fixtures.length);
+
   const pair = matchTeamPairFromSlug(slug);
-  if (!pair) return null;
+  if (!pair) {
+    console.log("[GETMATCH_DEBUG] Failed to parse team pair from slug");
+    return null;
+  }
+  console.log("[GETMATCH_DEBUG] Lookup pair:", JSON.stringify(pair));
 
   const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
 
@@ -357,8 +394,12 @@ export async function getMatchBySlug(slug: string): Promise<Match | null> {
     const homeName = m.homeTeam?.name;
     const awayName = m.awayTeam?.name;
     if (!homeName || !awayName) return false;
-    return normalize(homeName) === normalize(pair.home) && normalize(awayName) === normalize(pair.away);
+    const match = normalize(homeName) === normalize(pair.home) && normalize(awayName) === normalize(pair.away);
+    if (match) console.log("[GETMATCH_DEBUG] candidate match:", m.homeTeam?.name, "vs", m.awayTeam?.name, "id:", m.id);
+    return match;
   });
+
+  console.log("[GETMATCH_DEBUG] Candidates found:", candidates.length);
 
   if (candidates.length === 0) return null;
 
@@ -368,10 +409,15 @@ export async function getMatchBySlug(slug: string): Promise<Match | null> {
       ?? candidates.find((m) => m.status === "scheduled")
       ?? candidates.sort((a, b) => new Date(b.utcDate).getTime() - new Date(a.utcDate).getTime())[0]);
 
+  console.log("[GETMATCH_DEBUG] Selected match:", match.homeTeam?.name, "vs", match.awayTeam?.name, "id:", match.id);
+
   // For live matches, fetch individual match data directly (skip cache)
   if (match.status === "live" || match.rawStatus === "IN_PLAY" || match.rawStatus === "PAUSED") {
     const fresh = await getMatchById(match.id.toString(), true);
-    if (fresh) return fresh;
+    if (fresh) {
+      console.log("[GETMATCH_DEBUG] Refreshed live match data");
+      return fresh;
+    }
   }
 
   return match;

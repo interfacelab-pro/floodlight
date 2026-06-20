@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, type MouseEvent } from "react";
 import type { Match } from "@/lib/types";
 import { matchSlug } from "@/lib/utils";
 
@@ -50,9 +51,34 @@ export default function MatchCard({ match }: { match: Match }) {
   const s = statusLabel(match);
   const hasScore = match.homeScore !== null && match.awayScore !== null;
 
+  // 🔍 DEBUG: log match data and slug on mount
+  useEffect(() => {
+    try {
+      const slug = matchSlug(match);
+      console.log("[MATCHCARD_DEBUG] Match data:", JSON.stringify({ id: match.id, home: match.homeTeam?.name, away: match.awayTeam?.name, slug }));
+    } catch (err) {
+      console.error("[MATCHCARD_DEBUG] Error in matchSlug:", err, "match:", JSON.stringify(match));
+    }
+  }, [match]);
+
+  const href = `/worldcup/${matchSlug(match)}`;
+  console.log("[MATCHCARD_DEBUG] href:", href);
+
+  function handleClick(e: MouseEvent<HTMLAnchorElement>) {
+    console.log("[MATCHCARD_CLICK] Clicked! href:", href, "matchId:", match.id);
+    try {
+      const slug = matchSlug(match);
+      console.log("[MATCHCARD_CLICK] resolved slug:", slug);
+    } catch (err) {
+      console.error("[MATCHCARD_CLICK] ERROR generating slug:", err);
+      e.preventDefault();
+    }
+  }
+
   return (
     <Link
-      href={`/worldcup/${matchSlug(match)}`}
+      href={href}
+      onClick={handleClick}
       className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-2 py-2 transition-shadow hover:shadow-sm sm:gap-3 sm:px-4 sm:py-3"
     >
       <span className="w-10 shrink-0 text-center text-[9px] font-medium uppercase text-stone-400 sm:w-16 sm:text-xs">

@@ -99,8 +99,13 @@ export default async function MatchPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  console.log("[MATCHPAGE_DEBUG] MatchPage rendered with slug:", slug);
   const match = await getMatchBySlug(slug);
-  if (!match) notFound();
+  console.log("[MATCHPAGE_DEBUG] match found:", !!match, match ? `${match.homeTeam?.name} vs ${match.awayTeam?.name}` : "null");
+  if (!match) {
+    console.log("[MATCHPAGE_DEBUG] Match not found, calling notFound()");
+    notFound();
+  }
 
   const hasScore = match.homeScore !== null && match.awayScore !== null;
   const hasHT = match.halfTimeScore?.home != null && match.halfTimeScore?.away != null;
