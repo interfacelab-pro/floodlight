@@ -13,7 +13,7 @@
 - **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 - **Articles** (`/articles`) — Blog posts about World Cup 2026 results, standings, schedule, Golden Boot race, bracket predictions, and more. Each article has its own page with markdown-rendered content.
-- **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, and local time display. URLs use descriptive slugs (e.g., `/worldcup/brazil-vs-argentina`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO.
+- **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, and local time display. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Shows a loading skeleton while data is being fetched, and has an error screen if something goes wrong.
 
 ## API Routes
 - `/api/fixtures` — Returns all World Cup fixtures as JSON
@@ -26,9 +26,11 @@
 - **API Key:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
 
 ## Components
+- **MatchDetail Skeleton** — A loading skeleton shown on the match detail page while data is being fetched. Displays placeholder boxes for the header, scoreboard, and info section so the page doesn't appear blank.
+- **MatchDetail Error** — An error screen that appears if the match data can't be loaded. Shows a friendly message and a "Try again" button.
 - **Nav** — Sticky top bar with "Floodlight" logo, Matches / Standings / Stats links. Active page highlighted in red.
 - **LiveFixtures** — Client component that fetches `/api/fixtures` every 60 seconds. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results.
-- **MatchCard** — Single match row showing group letter, team crests, team names, date, score, and status (elapsed minute like "34'" for live, "HT" for halftime, "FT" for finished, or kickoff time in local timezone). Links to SEO-friendly slug URLs like `/match/brazil-vs-argentina-123`. All times shown in user's local time.
+- **MatchCard** — Single match row showing group letter, team crests, team names, date, score, and status (elapsed minute like "34'" for live, "HT" for halftime, "FT" for finished, or kickoff time in local timezone). Links to match detail pages with unique URLs like `/worldcup/123-brazil-vs-argentina-2026`. All times shown in user's local time.
 - **LiveBadge** — Status badge for the match detail page showing "Live" with a pulsing dot, or "Half Time" during the break.
 - **GroupTable** — Full standings table for one group with team crest, position, P/W/D/L/GD/Pts columns. Top 2 highlighted with green background.
 - **Countdown** — Live countdown timer for upcoming matches, showing time remaining until kickoff.
@@ -44,6 +46,7 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 20, 2026: Fixed match detail page navigation — when clicking a match card, the match detail page now opens immediately instead of showing "Rendering" indefinitely. Added a loading skeleton that appears right away during navigation, and the match content streams in when ready. Also added an error screen if the match data can't be loaded. Added timeouts to API calls so they fail fast instead of hanging forever.
 - June 20, 2026: Added Articles section with 10 full-length blog posts — World Cup 2026 Results Today, Group Standings, Schedule, Golden Boot Race, Bracket Predictions, USMNT Guide, Host Cities, Format Explained, Players to Watch, and Upset Stories. Each article has its own page at `/articles/[slug]` with SEO metadata. Articles link added to nav.
 - June 20, 2026: Removed elapsed match minute display (e.g., "34'") — live matches now simply show "LIVE" since the minute calculation was unreliable due to kickoff time differences
 - June 20, 2026: Site is now fully mobile responsive — all pages adapt to phone screens with tighter spacing, truncated text, hidden secondary columns, and better touch targets

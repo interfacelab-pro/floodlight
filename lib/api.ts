@@ -6,19 +6,43 @@ import { matchTeamPairFromSlug } from "./utils";
 const KEY = process.env.FOOTBALL_DATA_KEY;
 const inflight = new Map<string, Promise<unknown>>();
 
-async function fetchJSON<T>(endpoint: string, signal?: AbortSignal): Promise<T | null> {
+const DEFAULT_FETCH_TIMEOUT = 8_000;
+
+async function fetchJSON<T>(endpoint: string, signal?: AbortSignal, timeoutMs = DEFAULT_FETCH_TIMEOUT): Promise<T | null> {
   if (!KEY) return null;
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+
+  const combinedSignal = signal
+    ? anySignal([signal, controller.signal])
+    : controller.signal;
+
   try {
     const res = await fetch(`${API_BASE}${endpoint}`, {
       headers: { "X-Auth-Token": KEY },
       cache: "no-store",
-      signal,
+      signal: combinedSignal,
     });
+    clearTimeout(timeout);
     if (!res.ok) return null;
     return (await res.json()) as T;
   } catch {
+    clearTimeout(timeout);
     return null;
   }
+}
+
+function anySignal(signals: AbortSignal[]): AbortSignal {
+  const controller = new AbortController();
+  for (const signal of signals) {
+    if (signal.aborted) {
+      controller.abort(signal.reason);
+      return controller.signal;
+    }
+    signal.addEventListener("abort", () => controller.abort(signal.reason), { once: true });
+  }
+  return controller.signal;
 }
 
 async function dedupedFetch<T>(key: string, fn: () => Promise<T>): Promise<T> {
@@ -284,6 +308,12 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
 }
 
 export async function getMatchBySlug(slug: string): Promise<Match | null> {
+  const idPrefix = slug.match(/^(\d+)-/);
+  if (idPrefix) {
+    const byId = await getMatchById(idPrefix[1]);
+    if (byId) return byId;
+  }
+
   const fixtures = await getFixtures();
   const pair = matchTeamPairFromSlug(slug);
   if (!pair) return null;
