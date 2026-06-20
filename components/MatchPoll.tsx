@@ -48,6 +48,15 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
   async function vote(choice: "home" | "away" | "draw") {
     setVoting(true);
     setError("");
+
+    // Optimistic update — show result immediately
+    const prev = data?.poll ?? { home_votes: 0, away_votes: 0, draw_votes: 0, total_votes: 0 };
+    const optimistic = { ...prev, total_votes: prev.total_votes + 1 };
+    if (choice === "home") optimistic.home_votes++;
+    else if (choice === "away") optimistic.away_votes++;
+    else optimistic.draw_votes++;
+    setData({ poll: optimistic, userVote: choice });
+
     try {
       const res = await fetch("/api/polls", {
         method: "POST",
@@ -57,11 +66,14 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
       const json = await res.json();
       if (!res.ok) {
         setError(json.error === "already voted" ? "You already voted on this match" : json.error);
+        // Revert optimistic update on error
+        setData(data);
         return;
       }
       setData(json);
     } catch {
       setError("Vote failed. Try again.");
+      setData(data); // revert
     } finally {
       setVoting(false);
     }
@@ -101,7 +113,7 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
       <button
         onClick={() => vote(choice)}
         disabled={voting}
-        className="w-full rounded-md border border-stone-200 px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
+        className="w-full cursor-pointer rounded-md border border-stone-200 px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
       >
         {label}
       </button>
