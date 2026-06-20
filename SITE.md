@@ -13,29 +13,27 @@
 - **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 - **Articles** (`/articles`) — Blog posts about World Cup 2026 results, standings, schedule, Golden Boot race, bracket predictions, and more. Each article has its own page with markdown-rendered content.
-- **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, local time display, xG (expected goals) bar chart, and betting odds when available. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Shows a loading skeleton while data is being fetched, and has an error screen if something goes wrong.
+- **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, local time display, and venue info. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Server-rendered with data (no loading state).
 
 ## API Routes
 - `/api/fixtures` — Returns all World Cup fixtures as JSON
 - `/api/standings` — Returns all group standings as JSON
+- `/api/scorers` — Returns top scorers as JSON
 - `/api/match/[id]` — Returns a single match's data
 
 ## Data Sources
-- **football-data.org** (v4) — Main data source for fixtures, group standings, top scorers, referees, goal events, half-time scores, and venue info.
-- **footballdata.io** (v1) — Secondary data source for xG (expected goals), betting odds, win probabilities, and team logo URLs. Merged into match detail pages when available.
-- **Caching:** In-memory cache with 30-second TTL for football-data.org, 120-second TTL for footballdata.io (to stay within rate limits).
-- **API Keys:** Set via `FOOTBALL_DATA_KEY` and `FOOTBALL_DATA_IO_KEY` in `.env.local`
+- **football-data.org** (v4) — The only data source. Provides fixtures, group standings, top scorers, referees, goal events, half-time scores, and venue info.
+- **Caching:** In-memory cache with 30-second TTL for fixtures, 5-minute TTL for standings, 10-minute TTL for scorers. Standings and Stats pages also use Next.js `revalidate` for framework-level caching.
+- **API Keys:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
 
 ## Components
-- **MatchDetail Skeleton** — A loading skeleton shown on the match detail page while data is being fetched. Displays placeholder boxes for the header, scoreboard, and info section so the page doesn't appear blank.
-- **MatchDetail Error** — An error screen that appears if the match data can't be loaded. Shows a friendly message and a "Try again" button.
 - **Nav** — Sticky top bar with "Floodlight" logo, Matches / Standings / Stats links. Active page highlighted in red.
-- **LiveFixtures** — Client component that fetches `/api/fixtures` every 60 seconds. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results.
-- **MatchCard** — Single match row showing group letter, team crests, team names, date, score, and status (elapsed minute like "34'" for live, "HT" for halftime, "FT" for finished, or kickoff time in local timezone). Links to match detail pages with unique URLs like `/worldcup/123-brazil-vs-argentina-2026`. All times shown in user's local time.
+- **LiveFixtures** — Client component that fetches `/api/fixtures` on load, then polls every 60 seconds only when live matches exist. Uses localStorage to cache fixtures for instant repeat loads. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results.
+- **MatchCard** — Single match row showing group letter, team crests, team names, date, score, and status (LIVE, HT, FT, or kickoff time in local timezone). Links to match detail pages with unique URLs like `/worldcup/123-brazil-vs-argentina-2026`. All times shown in user's local time.
 - **LiveBadge** — Status badge for the match detail page showing "Live" with a pulsing dot, or "Half Time" during the break.
 - **GroupTable** — Full standings table for one group with team crest, position, P/W/D/L/GD/Pts columns. Top 2 highlighted with green background.
 - **Countdown** — Live countdown timer for upcoming matches, showing time remaining until kickoff.
-- **LocalTimeDisplay** — Converts UTC match times to the user's local timezone.
+- **LocalTimeDisplay** — Converts UTC match times to the user's local timezone. Uses suppressHydrationWarning to avoid server/client timezone mismatch.
 
 ## Mobile Responsiveness
 The site is fully responsive and works great on phones:
@@ -48,10 +46,9 @@ The site is fully responsive and works great on phones:
 
 ## Recent Changes
 - June 20, 2026: Fixed match detail page navigation — when clicking a match card, the match detail page now opens immediately instead of showing "Rendering" indefinitely. Added a loading skeleton that appears right away during navigation, and the match content streams in when ready. Also added an error screen if the match data can't be loaded. Added timeouts to API calls so they fail fast instead of hanging forever.
-- June 21, 2026: Fixed broken navigation from match detail page — the back button, navbar links, and logo were not working after opening a match. Three root causes fixed: (1) MatchCard used a plain `<a>` tag instead of Next.js `<Link>`, causing a full page reload that bypassed client-side navigation and the loading skeleton; (2) the footballdata.io fetch had no timeout, so the server could hang indefinitely and trap the user on a loading page; (3) LocalTimeDisplay had a hydration mismatch (server timezone vs client timezone) that could break the Next.js router.
-- June 21, 2026: Smart caching architecture — (1) Standings & Stats: server-side rendering with framework-level `revalidate` caching (10-15 min) + in-memory cache (5-10 min TTL) = minimal API calls, instant page loads. (2) Homepage: client component with localStorage caching for past matches + API polling for live matches only. (3) Match detail: client component that checks localStorage first (instant load if you've visited the matches page), falls back to API for live matches or uncached matches. API is NOT rate-limited (confirmed by direct testing: 104 matches, 12 groups, 10 scorers all return 200).
-- June 21, 2026: Diagnosed and fixed "Rendering..." issue on Standings and Stats pages. Root cause: Ship Studio shows "Rendering..." when a page's initial HTML contains a loading state (like "Loading standings...") instead of actual content. Client components that fetch data on mount show a loading state in the initial HTML. Standings and Stats pages reverted to server components that render fully with data on the server. Added `revalidate = 600` (10 min) for standings and `revalidate = 900` (15 min) for stats. Also added smart in-memory cache TTLs: 30s for fixtures, 5 min for standings, 10 min for scorers.
-- June 21, 2026: Fixed match detail page freezing ("Rendering..." infinite hang) — the useSyncExternalStore hook was creating new object references on every call, causing an infinite render loop in React 19. Replaced with a Promise.resolve().then() pattern.
+- June 21, 2026: Removed footballdata.io integration entirely (xG, odds, probabilities). This was the root cause of the long-standing "Rendering..." issue on the match detail page — the second API call added latency and loading states that Ship Studio's preview couldn't handle. Match detail is now a pure server component that renders with data from football-data.org only. The site now uses a single data source, no loading states on any page, and smart caching (in-memory + Next.js revalidate).
+- June 21, 2026: Fixed broken navigation from match detail page — the back button, navbar links, and logo were not working after opening a match. Three root causes fixed: (1) MatchCard used a plain `<a>` tag instead of Next.js `<Link>`, causing a full page reload that bypassed client-side navigation; (2) the footballdata.io fetch had no timeout, so the server could hang indefinitely; (3) LocalTimeDisplay had a hydration mismatch (server timezone vs client timezone) that could break the Next.js router.
+- June 21, 2026: Smart caching architecture — (1) Standings & Stats: server-side rendering with framework-level `revalidate` caching (10-15 min) + in-memory cache (5-10 min TTL) = minimal API calls, instant page loads. (2) Homepage: client component with localStorage caching for fixtures + API polling for live matches only. API is NOT rate-limited (confirmed by direct testing).
 - June 20, 2026: Added Articles section with 10 full-length blog posts — World Cup 2026 Results Today, Group Standings, Schedule, Golden Boot Race, Bracket Predictions, USMNT Guide, Host Cities, Format Explained, Players to Watch, and Upset Stories. Each article has its own page at `/articles/[slug]` with SEO metadata. Articles link added to nav.
 - June 20, 2026: Removed elapsed match minute display (e.g., "34'") — live matches now simply show "LIVE" since the minute calculation was unreliable due to kickoff time differences
 - June 20, 2026: Site is now fully mobile responsive — all pages adapt to phone screens with tighter spacing, truncated text, hidden secondary columns, and better touch targets
