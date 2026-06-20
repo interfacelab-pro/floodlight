@@ -1,6 +1,6 @@
 import { getCached, setCache } from "./cache";
 import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_MS } from "./constants";
-import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry, TeamDetail, Player } from "./types";
+import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry } from "./types";
 import { matchTeamPairFromSlug } from "./utils";
 
 const KEY = process.env.FOOTBALL_DATA_KEY;
@@ -38,7 +38,6 @@ function parseStatus(raw: string): Match["status"] {
 interface FDTeam {
   id: number;
   name: string;
-  shortName?: string;
   crest: string;
 }
 
@@ -48,12 +47,8 @@ interface FDScoreDetail {
 }
 
 interface FDScore {
-  winner: string | null;
-  duration: string;
   fullTime: FDScoreDetail;
   halfTime: FDScoreDetail | null;
-  extraTime: FDScoreDetail | null;
-  penalties: FDScoreDetail | null;
 }
 
 interface FDReferee {
@@ -76,7 +71,6 @@ interface FDMatch {
   id: number;
   utcDate: string;
   status: string;
-  matchday: number;
   stage: string;
   group: string | null;
   homeTeam: FDTeam;
@@ -137,12 +131,6 @@ function mapMatch(m: FDMatch): Match {
   const halfTimeScore: ScoreDetail | null = m.score?.halfTime
     ? { home: m.score.halfTime.home, away: m.score.halfTime.away }
     : null;
-  const extraTimeScore: ScoreDetail | null = m.score?.extraTime
-    ? { home: m.score.extraTime.home, away: m.score.extraTime.away }
-    : null;
-  const penaltyScore: ScoreDetail | null = m.score?.penalties
-    ? { home: m.score.penalties.home, away: m.score.penalties.away }
-    : null;
   const referees: Referee[] = (m.referees ?? []).map((r) => ({
     id: r.id,
     name: r.name,
@@ -167,15 +155,11 @@ function mapMatch(m: FDMatch): Match {
     status: parseStatus(m.status),
     rawStatus: m.status,
     minute: null,
-    matchday: m.matchday ?? 0,
-    duration: m.score?.duration ?? "REGULAR",
-    homeTeam: { id: m.homeTeam.id, name: m.homeTeam.name, shortName: m.homeTeam.shortName ?? "", crest: m.homeTeam.crest },
-    awayTeam: { id: m.awayTeam.id, name: m.awayTeam.name, shortName: m.awayTeam.shortName ?? "", crest: m.awayTeam.crest },
+    homeTeam: { id: m.homeTeam.id, name: m.homeTeam.name, crest: m.homeTeam.crest },
+    awayTeam: { id: m.awayTeam.id, name: m.awayTeam.name, crest: m.awayTeam.crest },
     homeScore: m.score?.fullTime?.home ?? null,
     awayScore: m.score?.fullTime?.away ?? null,
     halfTimeScore,
-    extraTimeScore,
-    penaltyScore,
     group: (m.group ?? "").replace(/^GROUP[ _]?/i, ""),
     stage: m.stage ?? "",
     venue: m.venue ?? null,
@@ -200,7 +184,7 @@ export async function getStandings(): Promise<GroupData[]> {
         group: s.group.replace(/^GROUP[ _]?/i, ""),
         standings: s.table.map((t) => ({
           position: t.position,
-          team: { id: t.team.id, name: t.team.name, shortName: t.team.shortName ?? "", crest: t.team.crest },
+          team: { id: t.team.id, name: t.team.name, crest: t.team.crest },
           played: t.playedGames,
           won: t.won,
           drawn: t.draw,
@@ -329,104 +313,3 @@ export async function getMatchBySlug(slug: string): Promise<Match | null> {
 
   return match;
 }
-
-// Team endpoints
-
-interface FDSquadPlayer {
-  id: number;
-  name: string;
-  position: string;
-  dateOfBirth: string;
-  nationality: string;
-}
-
-interface FDTeamData {
-  id: number;
-  name: string;
-  shortName: string;
-  tla: string;
-  crest: string;
-  address: string;
-  website: string;
-  founded: number;
-  clubColors: string;
-  venue: string;
-  coach: { name: string } | null;
-  squad: FDSquadPlayer[];
-}
-
-interface FDTeamsResponse {
-  teams: FDTeamData[];
-}
-
-export async function getTeams(): Promise<TeamDetail[]> {
-  const cacheKey = "teams";
-  const cached = getCached<TeamDetail[]>(cacheKey);
-  if (cached) return cached;
-
-  const data = await dedupedFetch<FDTeamsResponse | null>(cacheKey, () =>
-    fetchJSON<FDTeamsResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/teams`)
-  );
-
-  if (data?.teams) {
-    const teams: TeamDetail[] = data.teams.map((t) => ({
-      id: t.id,
-      name: t.name,
-      shortName: t.shortName,
-      tla: t.tla,
-      crest: t.crest,
-      address: t.address ?? "",
-      website: t.website ?? "",
-      founded: t.founded ?? 0,
-      clubColors: t.clubColors ?? "",
-      venue: t.venue ?? "",
-      coach: t.coach ?? null,
-      squad: (t.squad ?? []).map((p) => ({
-        id: p.id,
-        name: p.name,
-        position: p.position,
-        dateOfBirth: p.dateOfBirth,
-        nationality: p.nationality,
-      })),
-    }));
-    setCache(cacheKey, teams, CACHE_TTL_MS);
-    return teams;
-  }
-
-  return [];
-}
-
-export async function getTeamById(id: number): Promise<TeamDetail | null> {
-  const teams = await getTeams();
-  return teams.find((t) => t.id === id) ?? null;
-}
-
-export async function getTeamByName(name: string): Promise<TeamDetail | null> {
-  const teams = await getTeams();
-  const normalize = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "");
-  return teams.find((t) => normalize(t.name) === normalize(name)) ?? null;
-}
-
-export async function getTeamMatches(teamId: number): Promise<Match[]> {
-  const cacheKey = `team-matches-${teamId}`;
-  const cached = getCached<Match[]>(cacheKey);
-  if (cached) return cached;
-
-  const data = await dedupedFetch<FDMatchResponse | null>(cacheKey, () =>
-    fetchJSON<FDMatchResponse>(`/teams/${teamId}/matches`)
-  );
-
-  if (data?.matches) {
-    const matches = data.matches.map(mapMatch);
-    setCache(cacheKey, matches, CACHE_TTL_MS);
-    return matches;
-  }
-
-  return [];
-}
-
-function teamSlug(name: string): string {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-export { teamSlug };

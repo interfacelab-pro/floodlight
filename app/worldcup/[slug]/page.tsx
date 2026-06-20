@@ -104,9 +104,6 @@ export default async function MatchPage({
 
   const hasScore = match.homeScore !== null && match.awayScore !== null;
   const hasHT = match.halfTimeScore?.home != null && match.halfTimeScore?.away != null;
-  const hasET = match.extraTimeScore?.home != null && match.extraTimeScore?.away != null;
-  const hasPens = match.penaltyScore?.home != null && match.penaltyScore?.away != null;
-  const wentToExtras = match.duration === "EXTRA_TIME" || match.duration === "PENALTY_SHOOTOUT";
 
   return (
     <>
@@ -164,21 +161,6 @@ export default async function MatchPage({
                     HT {match.halfTimeScore?.home} &ndash; {match.halfTimeScore?.away}
                   </div>
                 )}
-                {hasET && (
-                  <div className="text-[10px] text-stone-400 tabular-nums sm:text-xs">
-                    ET {match.extraTimeScore?.home} &ndash; {match.extraTimeScore?.away}
-                  </div>
-                )}
-                {hasPens && (
-                  <div className="text-[10px] font-medium text-stone-500 tabular-nums sm:text-xs">
-                    Pens {match.penaltyScore?.home} &ndash; {match.penaltyScore?.away}
-                  </div>
-                )}
-                {wentToExtras && (
-                  <div className="text-[9px] text-stone-300 uppercase sm:text-[10px]">
-                    {match.duration === "PENALTY_SHOOTOUT" ? "After Extra Time" : "Extra Time"}
-                  </div>
-                )}
                 <div>
                   {match.status === "live" ? (
                     <LiveBadge match={match} />
@@ -221,19 +203,11 @@ export default async function MatchPage({
           </div>
 
           {/* Divider */}
-          {(match.venue || match.referees.length > 0 || match.matchday > 0) && (
+          {(match.venue || match.referees.length > 0) && (
             <>
               <div className="mx-4 border-t border-stone-100 sm:mx-5" />
               <div className="px-4 py-3 sm:px-5 sm:py-4">
                 <div className="grid grid-cols-1 gap-3 text-xs sm:grid-cols-2 sm:gap-4 sm:text-sm">
-                  {match.matchday > 0 && (
-                    <div>
-                      <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">
-                        Matchday
-                      </span>
-                      <p className="mt-0.5 text-stone-700 sm:mt-1">{match.matchday}</p>
-                    </div>
-                  )}
                   {match.venue && (
                     <div>
                       <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">
