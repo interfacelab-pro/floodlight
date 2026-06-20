@@ -13,7 +13,7 @@
 - **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 - **Articles** (`/articles`) — Blog posts about World Cup 2026 results, standings, schedule, Golden Boot race, bracket predictions, and more. Each article has its own page with markdown-rendered content.
-- **Match Detail** (`/match/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, and local time display. URLs use descriptive slugs (e.g., `/match/germany-vs-brazil-123`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO.
+- **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, and local time display. URLs use descriptive slugs (e.g., `/worldcup/brazil-vs-argentina`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO.
 
 ## API Routes
 - `/api/fixtures` — Returns all World Cup fixtures as JSON
@@ -59,6 +59,7 @@ The site is fully responsive and works great on phones:
 - June 19, 2026: Added team crests to MatchCard, GroupTable, and match detail page
 - June 19, 2026: All times now display in user's local timezone
 - June 19, 2026: Improved match detail layout with card-style design and consistent border radius
+- June 20, 2026: Removed team detail pages, extra time/penalty scores, and matchday display to simplify the site
 
 ## How to Customize
 - **To change colors:** Edit `app/globals.css` — the `--accent` variable controls the red theme
@@ -85,15 +86,3 @@ The site is fully responsive and works great on phones:
 Set these in Cloudflare dashboard → your project → Settings → Environment Variables:
 - `FOOTBALL_DATA_KEY` — Your football-data.org API key
 
-## Recent Changes
-- **June 20, 2026:** Added full article body content for all 10 articles in `lib/articles.ts`:
-  - World Cup 2026 Results — full daily recap guide
-  - Group Standings — how the 12-group format works
-  - Schedule — dates, timezones, broadcast info
-  - Golden Boot — top scorers race and favorites
-  - Bracket & Predictions — expanded knockout format analysis
-  - USMNT — complete team preview for the home World Cup
-  - Host Cities & Stadiums — 16-venue fan guide
-  - 48-Team Format — groups and knockouts explained
-  - Players to Watch — stars lighting up the tournament
-  - Biggest Upsets — underdog stories and breakout moments
