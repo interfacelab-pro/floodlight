@@ -14,9 +14,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/articles`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
   ];
 
+  const now = new Date();
+
   const guidePages: MetadataRoute.Sitemap = articles.map((a) => ({
     url: `${baseUrl}/articles/${a.slug}`,
-    lastModified: new Date(a.publishedAt || Date.now()),
+    lastModified: now,
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
@@ -30,7 +32,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .filter((m) => m.homeTeam.name !== "TBD" && m.awayTeam.name !== "TBD")
       .map((m) => ({
         url: `${baseUrl}/worldcup/${matchSlug(m)}`,
-        lastModified: new Date(),
+        lastModified: now,
         changeFrequency: "always" as const,
         priority: 0.9,
       }));
@@ -40,7 +42,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const digests = await getDailyDigests();
     digestPages = digests.map((d) => ({
       url: `${baseUrl}/articles/${d.slug}`,
-      lastModified: new Date(d.date || Date.now()),
+      lastModified: now,
       changeFrequency: "never" as const,
       priority: 0.6,
     }));
