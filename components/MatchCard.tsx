@@ -77,8 +77,12 @@ export default function MatchCard({ match }: { match: Match }) {
     >
       {isLive && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="live-glow flex h-24 w-24 items-center justify-center">
-            <div className="h-3 w-3 rounded-full bg-white/40" />
+          <div className="relative flex h-80 w-80 items-center justify-center">
+            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "0s" }} />
+            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "1s" }} />
+            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "2s" }} />
+            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "3s" }} />
+            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "4s" }} />
           </div>
         </div>
       )}

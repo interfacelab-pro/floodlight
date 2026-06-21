@@ -128,16 +128,15 @@ main { flex: 1; }
   box-shadow: 0 0 0 1px rgba(155, 28, 28, 0.20), 0 0 20px -8px rgba(155, 28, 28, 0.30);
 }
 
-.live-glow {
-  position: relative;
+@keyframes heartbeat-ping {
+  0%   { transform: scale(0.6); opacity: 0.05; }
+  20%  { transform: scale(1.4); opacity: 0.06; }
+  40%  { transform: scale(2);   opacity: 0.02; }
+  100% { transform: scale(3);   opacity: 0; }
 }
-.live-glow::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: white;
-  animation: live-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+
+.animate-heartbeat {
+  animation: heartbeat-ping 5s cubic-bezier(0.25, 0.1, 0.25, 1) infinite;
 }
 
 /* Respect reduced motion */
@@ -148,5 +147,5 @@ main { flex: 1; }
     transition-duration: 0.001ms !important;
   }
   .live-dot::after { display: none; }
-  .live-glow::after { display: none; }
+  .animate-heartbeat { display: none; }
 }
