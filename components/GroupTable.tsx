@@ -19,7 +19,7 @@ export default function GroupTable({
     if (b.points !== a.points) return b.points - a.points;
     if (b.goalDifference !== a.goalDifference) return b.goalDifference - a.goalDifference;
     return b.goalsFor - a.goalsFor;
-  }).map((s, i) => ({ ...s, displayPos: i + 1 }));
+  });
 
   return (
     <div className="card-lift overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)]">
@@ -44,15 +44,15 @@ export default function GroupTable({
         <tbody>
           {sorted.map((s) => {
             const gd = s.goalDifference;
-            const leader = s.displayPos === 1;
+            const leader = s.position === 1;
             const live = liveScores?.[s.team.id];
             return (
               <tr
                 key={s.team.id}
-                className={`border-b border-white/[0.04] text-stone-300 last:border-0 ${rowTint(s.displayPos)}`}
+                className={`border-b border-white/[0.04] text-stone-300 last:border-0 ${rowTint(s.position)}`}
               >
                 <td className="px-1.5 py-1.5 text-left font-medium text-stone-500 sm:px-3 sm:py-2">
-                  {s.displayPos}
+                  {s.position}
                 </td>
                 <td className="max-w-[120px] px-1.5 py-1.5 font-medium text-stone-200 sm:max-w-none sm:px-3 sm:py-2">
                   <div className="flex items-center gap-1.5 sm:gap-2">
