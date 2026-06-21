@@ -53,14 +53,16 @@ export default function RootLayout({
         }} />
         <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6KJSGTN" height="0" width="0" style={{display: "none", visibility: "hidden"}}></iframe></noscript>
         <Nav />
-        {children}
-        <footer className="border-t border-stone-200 py-6 text-center text-xs text-stone-400">
+        <main>{children}</main>
+        <footer className="border-t border-[var(--line)] py-8 text-center text-xs text-stone-500">
           <div className="mx-auto max-w-4xl px-4">
-            <p className="font-semibold text-stone-500">Floodlight</p>
-            <p className="mt-1">FIFA World Cup 2026 &middot; Live scores, fixtures &amp; standings</p>
+            <div className="mb-2 flex items-center justify-center">
+              <img src="/floodlight-logo.png" alt="Floodlight" className="h-5 opacity-90" />
+            </div>
+            <p>FIFA World Cup 2026 &middot; Live scores, fixtures &amp; standings</p>
             <p className="mt-1">
               &copy; {new Date().getFullYear()} Floodlight &middot;{" "}
-              <Link href="/policy" className="hover:text-stone-600 transition-colors">Privacy Policy</Link>
+              <Link href="/policy" className="text-stone-400 hover:text-stone-200 transition-colors">Privacy Policy</Link>
             </p>
           </div>
         </footer>

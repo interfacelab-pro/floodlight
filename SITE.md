@@ -4,7 +4,8 @@
 
 ## Brand Identity
 - **Personality:** Fast, focused, reliable — like a stadium floodlight cutting through the dark
-- **Colors:** Off-white background (`#fafaf9`), off-black text (`#1c1917`), red accent (`#dc2626`)
+- **Theme:** "Stadium Night" — a dark, broadcast-app look with a warm red floodlight glow radiating from the top of every page and a faint grain texture for warmth
+- **Colors:** Dark background (`#0c0a09`), light text (`#f5f5f4`), red accent (`#dc2626`), green for live matches (`#22c55e`), card surfaces one shade lighter than the background (`#1c1917`)
 - **Fonts:** Space Grotesk (headlines) + DM Sans (body)
 
 ## Pages
@@ -27,13 +28,15 @@
 - **API Keys:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
 
 ## Components
-- **Nav** — Sticky top bar with "Floodlight" logo, Matches / Standings / Stats links. Active page highlighted in red.
-- **LiveFixtures** — Client component that fetches `/api/fixtures` on load, then polls every 60 seconds only when live matches exist. Uses localStorage to cache fixtures for instant repeat loads. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results.
-- **MatchCard** — Single match row showing group letter, team crests, team names, date, score, and status (LIVE, HT, FT, or kickoff time in local timezone). Links to match detail pages with unique URLs like `/worldcup/123-brazil-vs-argentina-2026`. All times shown in user's local time.
-- **LiveBadge** — Status badge for the match detail page showing "Live" with a pulsing dot, or "Half Time" during the break.
-- **GroupTable** — Full standings table for one group with team crest, position, P/W/D/L/GD/Pts columns. Top 2 highlighted with green background.
-- **Countdown** — Live countdown timer for upcoming matches, showing time remaining until kickoff.
+- **Nav** — Sticky dark top bar with the red Floodlight logo (glows red on hover), Matches / Standings / Stats / Articles links, and a green "● N Live" badge that appears whenever matches are in progress. Active page shown as a glowing red pill.
+- **LiveFixtures** — Client component that fetches `/api/fixtures` on load, then polls every 60 seconds only when live matches exist. Uses localStorage to cache fixtures for instant repeat loads. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results. Cards fade up in a staggered cascade on load; a shimmer skeleton shows while loading.
+- **MatchCard** — Single match row on a dark surface. Live matches get a green glow and a pulsing live dot; the score sits in a glowing chip and flashes green briefly whenever a goal goes in. Hover lifts the card. Links to match detail pages with unique URLs like `/worldcup/123-brazil-vs-argentina-2026`. All times shown in user's local time.
+- **LiveBadge** — Status badge for the match detail page: a glowing green "Live" pill with a radar-ping dot, or an amber "Half Time" pill during the break.
+- **GroupTable** — Full standings table for one group on a dark surface. Top 2 (qualification) highlighted with a green left border; 4th place (elimination) tinted red. The group leader's points glow green.
+- **Countdown** — Live countdown timer for upcoming matches, shown in the red accent color.
 - **LocalTimeDisplay** — Converts UTC match times to the user's local timezone. Uses suppressHydrationWarning to avoid server/client timezone mismatch.
+- **MatchPoll** — Match prediction poll on a dark card. Vote buttons glow red on hover; after voting, results show as bars with the chosen option glowing red.
+- **BackLink** — Small client back-link used on the match detail page (forces full page navigation so it works inside the Ship Studio preview).
 
 ## Mobile Responsiveness
 The site is fully responsive and works great on phones:
@@ -45,6 +48,7 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 21, 2026: **Stadium Night revamp** — redesigned the entire site with a dark, broadcast-app theme. Warm red floodlight glow at the top of every page, faint grain texture, dark elevated cards. Live match cards now glow green with a pulsing dot; scores sit in glowing chips and flash green when a goal goes in. Big glowing scoreboard on match detail pages (green for live). Standings show green qualification zones and red elimination tints with the leader's points glowing. Stats page highlights the Golden Boot leader in red. Nav shows a "● N Live" badge on every page. Added staggered card entrances, hover lifts, and a shimmer loading skeleton. All motion respects `prefers-reduced-motion`. Removed leftover navigation debug logging; added a `BackLink` component for the match detail back button.
 - June 21, 2026: Updated Privacy Policy to reflect new features — added poll data collection (Supabase), InterfaceLab OÜ as developer, and updated contact to contact@interfacelab.pro
 - June 21, 2026: Added match prediction polls for upcoming matches — users can vote on who will win. Uses Supabase for storage with anonymous voter IDs (localStorage). Optimistic UI shows results instantly. Poll appears on scheduled match pages only.
 - June 21, 2026: Fixed match card click navigation — Ship Studio preview intercepts client-side Next.js navigation, so all links now force full page navigation via window.location.href
@@ -71,8 +75,8 @@ The site is fully responsive and works great on phones:
 - June 20, 2026: Removed team detail pages, extra time/penalty scores, and matchday display to simplify the site
 
 ## How to Customize
-- **To change colors:** Edit `app/globals.css` — the `--accent` variable controls the red theme
-- **To add a new page:** Create a folder in `app/` with a `page.tsx` file (e.g., `app/about/page.tsx`)
+- **To change colors:** Edit `app/globals.css` — the `:root` variables control the whole theme. `--background` (page), `--surface` (cards), `--foreground` (text), `--accent` (red), `--live` (green), and the red glow is a `radial-gradient` on `body`.
+- **To add a new page:** Create a folder in `app/` with a `page.tsx` file (e.g., `app/about/page.tsx`) — use the same dark classes (`bg-[var(--surface)]`, `text-stone-300`, etc.) and the `animate-fade-up` class for a smooth entrance.
 - **To swap API key:** Update `FOOTBALL_DATA_KEY` in `.env.local`
 - **To add new leagues:** Update `lib/constants.ts` with new competition IDs and seasons
 

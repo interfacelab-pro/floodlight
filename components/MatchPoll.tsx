@@ -49,7 +49,6 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
     setVoting(true);
     setError("");
 
-    // Optimistic update — show result immediately
     const prev = data?.poll ?? { home_votes: 0, away_votes: 0, draw_votes: 0, total_votes: 0 };
     const optimistic = { ...prev, total_votes: prev.total_votes + 1 };
     if (choice === "home") optimistic.home_votes++;
@@ -66,21 +65,20 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
       const json = await res.json();
       if (!res.ok) {
         setError(json.error === "already voted" ? "You already voted on this match" : json.error);
-        // Revert optimistic update on error
         setData(data);
         return;
       }
       setData(json);
     } catch {
       setError("Vote failed. Try again.");
-      setData(data); // revert
+      setData(data);
     } finally {
       setVoting(false);
     }
   }
 
   if (loading) {
-    return <div className="h-8 animate-pulse rounded-md bg-stone-100" />;
+    return <div className="skeleton h-28 rounded-xl" />;
   }
 
   const p = data?.poll ?? { home_votes: 0, away_votes: 0, draw_votes: 0, total_votes: 0 };
@@ -95,12 +93,14 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
     return (
       <div className="space-y-1">
         <div className="flex items-center justify-between text-xs">
-          <span className={selected ? "font-bold text-[var(--accent)]" : "text-stone-600"}>{label}</span>
-          <span className="text-stone-400 tabular-nums">{pct}% ({votes})</span>
+          <span className={selected ? "font-bold text-stone-100" : "text-stone-300"}>{label}</span>
+          <span className="text-stone-500 tabular-nums">{pct}% ({votes})</span>
         </div>
-        <div className="h-2 overflow-hidden rounded-full bg-stone-100">
+        <div className="h-2 overflow-hidden rounded-full bg-white/5">
           <div
-            className={`h-full rounded-full transition-all duration-500 ${selected ? "bg-[var(--accent)]" : "bg-stone-300"}`}
+            className={`h-full rounded-full transition-all duration-500 ${
+              selected ? "bg-stone-300" : "bg-stone-600"
+            }`}
             style={{ width: `${pct}%` }}
           />
         </div>
@@ -113,7 +113,7 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
       <button
         onClick={() => vote(choice)}
         disabled={voting}
-        className="w-full cursor-pointer rounded-md border border-stone-200 px-3 py-2 text-sm font-medium text-stone-700 transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] disabled:opacity-50"
+        className="w-full cursor-pointer rounded-lg border border-[var(--line)] bg-white/[0.02] px-3 py-2.5 text-sm font-medium text-stone-200 transition-all duration-200 hover:border-[var(--line-strong)] hover:bg-white/5 disabled:opacity-50"
       >
         {label}
       </button>
@@ -121,17 +121,17 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
   }
 
   return (
-    <div className="rounded-lg border border-stone-200 bg-white p-4">
+    <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
       <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-stone-500">Who will win?</h3>
 
-      {error && <p className="mb-2 text-xs text-red-500">{error}</p>}
+      {error && <p className="mb-2 text-xs text-red-400">{error}</p>}
 
       {userVote ? (
-        <div className="space-y-2">
+        <div className="space-y-2.5">
           <Bar choice="home" label={homeTeam} />
           <Bar choice="draw" label="Draw" />
           <Bar choice="away" label={awayTeam} />
-          <p className="pt-1 text-center text-[10px] text-stone-400">
+          <p className="pt-1 text-center text-[10px] text-stone-500">
             {total} vote{total !== 1 ? "s" : ""}
           </p>
         </div>
