@@ -71,8 +71,10 @@ export default function MatchCard({ match }: { match: Match }) {
     <Link
       href={href}
       onClick={handleClick}
-      className={`card-lift group flex items-center rounded-xl border border-[var(--line)] px-2 py-2 hover:border-[var(--line-strong)] sm:gap-3 sm:px-4 sm:py-3 ${
-        isLive ? "bg-[var(--surface-2)]" : "bg-[var(--surface)]"
+      className={`card-lift group flex items-center rounded-xl border px-2 py-2 hover:border-[var(--line-strong)] sm:gap-3 sm:px-4 sm:py-3 ${
+        isLive
+          ? "border-[var(--live)]/20 bg-[var(--surface)] glow-live border-l-2"
+          : "border-[var(--line)] bg-[var(--surface)]"
       }`}
     >
       {/* Left: Group + teams (stacked, left-aligned) */}
@@ -96,16 +98,14 @@ export default function MatchCard({ match }: { match: Match }) {
       {/* Right: Date above score + status */}
       <div className="flex shrink-0 flex-col items-end gap-0.5 pl-2 sm:pl-4">
         <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]">
-          <span className="sm:hidden">{isLive ? `Started at ${formatMatchTime(match.utcDate, match.time)}` : localDate(match)}</span>
-          <span className="hidden sm:inline">{localDate(match)}</span>
+          {isLive ? `Started at ${formatMatchTime(match.utcDate, match.time)}` : localDate(match)}
         </span>
         <div className="flex items-center gap-1.5 sm:gap-3">
-          <span className={`${isLive ? 'hidden sm:flex' : 'flex'} items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`}>
-            {isLive && s.text === "LIVE" && (
-              <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
-            )}
-            {s.text}
-          </span>
+          {!isLive && (
+            <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`}>
+              {s.text}
+            </span>
+          )}
           {hasScore && (
             <span
               ref={scoreRef}
