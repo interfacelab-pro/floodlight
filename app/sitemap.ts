@@ -16,7 +16,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const guidePages: MetadataRoute.Sitemap = articles.map((a) => ({
     url: `${baseUrl}/articles/${a.slug}`,
-    lastModified: new Date(a.publishedAt),
+    lastModified: new Date(a.publishedAt || Date.now()),
     changeFrequency: "monthly" as const,
     priority: 0.6,
   }));
@@ -40,7 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const digests = await getDailyDigests();
     digestPages = digests.map((d) => ({
       url: `${baseUrl}/articles/${d.slug}`,
-      lastModified: new Date(d.date),
+      lastModified: new Date(d.date || Date.now()),
       changeFrequency: "never" as const,
       priority: 0.6,
     }));
