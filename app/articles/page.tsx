@@ -1,16 +1,6 @@
 import Link from "next/link";
 import { articles, type Article } from "@/lib/articles";
-
-interface DigestItem {
-  slug: string;
-  title: string;
-  date: string;
-  excerpt: string;
-  matchday: number;
-  matches_played: number;
-  goals_scored: number;
-  best_player: string | null;
-}
+import { getDailyDigests } from "@/lib/daily-digest";
 
 interface MergedItem {
   slug: string;
@@ -20,25 +10,23 @@ interface MergedItem {
   readTime: string;
   category: string;
   type: "digest" | "guide";
-  matchday?: number;
   matchesPlayed?: number;
   goalsScored?: number;
   bestPlayer?: string | null;
 }
 
-function digestToItem(d: DigestItem): MergedItem {
+function digestToItem(d: Awaited<ReturnType<typeof getDailyDigests>>[number]): MergedItem {
   return {
     slug: d.slug,
     title: d.title,
-    description: d.excerpt || `Matchday ${d.matchday} recap — ${d.matches_played} matches, ${d.goals_scored} goals.`,
+    description: d.excerpt || `Matchday ${d.matchday} recap — ${d.matchesPlayed} matches, ${d.goalsScored} goals.`,
     date: d.date,
     readTime: "4 min",
     category: "Daily Digest",
     type: "digest",
-    matchday: d.matchday,
-    matchesPlayed: d.matches_played,
-    goalsScored: d.goals_scored,
-    bestPlayer: d.best_player,
+    matchesPlayed: d.matchesPlayed,
+    goalsScored: d.goalsScored,
+    bestPlayer: d.bestPlayer,
   };
 }
 
@@ -61,15 +49,7 @@ export default async function ArticlesPage({
 }) {
   const { filter } = await searchParams;
 
-  let digests: DigestItem[] = [];
-  try {
-    const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
-    const host = process.env.VERCEL_URL || "localhost:3000";
-    const res = await fetch(`${protocol}://${host}/api/daily-digest`);
-    if (res.ok) digests = await res.json();
-  } catch {
-    // API not available — show only static articles
-  }
+  let digests = await getDailyDigests().catch(() => []);
 
   let items: MergedItem[] = [
     ...digests.map(digestToItem),

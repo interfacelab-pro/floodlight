@@ -48,7 +48,7 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
-- June 22, 2026: **Removed Matchday tag** from Daily Digest article pages — the "Matchday X" badge no longer shows on individual recap articles.
+- June 22, 2026: **Fixed Daily Recaps not showing in production** — switched from self-fetching the API endpoint to direct Supabase queries, which was causing the fetch to silently fail on Vercel. Also removed Matchday tag badges from recap articles.
 
 ## Recent Changes
 - June 21, 2026: **Daily Digest system** — added a matchday recap system with a new `daily_digests` table in Supabase. Articles page now has a filter bar (All / Daily Recaps / Guides & Analysis) that merges static evergreen guides with dynamic daily digests from the database. Each Daily Digest shows matchday number, match count, goals, best player, and attendance in a visually distinct card with a warm red glow. Detail page has a stats header with these highlights before the full markdown content. New API endpoint at `/api/daily-digest` for creating and listing digests.
