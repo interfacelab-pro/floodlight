@@ -1,7 +1,6 @@
 import { getMatchBySlug, getMatchBySlugCached } from "@/lib/api";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { formatMatchTime } from "@/lib/utils";
 import LocalTimeDisplay from "@/components/LocalTimeDisplay";
 import Countdown from "@/components/Countdown";
 import LiveBadge from "@/components/LiveBadge";
@@ -193,13 +192,7 @@ export default async function MatchPage({
           {/* Info section */}
           <div className="border-t border-[var(--line)] px-4 py-3 sm:px-5 sm:py-4">
             <div className="text-center text-xs text-stone-400 sm:text-sm">
-              {match.status === "live" ? (
-                <span suppressHydrationWarning>
-                  Started at {formatMatchTime(match.utcDate, match.time)}
-                </span>
-              ) : (
-                <LocalTimeDisplay utcDate={match.utcDate} date={match.date} time={match.time} />
-              )}
+              <LocalTimeDisplay utcDate={match.utcDate} date={match.date} time={match.time} live={match.status === "live"} />
             </div>
 
             {match.status === "scheduled" && (
