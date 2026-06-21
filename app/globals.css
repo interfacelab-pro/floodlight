@@ -83,6 +83,11 @@ main { flex: 1; }
   100% { background-position: 200% 0; }
 }
 
+@keyframes live-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.25; }
+  50%      { transform: scale(2); opacity: 0.05; }
+}
+
 /* ---------- Utilities ---------- */
 .animate-fade-up {
   animation: fade-up 0.5s cubic-bezier(0.33, 1, 0.68, 1) both;
@@ -128,6 +133,10 @@ main { flex: 1; }
   box-shadow: 0 0 0 1px rgba(155, 28, 28, 0.20), 0 0 20px -8px rgba(155, 28, 28, 0.30);
 }
 
+.animate-live-pulse {
+  animation: live-pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -136,4 +145,5 @@ main { flex: 1; }
     transition-duration: 0.001ms !important;
   }
   .live-dot::after { display: none; }
+  .animate-live-pulse { display: none; }
 }

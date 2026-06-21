@@ -71,12 +71,15 @@ export default function MatchCard({ match }: { match: Match }) {
     <Link
       href={href}
       onClick={handleClick}
-      className={`card-lift group flex items-center rounded-xl border px-2 py-2 hover:border-[var(--line-strong)] sm:gap-3 sm:px-4 sm:py-3 ${
-        isLive
-          ? "border-[var(--live)]/20 bg-[var(--surface)] glow-live border-l-2"
-          : "border-[var(--line)] bg-[var(--surface)]"
+      className={`card-lift group flex items-center rounded-xl border border-[var(--line)] px-2 py-2 hover:border-[var(--line-strong)] sm:gap-3 sm:px-4 sm:py-3 ${
+        isLive ? "relative overflow-hidden bg-[var(--surface)]" : "bg-[var(--surface)]"
       }`}
     >
+      {isLive && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="h-[400px] w-[400px] rounded-full bg-white/5 animate-live-pulse" />
+        </div>
+      )}
       {/* Left: Group + teams (stacked, left-aligned) */}
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="text-[9px] font-medium uppercase text-stone-500 sm:text-xs">
