@@ -72,22 +72,12 @@ export default function MatchCard({ match }: { match: Match }) {
       href={href}
       onClick={handleClick}
       className={`card-lift group flex items-center rounded-xl border border-[var(--line)] px-2 py-2 hover:border-[var(--line-strong)] sm:gap-3 sm:px-4 sm:py-3 ${
-        isLive ? "relative overflow-hidden bg-[var(--surface)]" : "bg-[var(--surface)]"
+        isLive ? "bg-[var(--surface)]" : "bg-[var(--surface)]"
       }`}
     >
-      {isLive && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="relative flex h-80 w-80 items-center justify-center">
-            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "0s" }} />
-            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "1s" }} />
-            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "2s" }} />
-            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "3s" }} />
-            <div className="absolute inset-0 rounded-full bg-white/[0.018] animate-heartbeat" style={{ animationDelay: "4s" }} />
-          </div>
-        </div>
-      )}
+
       {/* Left: Group + teams (stacked, left-aligned) */}
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-[9px] font-medium uppercase text-stone-500 sm:text-xs">
           {match.group ? `Group ${match.group}` : "\u00A0"}
         </span>
@@ -98,7 +88,7 @@ export default function MatchCard({ match }: { match: Match }) {
           <span className="truncate">{match.homeTeam.name}</span>
           <span className="text-stone-600">v</span>
           {match.awayTeam.crest && (
-            <img src={match.awayTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain sm:order-1" />
+            <img src={match.awayTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain" />
           )}
           <span className="truncate">{match.awayTeam.name}</span>
         </div>
