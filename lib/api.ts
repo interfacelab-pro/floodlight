@@ -138,9 +138,10 @@ export async function getFixtures(): Promise<Match[]> {
   const cached = await kvGet<Match[]>(cacheKey);
   if (cached) return cached;
 
-  const data = await dedupedFetch<FDMatchResponse | null>(cacheKey, () =>
-    fetchJSON<FDMatchResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/matches`)
-  );
+  const data = await dedupedFetch<FDMatchResponse | null>(cacheKey, () => {
+    console.log("[API] GET /competitions/2000/matches");
+    return fetchJSON<FDMatchResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/matches`);
+  });
 
   if (data?.matches) {
     const fixtures = data.matches.map(mapMatch);
@@ -149,6 +150,7 @@ export async function getFixtures(): Promise<Match[]> {
     return fixtures;
   }
 
+  console.log("[API] fixtures failed — trying stale");
   const stale = await kvStaleGet<Match[]>(cacheKey);
   if (stale) return stale;
 
@@ -201,9 +203,10 @@ export async function getStandings(): Promise<GroupData[]> {
   const cached = await kvGet<GroupData[]>(cacheKey);
   if (cached) return cached;
 
-  const data = await dedupedFetch<FDStandingsResponse | null>("standings", () =>
-    fetchJSON<FDStandingsResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/standings`)
-  );
+  const data = await dedupedFetch<FDStandingsResponse | null>("standings", () => {
+    console.log("[API] GET /competitions/2000/standings");
+    return fetchJSON<FDStandingsResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/standings`);
+  });
 
   if (data?.standings) {
     const groups = data.standings
@@ -227,6 +230,7 @@ export async function getStandings(): Promise<GroupData[]> {
     return groups;
   }
 
+  console.log("[API] standings failed — trying stale");
   const stale = await kvStaleGet<GroupData[]>(cacheKey);
   if (stale) return stale;
 
@@ -263,9 +267,10 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
   const cached = await kvGet<ScorerEntry[]>(cacheKey);
   if (cached) return cached;
 
-  const data = await dedupedFetch<FDScorersResponse | null>(cacheKey, () =>
-    fetchJSON<FDScorersResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/scorers`)
-  );
+  const data = await dedupedFetch<FDScorersResponse | null>(cacheKey, () => {
+    console.log("[API] GET /competitions/2000/scorers");
+    return fetchJSON<FDScorersResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/scorers`);
+  });
 
   if (data?.scorers) {
     const scorers: ScorerEntry[] = data.scorers.map((s, i) => ({
@@ -283,6 +288,7 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
     return scorers;
   }
 
+  console.log("[API] scorers failed — trying stale");
   const stale = await kvStaleGet<ScorerEntry[]>(cacheKey);
   if (stale) return stale;
 
@@ -305,15 +311,17 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5000);
-  const data = await dedupedFetch<FDMatch | null>(`match-${id}`, () =>
-    fetchJSON<FDMatch>(`/matches/${id}`, controller.signal)
-  );
+  const data = await dedupedFetch<FDMatch | null>(`match-${id}`, () => {
+    console.log(`[API] GET /matches/${id}`);
+    return fetchJSON<FDMatch>(`/matches/${id}`, controller.signal);
+  });
   clearTimeout(timeout);
   if (data?.id) {
     const match = mapMatch(data);
     return match;
   }
 
+  console.log(`[API] match ${id} failed — trying stale`);
   const stale = await kvStaleGet<Match>(`match-${id}`);
   if (stale) return stale;
 
