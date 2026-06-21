@@ -8,12 +8,12 @@ export const metadata: Metadata = {
 export default function PolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-bold tracking-tight text-stone-900">Privacy Policy</h1>
+      <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-stone-100">Privacy Policy</h1>
       <p className="mt-1 text-sm text-stone-500">Last updated: June 21, 2026</p>
 
-      <div className="mt-8 space-y-6 text-sm leading-relaxed text-stone-700">
+      <div className="mt-8 space-y-6 text-sm leading-relaxed text-stone-300">
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Information We Collect</h2>
+          <h2 className="text-base font-semibold text-stone-100">Information We Collect</h2>
           <p className="mt-2">
             Floodlight is a live scores website for the FIFA World Cup 2026. We collect minimal data and do not require user accounts.
           </p>
@@ -26,7 +26,7 @@ export default function PolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">How We Use Your Information</h2>
+          <h2 className="text-base font-semibold text-stone-100">How We Use Your Information</h2>
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li>To display live scores, fixtures, and standings</li>
             <li>To convert match times to your local timezone</li>
@@ -37,13 +37,13 @@ export default function PolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Third-Party Services</h2>
+          <h2 className="text-base font-semibold text-stone-100">Third-Party Services</h2>
           <p className="mt-2">We use the following third-party services:</p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
             <li><strong>Google Tag Manager</strong> — For basic analytics and site measurement</li>
             <li><strong>football-data.org</strong> — To fetch live match data, standings, and statistics</li>
             <li><strong>Vercel</strong> — To host and serve the website</li>
-            <li><strong>Supabase</strong> — To store match prediction poll votes. We use Supabase's managed PostgreSQL database. Only anonymous poll data is stored (match ID, vote choice, anonymous voter ID).</li>
+            <li><strong>Supabase</strong> — To store match prediction poll votes. We use Supabase&rsquo;s managed PostgreSQL database. Only anonymous poll data is stored (match ID, vote choice, anonymous voter ID).</li>
           </ul>
           <p className="mt-2">
             These services may collect anonymized usage data in accordance with their own privacy policies.
@@ -51,7 +51,7 @@ export default function PolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Cookies</h2>
+          <h2 className="text-base font-semibold text-stone-100">Cookies</h2>
           <p className="mt-2">
             Floodlight uses minimal cookies. Google Tag Manager may set cookies for analytics purposes. We do not use tracking cookies, advertising cookies, or any form of cross-site tracking.
           </p>
@@ -61,38 +61,38 @@ export default function PolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Data Sharing</h2>
+          <h2 className="text-base font-semibold text-stone-100">Data Sharing</h2>
           <p className="mt-2">
             We do not sell, trade, or share your personal data with third parties except as necessary to operate the website (hosting, analytics, data feeds). We never share data for advertising or marketing purposes.
           </p>
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Data Retention</h2>
+          <h2 className="text-base font-semibold text-stone-100">Data Retention</h2>
           <p className="mt-2">
             Anonymous analytics data is retained for a maximum of 26 months. No personal data is stored on our servers beyond what is temporarily cached for site performance.
           </p>
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Children&apos;s Privacy</h2>
+          <h2 className="text-base font-semibold text-stone-100">Children&apos;s Privacy</h2>
           <p className="mt-2">
             Floodlight does not knowingly collect data from children under 13. The site is a general audience sports information service.
           </p>
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Developer</h2>
+          <h2 className="text-base font-semibold text-stone-100">Developer</h2>
           <p className="mt-2">
             Floodlight is developed and maintained by <strong>InterfaceLab OÜ</strong>, a software development company.
           </p>
           <p className="mt-1">
-            If you have questions about this privacy policy, contact us at <a href="mailto:contact@interfacelab.pro" className="text-[var(--accent)] hover:underline">contact@interfacelab.pro</a>.
+            If you have questions about this privacy policy, contact us at <a href="mailto:contact@interfacelab.pro" className="text-stone-300 hover:underline">contact@interfacelab.pro</a>.
           </p>
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-900">Changes to This Policy</h2>
+          <h2 className="text-base font-semibold text-stone-100">Changes to This Policy</h2>
           <p className="mt-2">
             We may update this privacy policy from time to time. Changes will be posted on this page with an updated date.
           </p>

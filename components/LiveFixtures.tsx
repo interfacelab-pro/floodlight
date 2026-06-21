@@ -7,9 +7,28 @@ import { loadCached, saveCached, CACHE_TTL } from "@/lib/client-storage";
 
 const FIXTURES_KEY = "fixtures";
 
+function SectionHeader({ title, tone = "muted", count }: { title: string; tone?: "live" | "muted"; count?: number }) {
+  return (
+    <h2
+      className={`mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider ${
+        tone === "live" ? "text-green-400" : "text-stone-500"
+      }`}
+    >
+      {tone === "live" && <span className="live-dot h-2 w-2 rounded-full bg-green-400" />}
+      {title}
+      {count != null && count > 0 && (
+        <span className="rounded-full bg-white/5 px-1.5 py-0.5 text-[10px] font-medium text-stone-400">
+          {count}
+        </span>
+      )}
+    </h2>
+  );
+}
+
 export default function LiveFixtures() {
   const [fixtures, setFixtures] = useState<Match[]>([]);
   const [loading, setLoading] = useState(true);
+  const [upcomingVisible, setUpcomingVisible] = useState(5);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
@@ -69,11 +88,24 @@ export default function LiveFixtures() {
   }, [fixtures]);
 
   const now = new Date();
-  const todayStr = now.toISOString().split("T")[0];
+  const todayStr = now.toDateString();
+  const tomorrowStr = new Date(now.getTime() + 86400000).toDateString();
 
-  const todayMatches = fixtures.filter((m) => m.date === todayStr);
-  const pastMatches = fixtures.filter((m) => m.date < todayStr);
-  const futureMatches = fixtures.filter((m) => m.date > todayStr);
+  const byLocalDay = (m: Match, dayStr: string) => {
+    try { return new Date(m.utcDate).toDateString() === dayStr; }
+    catch { return false; }
+  };
+
+  const todayMatches = fixtures.filter((m) => byLocalDay(m, todayStr));
+  const tomorrowMatches = fixtures.filter((m) => byLocalDay(m, tomorrowStr));
+  const pastMatches = fixtures.filter((m) => {
+    try { return new Date(m.utcDate).toDateString() < todayStr && m.status === "finished"; }
+    catch { return false; }
+  });
+  const futureMatches = fixtures.filter((m) => {
+    try { const d = new Date(m.utcDate).toDateString(); return d !== todayStr && d !== tomorrowStr && d > todayStr; }
+    catch { return false; }
+  });
 
   const liveMatches = todayMatches.filter((m) => m.status === "live");
   const scheduledToday = todayMatches.filter((m) => m.status === "scheduled");
@@ -82,7 +114,11 @@ export default function LiveFixtures() {
 
   if (loading) {
     return (
-      <div className="py-12 text-center text-sm text-stone-500">Loading matches...</div>
+      <div className="space-y-2">
+        {[0, 1, 2, 3, 4].map((i) => (
+          <div key={i} className="skeleton h-14 rounded-xl" />
+        ))}
+      </div>
     );
   }
 
@@ -91,13 +127,12 @@ export default function LiveFixtures() {
       {/* Live Now */}
       {liveMatches.length > 0 && (
         <section>
-          <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-green-700">
-            <span className="h-2 w-2 rounded-full bg-green-500 animate-pulse" />
-            Live Now
-          </h2>
+          <SectionHeader title="Live Now" tone="live" />
           <div className="space-y-2">
-            {liveMatches.map((m) => (
-              <MatchCard key={m.id} match={m} />
+            {liveMatches.map((m, i) => (
+              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${i * 50}ms` }}>
+                <MatchCard match={m} />
+              </div>
             ))}
           </div>
         </section>
@@ -106,12 +141,26 @@ export default function LiveFixtures() {
       {/* Today's Upcoming */}
       {scheduledToday.length > 0 && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-stone-500">
-            Today&apos;s Matches
-          </h2>
+          <SectionHeader title="Today's Matches" count={scheduledToday.length} />
           <div className="space-y-2">
-            {scheduledToday.map((m) => (
-              <MatchCard key={m.id} match={m} />
+            {scheduledToday.map((m, i) => (
+              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${i * 40}ms` }}>
+                <MatchCard match={m} />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Tomorrow */}
+      {tomorrowMatches.length > 0 && (
+        <section>
+          <SectionHeader title="Tomorrow" count={tomorrowMatches.length} />
+          <div className="space-y-2">
+            {tomorrowMatches.map((m, i) => (
+              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+                <MatchCard match={m} />
+              </div>
             ))}
           </div>
         </section>
@@ -120,26 +169,36 @@ export default function LiveFixtures() {
       {/* Future matches */}
       {futureMatches.length > 0 && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-stone-500">
-            Upcoming
-          </h2>
+          <SectionHeader title="Upcoming" count={futureMatches.length} />
           <div className="space-y-2">
-            {futureMatches.slice(0, 5).map((m) => (
-              <MatchCard key={m.id} match={m} />
+            {futureMatches.slice(0, upcomingVisible).map((m, i) => (
+              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+                <MatchCard match={m} />
+              </div>
             ))}
           </div>
+          {futureMatches.length > upcomingVisible && (
+            <div className="mt-5 flex justify-center">
+              <button
+                onClick={() => setUpcomingVisible((v) => v + 10)}
+                className="cursor-pointer text-sm font-medium text-stone-400 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-stone-200 hover:decoration-stone-400"
+              >
+                Load more
+              </button>
+            </div>
+          )}
         </section>
       )}
 
       {/* Recent results */}
       {recentResults.length > 0 && (
         <section>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-stone-500">
-            Recent Results
-          </h2>
+          <SectionHeader title="Recent Results" count={recentResults.length} />
           <div className="space-y-2">
-            {recentResults.reverse().map((m) => (
-              <MatchCard key={m.id} match={m} />
+            {recentResults.reverse().map((m, i) => (
+              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${i * 30}ms` }}>
+                <MatchCard match={m} />
+              </div>
             ))}
           </div>
         </section>

@@ -32,7 +32,7 @@ export default function Countdown({ targetUtc }: { targetUtc: string }) {
   if (!remaining) return null;
 
   return (
-    <span className="tabular-nums text-stone-500">
+    <span className="tabular-nums text-stone-300">
       {remaining}
     </span>
   );
