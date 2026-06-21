@@ -9,11 +9,10 @@
 - **Fonts:** Space Grotesk (headlines) + DM Sans (body)
 
 ## Pages
-- **Articles** (`/articles`) — 10 in-depth World Cup 2026 articles covering results, standings, schedule, Golden Boot race, bracket predictions, USMNT, host cities, tournament format, players to watch, and upset stories. Each article has its own page at `/articles/[slug]` with SEO metadata.
 - **Fixtures** (`/`) — All World Cup 2026 matches, grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Server-rendered with data (search engines see the matches), then polls for live updates in the browser. Shows date, team crests, group letter, score, and LIVE/HT/FT status.
 - **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
-- **Articles** (`/articles`) — Blog posts about World Cup 2026 results, standings, schedule, Golden Boot race, bracket predictions, and more. Each article has its own page with markdown-rendered content.
+- **Articles** (`/articles`) — Blog posts with a filter bar (All / Daily Recaps / Guides & Analysis). Daily Digests are matchday recaps stored in Supabase with stats (matches played, goals, best player, attendance). Evergreen guides (format explainers, predictions, etc.) are static. Each article has its own page at `/articles/[slug]` with SEO metadata.
 - **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, local time display, and venue info. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Server-rendered with data (no loading state).
 
 ## API Routes
@@ -21,6 +20,7 @@
 - `/api/standings` — Returns all group standings as JSON
 - `/api/scorers` — Returns top scorers as JSON
 - `/api/match/[id]` — Returns a single match's data
+- `/api/daily-digest` — GET (list digests or by slug) and POST (create new digest)
 
 ## Data Sources
 - **football-data.org** (v4) — The only data source. Provides fixtures, group standings, top scorers, referees, goal events, half-time scores, and venue info.
@@ -48,6 +48,7 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 21, 2026: **Daily Digest system** — added a matchday recap system with a new `daily_digests` table in Supabase. Articles page now has a filter bar (All / Daily Recaps / Guides & Analysis) that merges static evergreen guides with dynamic daily digests from the database. Each Daily Digest shows matchday number, match count, goals, best player, and attendance in a visually distinct card with a warm red glow. Detail page has a stats header with these highlights before the full markdown content. New API endpoint at `/api/daily-digest` for creating and listing digests.
 - June 21, 2026: **SEO fixes** — homepage now sends match data to search engines (ISR with 30s revalidate + client polling for live updates). Standings page has its own title/description ("Group Standings — Floodlight"). Stats page has its own ("Top Scorers — Floodlight"). No more generic titles everywhere.
 - June 21, 2026: **Group K tie-breaking fix** — when teams are tied on points, they're now sorted by goal difference, then goals scored. No more duplicate "#2" ranks.
 - June 21, 2026: **Shared cache (Vercel KV)** — replaced the old in-memory cache with Vercel KV, a shared "whiteboard" that survives across server restarts. All sports data (fixtures, standings, scorers) is now cached here so different visitors never cause duplicate API calls. Added a safety net: if the sports API fails, the site shows the last known data instead of breaking.

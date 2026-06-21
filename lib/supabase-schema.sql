@@ -24,6 +24,37 @@ CREATE TABLE IF NOT EXISTS poll_votes (
 CREATE INDEX IF NOT EXISTS idx_poll_votes_match_voter ON poll_votes(match_id, voter_id);
 CREATE INDEX IF NOT EXISTS idx_match_polls_match_id ON match_polls(match_id);
 
+-- Daily digests table (auto-generated matchday recap articles)
+CREATE TABLE IF NOT EXISTS daily_digests (
+  id BIGSERIAL PRIMARY KEY,
+  matchday INTEGER NOT NULL,
+  title TEXT NOT NULL,
+  slug TEXT NOT NULL UNIQUE,
+  date TEXT NOT NULL,
+  content TEXT NOT NULL,
+  excerpt TEXT NOT NULL DEFAULT '',
+  matches_played INTEGER NOT NULL DEFAULT 0,
+  goals_scored INTEGER NOT NULL DEFAULT 0,
+  best_player TEXT,
+  best_player_team TEXT,
+  attendance TEXT,
+  published BOOLEAN NOT NULL DEFAULT true,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_daily_digests_matchday ON daily_digests(matchday);
+CREATE INDEX IF NOT EXISTS idx_daily_digests_date ON daily_digests(date);
+CREATE INDEX IF NOT EXISTS idx_daily_digests_published ON daily_digests(published);
+
+ALTER TABLE daily_digests ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Anyone can read digests" ON daily_digests
+  FOR SELECT USING (true);
+CREATE POLICY "Anyone can create digests" ON daily_digests
+  FOR INSERT WITH CHECK (true);
+CREATE POLICY "Anyone can update digests" ON daily_digests
+  FOR UPDATE USING (true);
+
 -- Row Level Security (allow public access via anon key)
 ALTER TABLE match_polls ENABLE ROW LEVEL SECURITY;
 ALTER TABLE poll_votes ENABLE ROW LEVEL SECURITY;
