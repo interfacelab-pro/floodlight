@@ -1,5 +1,21 @@
 import type { Match } from "./types";
 
+const TIME_OPTS: Intl.DateTimeFormatOptions = { hour: "2-digit", minute: "2-digit", hour12: true };
+
+export function formatMatchTime(utcDate: string, fallback: string): string {
+  if (!utcDate) return fallback;
+  try {
+    return new Date(utcDate).toLocaleTimeString([], TIME_OPTS);
+  } catch { return fallback; }
+}
+
+export function formatMatchDate(utcDate: string, fallback: string): string {
+  if (!utcDate) return fallback;
+  try {
+    return new Date(utcDate).toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+  } catch { return fallback; }
+}
+
 export function matchSlug(match: Match): string {
   try {
     const home = match.homeTeam.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

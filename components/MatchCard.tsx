@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, type MouseEvent } from "react";
 import type { Match } from "@/lib/types";
-import { matchSlug } from "@/lib/utils";
+import { matchSlug, formatMatchTime } from "@/lib/utils";
 
 function localDate(m: Match): string {
   if (!m.utcDate) return m.date;
@@ -23,16 +23,6 @@ function localDate(m: Match): string {
   }
 }
 
-function localTime(m: Match): string {
-  if (!m.utcDate) return m.time;
-  try {
-    const d = new Date(m.utcDate);
-    return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  } catch {
-    return m.time;
-  }
-}
-
 function statusLabel(m: Match): { text: string; className: string } {
   if (m.status === "live") {
     const pastHalftime = m.goals.some((g) => g.minute > 45);
@@ -44,7 +34,7 @@ function statusLabel(m: Match): { text: string; className: string } {
   if (m.status === "finished") {
     return { text: "FT", className: "text-stone-500" };
   }
-  return { text: localTime(m), className: "text-stone-500" };
+  return { text: formatMatchTime(m.utcDate, m.time), className: "text-stone-500" };
 }
 
 export default function MatchCard({ match }: { match: Match }) {
@@ -106,7 +96,7 @@ export default function MatchCard({ match }: { match: Match }) {
       {/* Right: Date above score + status */}
       <div className="flex shrink-0 flex-col items-end gap-0.5 pl-2 sm:pl-4">
         <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]">
-          <span className="sm:hidden">{isLive ? `Started at ${localTime(match)}` : localDate(match)}</span>
+          <span className="sm:hidden">{isLive ? `Started at ${formatMatchTime(match.utcDate, match.time)}` : localDate(match)}</span>
           <span className="hidden sm:inline">{localDate(match)}</span>
         </span>
         <div className="flex items-center gap-1.5 sm:gap-3">
