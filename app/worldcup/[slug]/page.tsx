@@ -192,7 +192,19 @@ export default async function MatchPage({
           {/* Info section */}
           <div className="border-t border-[var(--line)] px-4 py-3 sm:px-5 sm:py-4">
             <div className="text-center text-xs text-stone-400 sm:text-sm">
-              <LocalTimeDisplay utcDate={match.utcDate} date={match.date} time={match.time} />
+              {match.status === "live" ? (
+                <span suppressHydrationWarning>
+                  Started at{" "}
+                  {(() => {
+                    try {
+                      const d = new Date(match.utcDate);
+                      return d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+                    } catch { return match.time; }
+                  })()}
+                </span>
+              ) : (
+                <LocalTimeDisplay utcDate={match.utcDate} date={match.date} time={match.time} />
+              )}
             </div>
 
             {match.status === "scheduled" && (
