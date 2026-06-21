@@ -83,11 +83,6 @@ main { flex: 1; }
   100% { background-position: 200% 0; }
 }
 
-@keyframes live-wave {
-  0%   { transform: scale(0.5); opacity: 0.1; }
-  100% { transform: scale(3);   opacity: 0; }
-}
-
 /* ---------- Utilities ---------- */
 .animate-fade-up {
   animation: fade-up 0.5s cubic-bezier(0.33, 1, 0.68, 1) both;
@@ -133,8 +128,16 @@ main { flex: 1; }
   box-shadow: 0 0 0 1px rgba(155, 28, 28, 0.20), 0 0 20px -8px rgba(155, 28, 28, 0.30);
 }
 
-.animate-live-wave {
-  animation: live-wave 4s cubic-bezier(0.1, 0, 0.25, 1) infinite;
+.live-glow {
+  position: relative;
+}
+.live-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: white;
+  animation: live-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
 }
 
 /* Respect reduced motion */
@@ -145,5 +148,5 @@ main { flex: 1; }
     transition-duration: 0.001ms !important;
   }
   .live-dot::after { display: none; }
-  .animate-live-wave { display: none; }
+  .live-glow::after { display: none; }
 }
