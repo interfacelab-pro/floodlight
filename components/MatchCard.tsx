@@ -81,50 +81,50 @@ export default function MatchCard({ match }: { match: Match }) {
     <Link
       href={href}
       onClick={handleClick}
-      className={`card-lift group flex items-center gap-1.5 rounded-xl border border-[var(--line)] px-2 py-2 hover:border-[var(--line-strong)] sm:gap-3 sm:px-4 sm:py-3 ${
+      className={`card-lift group flex items-center rounded-xl border border-[var(--line)] px-2 py-2 hover:border-[var(--line-strong)] sm:gap-3 sm:px-4 sm:py-3 ${
         isLive ? "bg-[var(--surface-2)]" : "bg-[var(--surface)]"
       }`}
     >
-      <span className="w-10 shrink-0 text-center text-[9px] font-medium uppercase text-stone-500 sm:w-16 sm:text-xs">
-        {match.group ? `Group ${match.group}` : ""}
-      </span>
-
-      <div className="flex min-w-0 flex-1 flex-col items-center gap-0.5">
-        <span className="text-[9px] text-stone-500 sm:text-[10px]">
-          {localDate(match)}
+      {/* Left: Group + teams (stacked, left-aligned) */}
+      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="text-[9px] font-medium uppercase text-stone-500 sm:text-xs">
+          {match.group ? `Group ${match.group}` : "\u00A0"}
         </span>
-        <div className="flex w-full items-center gap-0.5 sm:gap-1.5">
-          <span className="flex w-1/2 min-w-0 items-center justify-end gap-1 overflow-hidden text-right text-[11px] font-medium text-stone-200 sm:text-sm">
-            <span className="truncate">{match.homeTeam.name}</span>
-            {match.homeTeam.crest && (
-              <img src={match.homeTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain" />
-            )}
-          </span>
-          <span className="hidden shrink-0 text-center text-[9px] text-stone-600 sm:inline sm:text-xs">vs</span>
-          <span className="flex w-1/2 min-w-0 items-center justify-start gap-1 overflow-hidden text-[11px] font-medium text-stone-200 sm:text-sm">
-            {match.awayTeam.crest && (
-              <img src={match.awayTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain" />
-            )}
-            <span className="truncate">{match.awayTeam.name}</span>
-          </span>
+        <div className="flex items-center gap-1 text-[11px] font-medium text-stone-200 sm:text-sm">
+          {match.homeTeam.crest && (
+            <img src={match.homeTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain" />
+          )}
+          <span className="truncate">{match.homeTeam.name}</span>
+          <span className="text-stone-600">v</span>
+          {match.awayTeam.crest && (
+            <img src={match.awayTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain sm:order-1" />
+          )}
+          <span className="truncate">{match.awayTeam.name}</span>
         </div>
       </div>
 
-      <div className="flex w-[68px] shrink-0 items-center justify-end gap-1.5 sm:w-[110px] sm:gap-4">
-        {hasScore ? (
+      {/* Right: Date above score + status */}
+      <div className="flex shrink-0 flex-col items-end gap-0.5 pl-2 sm:pl-4">
+        <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]">
+          <span className="sm:hidden">{isLive ? `Started at ${localTime(match)}` : localDate(match)}</span>
+          <span className="hidden sm:inline">{localDate(match)}</span>
+        </span>
+        <div className="flex items-center gap-1.5 sm:gap-3">
+          <span className={`${isLive ? 'hidden sm:flex' : 'flex'} items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`}>
+            {isLive && s.text === "LIVE" && (
+              <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
+            )}
+            {s.text}
+          </span>
+          {hasScore && (
             <span
               ref={scoreRef}
-              className="rounded-md bg-white/5 px-1.5 py-0.5 text-sm font-bold tabular-nums text-stone-100 sm:px-2 sm:py-1 sm:text-base"
+              className="order-2 sm:order-1 rounded-md bg-white/5 px-1.5 py-0.5 text-sm font-bold tabular-nums text-stone-100 sm:px-2 sm:py-1 sm:text-base"
             >
-            {match.homeScore}–{match.awayScore}
-          </span>
-        ) : null}
-        <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs ${s.className}`}>
-          {isLive && s.text === "LIVE" && (
-            <span className="h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
+              {match.homeScore}–{match.awayScore}
+            </span>
           )}
-          {s.text}
-        </span>
+        </div>
       </div>
     </Link>
   );

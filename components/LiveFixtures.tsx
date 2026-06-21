@@ -10,7 +10,7 @@ const FIXTURES_KEY = "fixtures";
 function SectionHeader({ title, tone = "muted", count }: { title: string; tone?: "live" | "muted"; count?: number }) {
   return (
     <h2
-      className={`mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider ${
+      className={`mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider sm:text-sm ${
         tone === "live" ? "text-green-400" : "text-stone-500"
       }`}
     >
@@ -187,16 +187,16 @@ export default function LiveFixtures() {
           </div>
           {futureMatches.length > upcomingVisible && (
             <div className="mt-5 flex items-center gap-1.5 px-2 sm:gap-3 sm:px-4">
-              <span className="w-10 shrink-0 sm:w-16" />
-              <div className="flex min-w-0 flex-1 justify-center">
+              <span className="hidden shrink-0 sm:inline sm:w-16" />
+              <div className="flex min-w-0 flex-1 justify-start sm:justify-center">
                 <button
                   onClick={() => setUpcomingVisible((v) => v + 10)}
-                  className="cursor-pointer text-sm font-medium text-stone-400 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-stone-200 hover:decoration-stone-400"
+                  className="cursor-pointer text-xs font-medium text-stone-400 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-stone-200 hover:decoration-stone-400"
                 >
                   Load more
                 </button>
               </div>
-              <span className="w-[68px] shrink-0 sm:w-[110px]" />
+              <span className="hidden shrink-0 sm:inline sm:w-[110px]" />
             </div>
           )}
         </section>

@@ -33,10 +33,8 @@ export default function ArticlesPage() {
             <p className="mt-2 text-sm leading-relaxed text-stone-400">
               {article.description}
             </p>
-            <div className="mt-3 flex items-center gap-3 text-xs text-stone-500">
-              <span>{article.publishedAt}</span>
-              <span>&middot;</span>
-              <span>{article.readTime} read</span>
+            <div className="mt-3 text-xs text-stone-500">
+              {article.publishedAt} &middot; {article.readTime} read
             </div>
           </Link>
         ))}

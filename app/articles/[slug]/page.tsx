@@ -50,12 +50,8 @@ export default async function ArticlePage({
           <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-stone-100 sm:text-3xl">
             {article.title}
           </h1>
-          <div className="mt-3 flex items-center gap-3 text-sm text-stone-500">
-            <span>{article.author}</span>
-            <span>&middot;</span>
-            <span>{article.publishedAt}</span>
-            <span>&middot;</span>
-            <span>{article.readTime} read</span>
+          <div className="mt-3 text-sm leading-relaxed text-stone-500">
+            {article.author} &middot; {article.publishedAt} &middot; {article.readTime} read
           </div>
         </header>
 
