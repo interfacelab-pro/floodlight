@@ -1,20 +1,28 @@
 "use client";
 
+import { useState, useEffect } from "react";
+
 export default function LocalTimeDisplay({ utcDate, date, time, live }: { utcDate: string; date: string; time: string; live?: boolean }) {
-  if (utcDate) {
+  const [display, setDisplay] = useState("");
+
+  useEffect(() => {
+    if (!utcDate) {
+      setDisplay(live ? `Started at ${time}` : `${date} \u00b7 ${time}`);
+      return;
+    }
     try {
       const d = new Date(utcDate);
       const localTime = d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
       if (live) {
-        return <span suppressHydrationWarning>Started at {localTime}</span>;
+        setDisplay(`Started at ${localTime}`);
+      } else {
+        const localDate = d.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
+        setDisplay(`${localDate} \u00b7 ${localTime}`);
       }
-      const localDate = d.toLocaleDateString([], { month: "short", day: "numeric", year: "numeric" });
-      return <span suppressHydrationWarning>{localDate} &middot; {localTime}</span>;
     } catch {
-      // fall through
+      setDisplay(live ? `Started at ${time}` : `${date} \u00b7 ${time}`);
     }
-  }
+  }, [utcDate, date, time, live]);
 
-  if (live) return <span suppressHydrationWarning>Started at {time}</span>;
-  return <span suppressHydrationWarning>{date} &middot; {time}</span>;
+  return <span>{display || "\u00A0"}</span>;
 }
