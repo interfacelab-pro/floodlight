@@ -1,39 +1,11 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getArticleBySlug } from "@/lib/articles";
+import { getDailyDigestBySlug } from "@/lib/daily-digest";
 import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import DigestHeader from "./DigestHeader";
-
-interface DigestRow {
-  slug: string;
-  title: string;
-  date: string;
-  content: string;
-  excerpt: string;
-  matchday: number;
-  matches_played: number;
-  goals_scored: number;
-  best_player: string | null;
-  best_player_team: string | null;
-  attendance: string | null;
-}
-
-async function fetchDigest(slug: string): Promise<DigestRow | null> {
-  try {
-    const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
-    const host = process.env.VERCEL_URL || "localhost:3000";
-    const res = await fetch(`${protocol}://${host}/api/daily-digest?slug=${slug}`);
-    if (res.ok) {
-      const data = await res.json();
-      return data as DigestRow;
-    }
-  } catch {
-    // API not available
-  }
-  return null;
-}
 
 export async function generateMetadata({
   params,
@@ -50,7 +22,7 @@ export async function generateMetadata({
     };
   }
 
-  const digest = await fetchDigest(slug);
+  const digest = await getDailyDigestBySlug(slug);
   if (digest) {
     return {
       title: `${digest.title} — Floodlight`,
@@ -101,7 +73,7 @@ export default async function ArticlePage({
     );
   }
 
-  const digest = await fetchDigest(slug);
+  const digest = await getDailyDigestBySlug(slug);
   if (!digest) notFound();
 
   return (
@@ -114,7 +86,7 @@ export default async function ArticlePage({
       </Link>
 
       <article className="mt-6 animate-fade-up overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
-        <DigestHeader digest={digest as DigestRow} />
+        <DigestHeader digest={digest} />
 
         <div className="px-5 pb-6 sm:px-6 sm:pb-8">
           <div className="prose prose-stone prose-invert prose-sm mt-6 max-w-none prose-headings:font-[family-name:var(--font-display)] prose-headings:text-stone-100 prose-a:text-stone-300 prose-strong:text-stone-100 prose-code:text-stone-200">

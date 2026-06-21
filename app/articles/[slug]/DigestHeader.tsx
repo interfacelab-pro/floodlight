@@ -1,18 +1,6 @@
-interface DigestRow {
-  slug: string;
-  title: string;
-  date: string;
-  content: string;
-  excerpt: string;
-  matchday: number;
-  matches_played: number;
-  goals_scored: number;
-  best_player: string | null;
-  best_player_team: string | null;
-  attendance: string | null;
-}
+import type { DailyDigest } from "@/lib/daily-digest";
 
-export default function DigestHeader({ digest }: { digest: DigestRow }) {
+export default function DigestHeader({ digest }: { digest: DailyDigest }) {
   return (
     <div className="relative border-b border-[var(--line)] bg-gradient-to-b from-[var(--accent)]/[0.06] to-transparent px-5 pb-5 pt-6 sm:px-6 sm:pb-6 sm:pt-8">
       <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-[var(--accent)]/10 blur-3xl" />
@@ -31,12 +19,12 @@ export default function DigestHeader({ digest }: { digest: DigestRow }) {
         <p className="mt-3 text-sm text-stone-500">{digest.date}</p>
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
-          <StatBox label="Matches" value={String(digest.matches_played)} />
-          <StatBox label="Goals" value={String(digest.goals_scored)} />
-          {digest.best_player && (
+          <StatBox label="Matches" value={String(digest.matchesPlayed)} />
+          <StatBox label="Goals" value={String(digest.goalsScored)} />
+          {digest.bestPlayer && (
             <StatBox
               label="Best Player"
-              value={digest.best_player}
+              value={digest.bestPlayer}
               highlight
             />
           )}
