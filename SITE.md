@@ -24,7 +24,7 @@
 
 ## Data Sources
 - **football-data.org** (v4) — The only data source. Provides fixtures, group standings, top scorers, referees, goal events, half-time scores, and venue info.
-- **Caching:** In-memory cache with 30-second TTL for fixtures, 5-minute TTL for standings, 10-minute TTL for scorers. Standings and Stats pages also use Next.js `revalidate` for framework-level caching.
+- **Caching:** Vercel KV (a shared "whiteboard" all servers read from) replaces the old disappearing in-memory cache. Fixtures: 30-second TTL, standings: 5-minute TTL, scorers: 10-minute TTL. Each value also has a 1-hour stale backup — if the sports API fails, visitors still see the last known data instead of an error. Standings and Stats pages also use Next.js `revalidate` for framework-level caching.
 - **API Keys:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
 
 ## Components
@@ -48,6 +48,8 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 21, 2026: **Shared cache (Vercel KV)** — replaced the old in-memory cache with Vercel KV, a shared "whiteboard" that survives across server restarts. All sports data (fixtures, standings, scorers) is now cached here so different visitors never cause duplicate API calls. Added a safety net: if the sports API fails, the site shows the last known data instead of breaking.
+- June 21, 2026: **Vercel Analytics** — installed Vercel Analytics to track page views and visitors.
 - June 21, 2026: **Stadium Night revamp** — redesigned the entire site with a dark, broadcast-app theme. Warm red floodlight glow at the top of every page, faint grain texture, dark elevated cards. Live match cards now glow green with a pulsing dot; scores sit in glowing chips and flash green when a goal goes in. Big glowing scoreboard on match detail pages (green for live). Standings show green qualification zones and red elimination tints with the leader's points glowing. Stats page highlights the Golden Boot leader in red. Nav shows a "● N Live" badge on every page. Added staggered card entrances, hover lifts, and a shimmer loading skeleton. All motion respects `prefers-reduced-motion`. Removed leftover navigation debug logging; added a `BackLink` component for the match detail back button.
 - June 21, 2026: Updated Privacy Policy to reflect new features — added poll data collection (Supabase), InterfaceLab OÜ as developer, and updated contact to contact@interfacelab.pro
 - June 21, 2026: Added match prediction polls for upcoming matches — users can vote on who will win. Uses Supabase for storage with anonymous voter IDs (localStorage). Optimistic UI shows results instantly. Poll appears on scheduled match pages only.
@@ -83,20 +85,11 @@ The site is fully responsive and works great on phones:
 
 ## Deployment
 - **Domain:** playfloodlight.com
-- **Hosting:** Cloudflare Pages (via OpenNext)
-- **Analytics:** Not yet wired up (planned)
+- **Hosting:** Vercel
+- **Analytics:** Vercel Analytics
 - **AdSense:** Application not yet submitted
 
-### Deploy to Cloudflare
-
-1. Run `npm run deploy` to build and deploy to Cloudflare Workers
-2. Or connect your GitHub repo to Cloudflare Pages dashboard:
-   - Framework preset: **None** (use custom build)
-   - Build command: `npm run deploy`
-   - Build output: `.open-next`
-   - Set environment variable `FOOTBALL_DATA_KEY` in Cloudflare dashboard
-
 ### Environment Variables
-Set these in Cloudflare dashboard → your project → Settings → Environment Variables:
+Set these in Vercel dashboard → your project → Settings → Environment Variables:
 - `FOOTBALL_DATA_KEY` — Your football-data.org API key
 

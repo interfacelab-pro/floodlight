@@ -1,4 +1,4 @@
-import { getCached, setCache } from "./cache";
+import { kvGet, kvSet, kvStaleGet } from "./kv";
 import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_FIXTURES, CACHE_TTL_STANDINGS, CACHE_TTL_SCORERS } from "./constants";
 import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry } from "./types";
 import { matchTeamPairFromSlug } from "./utils";
@@ -135,7 +135,7 @@ interface FDStandingsResponse {
 
 export async function getFixtures(): Promise<Match[]> {
   const cacheKey = "fixtures";
-  const cached = getCached<Match[]>(cacheKey);
+  const cached = await kvGet<Match[]>(cacheKey);
   if (cached) return cached;
 
   const data = await dedupedFetch<FDMatchResponse | null>(cacheKey, () =>
@@ -145,9 +145,12 @@ export async function getFixtures(): Promise<Match[]> {
   if (data?.matches) {
     const fixtures = data.matches.map(mapMatch);
 
-    setCache(cacheKey, fixtures, CACHE_TTL_FIXTURES);
+    await kvSet(cacheKey, fixtures, CACHE_TTL_FIXTURES);
     return fixtures;
   }
+
+  const stale = await kvStaleGet<Match[]>(cacheKey);
+  if (stale) return stale;
 
   return [];
 }
@@ -195,7 +198,7 @@ function mapMatch(m: FDMatch): Match {
 
 export async function getStandings(): Promise<GroupData[]> {
   const cacheKey = "standings";
-  const cached = getCached<GroupData[]>(cacheKey);
+  const cached = await kvGet<GroupData[]>(cacheKey);
   if (cached) return cached;
 
   const data = await dedupedFetch<FDStandingsResponse | null>("standings", () =>
@@ -220,9 +223,12 @@ export async function getStandings(): Promise<GroupData[]> {
           points: t.points,
         })),
       }));
-    setCache(cacheKey, groups, CACHE_TTL_STANDINGS);
+    await kvSet(cacheKey, groups, CACHE_TTL_STANDINGS);
     return groups;
   }
+
+  const stale = await kvStaleGet<GroupData[]>(cacheKey);
+  if (stale) return stale;
 
   return [];
 }
@@ -254,7 +260,7 @@ interface FDScorersResponse {
 
 export async function getTopScorers(): Promise<ScorerEntry[]> {
   const cacheKey = "scorers";
-  const cached = getCached<ScorerEntry[]>(cacheKey);
+  const cached = await kvGet<ScorerEntry[]>(cacheKey);
   if (cached) return cached;
 
   const data = await dedupedFetch<FDScorersResponse | null>(cacheKey, () =>
@@ -273,9 +279,12 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
       penalties: s.penalties,
       played: s.playedMatches,
     }));
-    setCache(cacheKey, scorers, CACHE_TTL_SCORERS);
+    await kvSet(cacheKey, scorers, CACHE_TTL_SCORERS);
     return scorers;
   }
+
+  const stale = await kvStaleGet<ScorerEntry[]>(cacheKey);
+  if (stale) return stale;
 
   return [];
 }
@@ -283,13 +292,13 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
 export async function getMatchById(id: string, force = false): Promise<Match | null> {
   if (!force) {
     const cacheKey = `match-${id}`;
-    const cached = getCached<Match>(cacheKey);
+    const cached = await kvGet<Match>(cacheKey);
     if (cached) return cached;
 
     const fixtures = await getFixtures();
     const fromFixtures = fixtures.find((m) => m.id.toString() === id) ?? null;
     if (fromFixtures) {
-      setCache(cacheKey, fromFixtures, CACHE_TTL_FIXTURES);
+      await kvSet(cacheKey, fromFixtures, CACHE_TTL_FIXTURES);
       return fromFixtures;
     }
   }
@@ -305,16 +314,19 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
     return match;
   }
 
+  const stale = await kvStaleGet<Match>(`match-${id}`);
+  if (stale) return stale;
+
   return null;
 }
 
-export function getMatchBySlugCached(slug: string): Match | null {
+export async function getMatchBySlugCached(slug: string): Promise<Match | null> {
   console.log("[GETMATCH_DEBUG] getMatchBySlugCached called with slug:", slug);
 
   const idPrefix = slug.match(/^(\d+)-/);
   if (idPrefix) {
     const cacheKey = `match-${idPrefix[1]}`;
-    const cached = getCached<Match>(cacheKey);
+    const cached = await kvGet<Match>(cacheKey);
     if (cached) {
       console.log("[GETMATCH_DEBUG] Found by cached ID:", idPrefix[1], "match:", cached.homeTeam?.name, "vs", cached.awayTeam?.name);
       return cached;
@@ -324,7 +336,7 @@ export function getMatchBySlugCached(slug: string): Match | null {
     console.log("[GETMATCH_DEBUG] No numeric ID prefix found in slug");
   }
 
-  const fixtures = getCached<Match[]>("fixtures");
+  const fixtures = await kvGet<Match[]>("fixtures");
   if (!fixtures) {
     console.log("[GETMATCH_DEBUG] No cached fixtures available");
     return null;

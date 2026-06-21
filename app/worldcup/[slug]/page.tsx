@@ -39,7 +39,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const match = getMatchBySlugCached(slug);
+  const match = await getMatchBySlugCached(slug);
   if (!match) return { title: "Match — Floodlight" };
 
   const home = match.homeTeam.name;
