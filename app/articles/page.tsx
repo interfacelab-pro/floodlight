@@ -140,11 +140,7 @@ export default async function ArticlesPage({
             >
               {item.category}
             </span>
-            {item.type === "digest" && item.matchday !== undefined && item.matchday !== null && item.matchday > 0 && (
-              <span className="ml-1.5 inline-flex items-center rounded-full bg-white/[0.04] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-stone-400">
-                MD{item.matchday}
-              </span>
-            )}
+
             <h2 className={`mt-1.5 text-base font-bold leading-snug text-stone-100 transition-colors group-hover:text-white ${
               item.type === "digest" ? "text-red-100 group-hover:text-red-50" : ""
             }`}>

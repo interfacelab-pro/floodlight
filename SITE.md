@@ -48,6 +48,9 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 22, 2026: **Removed Matchday tag** from Daily Digest article pages — the "Matchday X" badge no longer shows on individual recap articles.
+
+## Recent Changes
 - June 21, 2026: **Daily Digest system** — added a matchday recap system with a new `daily_digests` table in Supabase. Articles page now has a filter bar (All / Daily Recaps / Guides & Analysis) that merges static evergreen guides with dynamic daily digests from the database. Each Daily Digest shows matchday number, match count, goals, best player, and attendance in a visually distinct card with a warm red glow. Detail page has a stats header with these highlights before the full markdown content. New API endpoint at `/api/daily-digest` for creating and listing digests.
 - June 21, 2026: **SEO fixes** — homepage now sends match data to search engines (ISR with 30s revalidate + client polling for live updates). Standings page has its own title/description ("Group Standings — Floodlight"). Stats page has its own ("Top Scorers — Floodlight"). No more generic titles everywhere.
 - June 21, 2026: **Group K tie-breaking fix** — when teams are tied on points, they're now sorted by goal difference, then goals scored. No more duplicate "#2" ranks.

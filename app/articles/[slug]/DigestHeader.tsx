@@ -22,9 +22,6 @@ export default function DigestHeader({ digest }: { digest: DigestRow }) {
           <span className="inline-flex rounded-full border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-3 py-0.5 text-xs font-bold tracking-wider text-red-300">
             Daily Digest
           </span>
-          <span className="inline-flex items-center rounded-full border border-[var(--line-strong)] bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-stone-400">
-            Matchday {digest.matchday}
-          </span>
         </div>
 
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-stone-100 sm:text-3xl">

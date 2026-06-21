@@ -17,16 +17,9 @@ export function formatMatchDate(utcDate: string, fallback: string): string {
 }
 
 export function matchSlug(match: Match): string {
-  try {
-    const home = match.homeTeam.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const away = match.awayTeam.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const slug = `${match.id}-${home}-vs-${away}-2026`;
-    console.log("[MATCHSLUG_DEBUG] generated slug:", slug, "from match:", JSON.stringify({ id: match.id, homeTeam: match.homeTeam?.name, awayTeam: match.awayTeam?.name }));
-    return slug;
-  } catch (err) {
-    console.error("[MATCHSLUG_DEBUG] ERROR generating slug:", err, "match:", JSON.stringify(match));
-    return "error-slug";
-  }
+  const home = match.homeTeam.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const away = match.awayTeam.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return `${match.id}-${home}-vs-${away}-2026`;
 }
 
 export function matchTeamPairFromSlug(slug: string): { home: string; away: string } | null {
