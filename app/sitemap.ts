@@ -26,12 +26,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const fixtures = await getFixtures();
-    matchPages = fixtures.map((m) => ({
-      url: `${baseUrl}/worldcup/${matchSlug(m)}`,
-      lastModified: new Date(),
-      changeFrequency: "always" as const,
-      priority: 0.9,
-    }));
+    matchPages = fixtures
+      .filter((m) => m.homeTeam.name !== "TBD" && m.awayTeam.name !== "TBD")
+      .map((m) => ({
+        url: `${baseUrl}/worldcup/${matchSlug(m)}`,
+        lastModified: new Date(),
+        changeFrequency: "always" as const,
+        priority: 0.9,
+      }));
   } catch {}
 
   try {
