@@ -1,6 +1,11 @@
+import { getFixtures } from "@/lib/api";
 import LiveFixtures from "@/components/LiveFixtures";
 
-export default function Home() {
+export const revalidate = 30;
+
+export default async function Home() {
+  const fixtures = await getFixtures();
+
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
       <div className="mb-12 animate-fade-up">
@@ -11,7 +16,7 @@ export default function Home() {
           Fixtures &amp; Live Scores
         </h1>
       </div>
-      <LiveFixtures />
+      <LiveFixtures initialFixtures={fixtures} />
     </div>
   );
 }

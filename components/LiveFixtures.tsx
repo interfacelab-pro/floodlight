@@ -25,17 +25,20 @@ function SectionHeader({ title, tone = "muted", count }: { title: string; tone?:
   );
 }
 
-export default function LiveFixtures() {
-  const [fixtures, setFixtures] = useState<Match[]>([]);
-  const [loading, setLoading] = useState(true);
+export default function LiveFixtures({ initialFixtures }: { initialFixtures?: Match[] }) {
+  const [fixtures, setFixtures] = useState<Match[]>(initialFixtures ?? []);
+  const [loading, setLoading] = useState(!initialFixtures);
   const [upcomingVisible, setUpcomingVisible] = useState(5);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const hadInitial = useRef(!!initialFixtures);
 
   useEffect(() => {
-    const cached = loadCached<Match[]>(FIXTURES_KEY);
-    if (cached && cached.length > 0) {
-      setFixtures(cached);
-      setLoading(false);
+    if (!hadInitial.current) {
+      const cached = loadCached<Match[]>(FIXTURES_KEY);
+      if (cached && cached.length > 0) {
+        setFixtures(cached);
+        setLoading(false);
+      }
     }
 
     async function fetchFixtures() {

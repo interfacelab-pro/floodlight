@@ -1,7 +1,18 @@
+import type { Metadata } from "next";
 import { getStandings } from "@/lib/api";
 import StandingsContent from "@/components/StandingsContent";
 
-export const revalidate = 600;
+export const revalidate = 300;
+
+export const metadata: Metadata = {
+  title: "Group Standings — Floodlight",
+  description: "Live FIFA World Cup 2026 group standings. All 12 groups A–L with points, goal difference, and qualification zones for the Round of 32.",
+  openGraph: {
+    title: "Group Standings — Floodlight",
+    description: "Live FIFA World Cup 2026 group standings. All 12 groups A–L with points, goal difference, and qualification zones.",
+    type: "website",
+  },
+};
 
 export default async function StandingsPage() {
   const groups = await getStandings();

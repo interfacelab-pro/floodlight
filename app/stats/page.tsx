@@ -1,6 +1,17 @@
+import type { Metadata } from "next";
 import { getTopScorers } from "@/lib/api";
 
-export const revalidate = 900;
+export const revalidate = 600;
+
+export const metadata: Metadata = {
+  title: "Top Scorers — Floodlight",
+  description: "Live FIFA World Cup 2026 top scorers leaderboard. Tracking the Golden Boot race with goals, assists, and matches played.",
+  openGraph: {
+    title: "Top Scorers — Floodlight",
+    description: "Live FIFA World Cup 2026 top scorers leaderboard. Tracking the Golden Boot race with goals, assists, and matches played.",
+    type: "website",
+  },
+};
 
 export default async function StatsPage() {
   const scorers = await getTopScorers();
