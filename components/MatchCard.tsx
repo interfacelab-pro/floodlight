@@ -77,7 +77,9 @@ export default function MatchCard({ match }: { match: Match }) {
     >
       {isLive && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-[400px] w-[400px] rounded-full bg-white/5 animate-live-pulse" />
+          <div className="h-[400px] w-[400px] rounded-full bg-white/6 animate-live-wave" style={{ animationDelay: "0s" }} />
+          <div className="h-[400px] w-[400px] rounded-full bg-white/6 animate-live-wave" style={{ animationDelay: "1.33s" }} />
+          <div className="h-[400px] w-[400px] rounded-full bg-white/6 animate-live-wave" style={{ animationDelay: "2.66s" }} />
         </div>
       )}
       {/* Left: Group + teams (stacked, left-aligned) */}
