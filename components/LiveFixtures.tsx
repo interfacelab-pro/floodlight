@@ -88,8 +88,13 @@ export default function LiveFixtures() {
   }, [fixtures]);
 
   const now = new Date();
+  const todayMidnight = new Date(now);
+  todayMidnight.setHours(0, 0, 0, 0);
+  const todayMidnightTime = todayMidnight.getTime();
+  const tomorrowMidnight = new Date(todayMidnightTime + 86400000);
   const todayStr = now.toDateString();
-  const tomorrowStr = new Date(now.getTime() + 86400000).toDateString();
+  const tomorrowStr = tomorrowMidnight.toDateString();
+  const nowTime = now.getTime();
 
   const byLocalDay = (m: Match, dayStr: string) => {
     try { return new Date(m.utcDate).toDateString() === dayStr; }
@@ -99,11 +104,14 @@ export default function LiveFixtures() {
   const todayMatches = fixtures.filter((m) => byLocalDay(m, todayStr));
   const tomorrowMatches = fixtures.filter((m) => byLocalDay(m, tomorrowStr));
   const pastMatches = fixtures.filter((m) => {
-    try { return new Date(m.utcDate).toDateString() < todayStr && m.status === "finished"; }
+    try { return new Date(m.utcDate).getTime() < todayMidnightTime && m.status === "finished"; }
     catch { return false; }
   });
   const futureMatches = fixtures.filter((m) => {
-    try { const d = new Date(m.utcDate).toDateString(); return d !== todayStr && d !== tomorrowStr && d > todayStr; }
+    try {
+      const t = new Date(m.utcDate).getTime();
+      return t > nowTime && !byLocalDay(m, todayStr) && !byLocalDay(m, tomorrowStr);
+    }
     catch { return false; }
   });
 
@@ -178,13 +186,17 @@ export default function LiveFixtures() {
             ))}
           </div>
           {futureMatches.length > upcomingVisible && (
-            <div className="mt-5 flex justify-center">
-              <button
-                onClick={() => setUpcomingVisible((v) => v + 10)}
-                className="cursor-pointer text-sm font-medium text-stone-400 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-stone-200 hover:decoration-stone-400"
-              >
-                Load more
-              </button>
+            <div className="mt-5 flex items-center gap-1.5 px-2 sm:gap-3 sm:px-4">
+              <span className="w-10 shrink-0 sm:w-16" />
+              <div className="flex min-w-0 flex-1 justify-center">
+                <button
+                  onClick={() => setUpcomingVisible((v) => v + 10)}
+                  className="cursor-pointer text-sm font-medium text-stone-400 underline decoration-stone-600 underline-offset-4 transition-colors hover:text-stone-200 hover:decoration-stone-400"
+                >
+                  Load more
+                </button>
+              </div>
+              <span className="w-[68px] shrink-0 sm:w-[110px]" />
             </div>
           )}
         </section>
