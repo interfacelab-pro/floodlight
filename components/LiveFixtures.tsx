@@ -25,14 +25,19 @@ function SectionHeader({ title, tone = "muted", count }: { title: string; tone?:
   );
 }
 
-export default function LiveFixtures({ initialFixtures }: { initialFixtures?: Match[] }) {
+export default function LiveFixtures({ initialFixtures, serverTime }: { initialFixtures?: Match[]; serverTime?: number }) {
   const [fixtures, setFixtures] = useState<Match[]>(initialFixtures ?? []);
   const [loading, setLoading] = useState(!initialFixtures);
   const [upcomingVisible, setUpcomingVisible] = useState(5);
+  const [now, setNow] = useState<number>(serverTime ?? Date.now());
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const hadInitial = useRef(!!initialFixtures);
 
   useEffect(() => {
+    // Update to real client time after hydration (avoids hydration mismatch)
+    setNow(Date.now());
+    const nowInterval = setInterval(() => setNow(Date.now()), 60_000);
+
     if (!hadInitial.current) {
       const cached = loadCached<Match[]>(FIXTURES_KEY);
       if (cached && cached.length > 0) {
@@ -65,6 +70,7 @@ export default function LiveFixtures({ initialFixtures }: { initialFixtures?: Ma
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
+      clearInterval(nowInterval);
     };
   }, []);
 
@@ -95,14 +101,14 @@ export default function LiveFixtures({ initialFixtures }: { initialFixtures?: Ma
     };
   }, [fixtures]);
 
-  const now = new Date();
-  const todayMidnight = new Date(now);
+  const nowDate = new Date(now);
+  const todayMidnight = new Date(nowDate);
   todayMidnight.setHours(0, 0, 0, 0);
   const todayMidnightTime = todayMidnight.getTime();
   const tomorrowMidnight = new Date(todayMidnightTime + 86400000);
-  const todayStr = now.toDateString();
+  const todayStr = nowDate.toDateString();
   const tomorrowStr = tomorrowMidnight.toDateString();
-  const nowTime = now.getTime();
+  const nowTime = now;
 
   const byLocalDay = (m: Match, dayStr: string) => {
     try { return new Date(m.utcDate).toDateString() === dayStr; }

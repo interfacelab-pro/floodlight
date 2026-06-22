@@ -5,6 +5,8 @@ export const revalidate = 30;
 
 export default async function Home() {
   const fixtures = await getFixtures();
+  // eslint-disable-next-line react-hooks/purity -- server component, Date.now() is safe here
+  const serverTime = Date.now();
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
@@ -16,7 +18,7 @@ export default async function Home() {
           Fixtures &amp; Live Scores
         </h1>
       </div>
-      <LiveFixtures initialFixtures={fixtures} />
+      <LiveFixtures initialFixtures={fixtures} serverTime={serverTime} />
     </div>
   );
 }
