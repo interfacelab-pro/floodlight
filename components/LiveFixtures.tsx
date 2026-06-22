@@ -30,11 +30,12 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
   const [loading, setLoading] = useState(!initialFixtures);
   const [upcomingVisible, setUpcomingVisible] = useState(5);
   const [now, setNow] = useState<number>(serverTime ?? Date.now());
+  const [mounted, setMounted] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const hadInitial = useRef(!!initialFixtures);
 
   useEffect(() => {
-    // Update to real client time after hydration (avoids hydration mismatch)
+    setMounted(true);
     setNow(Date.now());
     const nowInterval = setInterval(() => setNow(Date.now()), 60_000);
 
@@ -61,9 +62,6 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
       }
     }
 
-    // Only fetch immediately if the server didn't provide initial data.
-    // When initialFixtures is present, the server already rendered with fresh
-    // data — re-fetching on mount causes an unnecessary re-render (visible flash).
     if (!hadInitial.current) {
       fetchFixtures();
     }
@@ -101,32 +99,42 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
     };
   }, [fixtures]);
 
+  // Before mounted: use UTC for all date comparisons (identical on server and
+  // client, so no hydration mismatch). After mounted: use local timezone so
+  // "Today" means today in the user's timezone.
   const nowDate = new Date(now);
   const todayMidnight = new Date(nowDate);
   todayMidnight.setHours(0, 0, 0, 0);
   const todayMidnightTime = todayMidnight.getTime();
   const tomorrowMidnight = new Date(todayMidnightTime + 86400000);
-  const todayStr = nowDate.toDateString();
-  const tomorrowStr = tomorrowMidnight.toDateString();
+  const utcToday = new Date(now).toISOString().slice(0, 10);
+  const utcTomorrow = new Date(now + 86400000).toISOString().slice(0, 10);
+  const todayStr = mounted ? nowDate.toDateString() : utcToday;
+  const tomorrowStr = mounted ? tomorrowMidnight.toDateString() : utcTomorrow;
   const nowTime = now;
 
-  const byLocalDay = (m: Match, dayStr: string) => {
-    try { return new Date(m.utcDate).toDateString() === dayStr; }
-    catch { return false; }
+  const byDay = (m: Match, dayStr: string) => {
+    try {
+      if (mounted) return new Date(m.utcDate).toDateString() === dayStr;
+      return (m.utcDate || "").slice(0, 10) === dayStr;
+    } catch { return false; }
   };
 
-  const todayMatches = fixtures.filter((m) => byLocalDay(m, todayStr));
-  const tomorrowMatches = fixtures.filter((m) => byLocalDay(m, tomorrowStr));
+  const todayMatches = fixtures.filter((m) => byDay(m, todayStr));
+  const tomorrowMatches = fixtures.filter((m) => byDay(m, tomorrowStr));
   const pastMatches = fixtures.filter((m) => {
-    try { return new Date(m.utcDate).getTime() < todayMidnightTime && m.status === "finished"; }
-    catch { return false; }
+    try {
+      if (mounted) return new Date(m.utcDate).getTime() < todayMidnightTime && m.status === "finished";
+      return (m.utcDate || "").slice(0, 10) < utcToday && m.status === "finished";
+    } catch { return false; }
   });
   const futureMatches = fixtures.filter((m) => {
     try {
       const t = new Date(m.utcDate).getTime();
-      return t > nowTime && !byLocalDay(m, todayStr) && !byLocalDay(m, tomorrowStr);
-    }
-    catch { return false; }
+      if (mounted) return t > nowTime && !byDay(m, todayStr) && !byDay(m, tomorrowStr);
+      const matchDay = (m.utcDate || "").slice(0, 10);
+      return t > now && matchDay !== utcToday && matchDay !== utcTomorrow;
+    } catch { return false; }
   });
 
   const liveMatches = todayMatches.filter((m) => m.status === "live");
@@ -152,7 +160,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <SectionHeader title="Live Now" tone="live" />
           <div className="space-y-2">
             {liveMatches.map((m, i) => (
-              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${i * 50}ms` }}>
+              <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 50}ms` }}>
                 <MatchCard match={m} />
               </div>
             ))}
@@ -166,7 +174,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <SectionHeader title="Today's Matches" count={scheduledToday.length} />
           <div className="space-y-2">
             {scheduledToday.map((m, i) => (
-              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${i * 40}ms` }}>
+              <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 40}ms` }}>
                 <MatchCard match={m} />
               </div>
             ))}
@@ -180,7 +188,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <SectionHeader title="Tomorrow" count={tomorrowMatches.length} />
           <div className="space-y-2">
             {tomorrowMatches.map((m, i) => (
-              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+              <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                 <MatchCard match={m} />
               </div>
             ))}
@@ -194,7 +202,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <SectionHeader title="Upcoming" count={futureMatches.length} />
           <div className="space-y-2">
             {futureMatches.slice(0, upcomingVisible).map((m, i) => (
-              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
+              <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
                 <MatchCard match={m} />
               </div>
             ))}
@@ -222,7 +230,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <SectionHeader title="Recent Results" count={recentResults.length} />
           <div className="space-y-2">
             {recentResults.reverse().map((m, i) => (
-              <div key={m.id} className="animate-fade-up" style={{ animationDelay: `${i * 30}ms` }}>
+              <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 30}ms` }}>
                 <MatchCard match={m} />
               </div>
             ))}

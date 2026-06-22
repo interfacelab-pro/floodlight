@@ -96,12 +96,12 @@ export default function MatchCard({ match }: { match: Match }) {
 
       {/* Right: Date above score + status */}
       <div className="flex shrink-0 flex-col items-end gap-0.5 pl-2 sm:pl-4">
-        <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]">
+        <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]" suppressHydrationWarning>
           {isLive ? `Started at ${formatMatchTime(match.utcDate, match.time)}` : localDate(match)}
         </span>
         <div className="flex items-center gap-1.5 sm:gap-3">
           {!isLive && (
-            <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`}>
+            <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`} suppressHydrationWarning>
               {s.text}
             </span>
           )}
