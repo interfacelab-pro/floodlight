@@ -56,7 +56,12 @@ export default function LiveFixtures({ initialFixtures }: { initialFixtures?: Ma
       }
     }
 
-    fetchFixtures();
+    // Only fetch immediately if the server didn't provide initial data.
+    // When initialFixtures is present, the server already rendered with fresh
+    // data — re-fetching on mount causes an unnecessary re-render (visible flash).
+    if (!hadInitial.current) {
+      fetchFixtures();
+    }
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
