@@ -6,6 +6,7 @@ import Countdown from "@/components/Countdown";
 import LiveBadge from "@/components/LiveBadge";
 import MatchPoll from "@/components/MatchPoll";
 import BackLink from "@/components/BackLink";
+import { matchSlug } from "@/lib/utils";
 
 function stageLabel(stage: string): string {
   if (stage === "GROUP_STAGE") return "Group Stage";
@@ -74,14 +75,35 @@ function matchJsonLd(match: import("@/lib/types").Match): object {
   const status = match.status === "live" ? "EventInProgress"
     : match.status === "finished" ? "EventCompleted"
     : "EventScheduled";
+  const groupLabel = match.group ? `Group ${match.group} ` : "";
 
   return {
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: `${home} vs ${away}`,
+    description: `${groupLabel}${match.stage.replace(/_/g, " ")} match of the FIFA World Cup 2026.`,
     startDate,
     eventStatus: `https://schema.org/${status}`,
-    location: match.venue ? { "@type": "Place", name: match.venue } : undefined,
+    location: {
+      "@type": "Place",
+      name: match.venue || "FIFA World Cup 2026",
+      ...(match.venue ? {} : { address: { "@type": "PostalAddress", addressLocality: "United States, Canada, Mexico" } }),
+    },
+    image: "https://playfloodlight.com/floodlight-logo.png",
+    offers: {
+      "@type": "Offer",
+      url: `https://playfloodlight.com/worldcup/${matchSlug(match)}`,
+      availability: "https://schema.org/OnlineOnly",
+    },
+    organizer: {
+      "@type": "Organization",
+      name: "FIFA",
+      url: "https://www.fifa.com",
+    },
+    performer: [
+      { "@type": "SportsTeam", name: home },
+      { "@type": "SportsTeam", name: away },
+    ],
     competitor: [
       { "@type": "SportsTeam", name: home },
       { "@type": "SportsTeam", name: away },
