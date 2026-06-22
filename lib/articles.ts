@@ -130,7 +130,7 @@ On the final matchday, simultaneous kickoffs ensure fairness. Two matches in the
 
 The group stage is a sprint, not a marathon. Three matches, nine possible points, and only two guaranteed spots. Check the Floodlight standings page after every round to see who's through, who's fighting, and who's packing their bags.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-06-02",
     category: "Standings",
     readTime: "7 min",
   },
@@ -208,7 +208,7 @@ Instead of bouncing between TV schedules and timezone converters, use Floodlight
 
 The page works on any device and updates automatically. Bookmark it for the duration of the tournament and you'll never miss a kickoff.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-06-11",
     category: "Schedule",
     readTime: "10 min",
   },
@@ -284,7 +284,7 @@ Floodlight's stats page tracks every goalscorer in the tournament, updated live.
 
 The Golden Boot is a marathon, not a sprint. The player who lifts it on July 19 will have delivered across six or seven matches, in three different countries, under the highest pressure in sport. That's what makes it worth following.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-05-30",
     category: "Stats",
     readTime: "6 min",
   },
@@ -358,7 +358,7 @@ As the knockout rounds progress, Floodlight's bracket visualization will show ev
 
 The beautiful game is unpredictable — that's the point. But if you're looking for an informed starting point, France wearing the crown on July 19 is the safest bet in the tournament.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-05-24",
     category: "Predictions",
     readTime: "9 min",
   },
@@ -398,7 +398,7 @@ A quarterfinal appearance would be the best result for the US since 2002 and a g
 
 No factor matters more than the crowd. The USMNT has never played a World Cup match on home soil. The energy of 70,000 American fans, the weight of a nation watching — it's an advantage that can't be measured in stats.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-06-17",
     category: "USMNT",
     readTime: "7 min",
   },
@@ -442,7 +442,7 @@ You cannot see matches in Mexico City, Seattle, and New York within the same wee
 
 The 2026 World Cup is a logistical challenge, but that's also what makes it special — three countries, three distinct football cultures, and venues that tell the story of a continent.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-06-08",
     category: "Guide",
     readTime: "11 min",
   },
@@ -487,7 +487,7 @@ The third-place advancement keeps groups alive longer. A team that lost its firs
 
 More matches means more fatigue for players. The quality gap between the top 32 teams and teams ranked 40-48 is significant. But World Cups have a way of exceeding expectations — critics said the same about 24 teams in 1982 and 32 teams in 1998, and both produced classic tournaments.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-06-05",
     category: "Guide",
     readTime: "6 min",
   },
@@ -529,7 +529,7 @@ Just 19 years old and already Spain's most creative attacker. Yamal plays withou
 
 The 2026 World Cup will define the next era of world football. These are the players who will write that story.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-06-14",
     category: "Players",
     readTime: "8 min",
   },
@@ -573,7 +573,7 @@ The expanded format means more players get the stage. A goalkeeper from a lower-
 
 The 2026 World Cup will be the biggest ever. More players. More matches. More opportunities for a career to change in 90 minutes. The giants always fall eventually, and the underdogs never stop believing.`,
     author: "Floodlight Team",
-    publishedAt: "2026-06-20",
+    publishedAt: "2026-05-27",
     category: "Stories",
     readTime: "7 min",
   },

@@ -15,6 +15,7 @@ export interface DailyDigest {
   attendance: string | null;
   published: boolean;
   createdAt: string;
+  updatedAt: string;
 }
 
 interface DBDigest {
@@ -32,6 +33,7 @@ interface DBDigest {
   attendance: string | null;
   published: boolean;
   created_at: string;
+  updated_at: string;
 }
 
 function mapDigest(db: DBDigest): DailyDigest {
@@ -50,6 +52,7 @@ function mapDigest(db: DBDigest): DailyDigest {
     attendance: db.attendance,
     published: db.published,
     createdAt: db.created_at,
+    updatedAt: db.updated_at,
   };
 }
 

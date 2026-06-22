@@ -49,7 +49,7 @@ export default async function ArticlesPage({
 }) {
   const { filter } = await searchParams;
 
-  let digests = await getDailyDigests().catch(() => []);
+  const digests = await getDailyDigests().catch(() => []);
 
   let items: MergedItem[] = [
     ...digests.map(digestToItem),
@@ -129,17 +129,9 @@ export default async function ArticlesPage({
             <p className="mt-2 text-sm leading-relaxed text-stone-400">
               {item.description}
             </p>
-            {item.type === "digest" && (
+            {item.type === "digest" && item.bestPlayer && (
               <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-500">
-                {item.matchesPlayed !== undefined && (
-                  <span>{item.matchesPlayed} matches</span>
-                )}
-                {item.goalsScored !== undefined && (
-                  <span>{item.goalsScored} goals</span>
-                )}
-                {item.bestPlayer && (
-                  <span className="text-red-400/70">★ {item.bestPlayer}</span>
-                )}
+                <span className="text-red-400/70">★ {item.bestPlayer}</span>
               </div>
             )}
             <div className="mt-3 text-xs text-stone-500">

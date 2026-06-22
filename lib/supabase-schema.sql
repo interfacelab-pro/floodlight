@@ -53,7 +53,7 @@ CREATE POLICY "Anyone can read digests" ON daily_digests
 CREATE POLICY "Anyone can create digests" ON daily_digests
   FOR INSERT WITH CHECK (true);
 CREATE POLICY "Anyone can update digests" ON daily_digests
-  FOR UPDATE USING (true);
+  FOR UPDATE USING (true) WITH CHECK (true);
 
 -- Row Level Security (allow public access via anon key)
 ALTER TABLE match_polls ENABLE ROW LEVEL SECURITY;

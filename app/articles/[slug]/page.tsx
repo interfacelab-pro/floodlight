@@ -1,11 +1,14 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getArticleBySlug } from "@/lib/articles";
-import { getDailyDigestBySlug } from "@/lib/daily-digest";
+import { getDailyDigestBySlug, type DailyDigest } from "@/lib/daily-digest";
+import type { Article } from "@/lib/articles";
 import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import DigestHeader from "./DigestHeader";
+
+const BASE_URL = "https://playfloodlight.com";
 
 export async function generateMetadata({
   params,
@@ -13,25 +16,103 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const url = `${BASE_URL}/articles/${slug}`;
+
   const article = getArticleBySlug(slug);
   if (article) {
+    const title = `${article.title} — Floodlight`;
+    const description = article.description;
     return {
-      title: `${article.title} — Floodlight`,
-      description: article.description,
-      openGraph: { title: article.title, description: article.description, type: "article" },
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        title,
+        description,
+        type: "article",
+        url,
+        publishedTime: article.publishedAt,
+        siteName: "Floodlight",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+      },
     };
   }
 
   const digest = await getDailyDigestBySlug(slug);
   if (digest) {
+    const title = `${digest.title} — Floodlight`;
+    const description = digest.excerpt || "FIFA World Cup 2026 daily recap.";
     return {
-      title: `${digest.title} — Floodlight`,
-      description: digest.excerpt || "Matchday recap from the FIFA World Cup 2026.",
-      openGraph: { title: digest.title, description: digest.excerpt, type: "article" },
+      title,
+      description,
+      alternates: { canonical: url },
+      openGraph: {
+        title,
+        description,
+        type: "article",
+        url,
+        publishedTime: digest.createdAt,
+        siteName: "Floodlight",
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+      },
     };
   }
 
   return { title: "Article Not Found — Floodlight" };
+}
+
+function articleJsonLd(article: Article): object {
+  const url = `${BASE_URL}/articles/${article.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: article.title,
+    description: article.description,
+    url,
+    datePublished: article.publishedAt,
+    dateModified: article.publishedAt,
+    author: { "@type": "Organization", name: article.author },
+    publisher: {
+      "@type": "Organization",
+      name: "Floodlight",
+      logo: { "@type": "ImageObject", url: `${BASE_URL}/floodlight-logo.png` },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    about: "FIFA World Cup 2026",
+  };
+}
+
+function digestJsonLd(digest: DailyDigest): object {
+  const url = `${BASE_URL}/articles/${digest.slug}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: digest.title,
+    description: digest.excerpt || "FIFA World Cup 2026 daily recap.",
+    url,
+    datePublished: digest.createdAt,
+    dateModified: digest.updatedAt || digest.createdAt,
+    author: { "@type": "Organization", name: "Floodlight" },
+    publisher: {
+      "@type": "Organization",
+      name: "Floodlight",
+      logo: { "@type": "ImageObject", url: `${BASE_URL}/floodlight-logo.png` },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    about: "FIFA World Cup 2026",
+    articleSection: "Daily Recap",
+    ...(digest.bestPlayer && {
+      mention: { "@type": "Person", name: digest.bestPlayer },
+    }),
+  };
 }
 
 export default async function ArticlePage({
@@ -45,6 +126,10 @@ export default async function ArticlePage({
   if (article) {
     return (
       <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }}
+        />
         <Link
           href="/articles"
           className="inline-flex items-center gap-1 text-sm text-stone-500 transition-colors hover:text-stone-200"
@@ -78,6 +163,10 @@ export default async function ArticlePage({
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-6 sm:py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(digestJsonLd(digest)) }}
+      />
       <Link
         href="/articles"
         className="inline-flex items-center gap-1 text-sm text-stone-500 transition-colors hover:text-stone-200"

@@ -18,20 +18,20 @@ export default function DigestHeader({ digest }: { digest: DailyDigest }) {
 
         <p className="mt-3 text-sm text-stone-500">{digest.date}</p>
 
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
-          <StatBox label="Matches" value={String(digest.matchesPlayed)} />
-          <StatBox label="Goals" value={String(digest.goalsScored)} />
-          {digest.bestPlayer && (
-            <StatBox
-              label="Best Player"
-              value={digest.bestPlayer}
-              highlight
-            />
-          )}
-          {digest.attendance && (
-            <StatBox label="Attendance" value={digest.attendance} />
-          )}
-        </div>
+        {(digest.bestPlayer || digest.attendance) && (
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
+            {digest.bestPlayer && (
+              <StatBox
+                label="Best Player"
+                value={digest.bestPlayer}
+                highlight
+              />
+            )}
+            {digest.attendance && (
+              <StatBox label="Attendance" value={digest.attendance} />
+            )}
+          </div>
+        )}
       </div>
     </div>
   );
