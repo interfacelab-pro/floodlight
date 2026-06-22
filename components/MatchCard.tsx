@@ -117,7 +117,7 @@ export default function MatchCard({ match }: { match: Match }) {
           {isLive ? `Started at ${formatTime(match, mounted)}` : localDate(match, mounted)}
         </span>
         <div className="flex items-center gap-1.5 sm:gap-3">
-          {!isLive && (
+          {(!isLive || s.text === "HT") && (
             <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`}>
               {s.text}
             </span>
