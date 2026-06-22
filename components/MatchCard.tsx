@@ -1,14 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, useSyncExternalStore, type MouseEvent } from "react";
 import type { Match } from "@/lib/types";
-import { matchSlug, formatMatchTime } from "@/lib/utils";
+import { matchSlug } from "@/lib/utils";
 
-function localDate(m: Match): string {
+function localDate(m: Match, useLocal: boolean): string {
   if (!m.utcDate) return m.date;
   try {
     const d = new Date(m.utcDate);
+    if (!useLocal) {
+      return d.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", timeZone: "UTC" });
+    }
     const today = new Date();
     const tomorrow = new Date(today);
     tomorrow.setDate(today.getDate() + 1);
@@ -23,7 +26,19 @@ function localDate(m: Match): string {
   }
 }
 
-function statusLabel(m: Match): { text: string; className: string } {
+function formatTime(m: Match, useLocal: boolean): string {
+  if (!m.utcDate) return m.time;
+  try {
+    if (!useLocal) {
+      return new Date(m.utcDate).toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true, timeZone: "UTC" });
+    }
+    return new Date(m.utcDate).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", hour12: true });
+  } catch {
+    return m.time;
+  }
+}
+
+function statusLabel(m: Match, useLocal: boolean): { text: string; className: string } {
   if (m.status === "live") {
     const pastHalftime = m.goals.some((g) => g.minute > 45);
     if (m.rawStatus === "PAUSED" && !pastHalftime) {
@@ -34,11 +49,13 @@ function statusLabel(m: Match): { text: string; className: string } {
   if (m.status === "finished") {
     return { text: "FT", className: "text-stone-500" };
   }
-  return { text: formatMatchTime(m.utcDate, m.time), className: "text-stone-500" };
+  return { text: formatTime(m, useLocal), className: "text-stone-500" };
 }
 
 export default function MatchCard({ match }: { match: Match }) {
-  const s = statusLabel(match);
+  const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
+
+  const s = statusLabel(match, mounted);
   const hasScore = match.homeScore !== null && match.awayScore !== null;
   const isLive = match.status === "live";
 
@@ -96,12 +113,12 @@ export default function MatchCard({ match }: { match: Match }) {
 
       {/* Right: Date above score + status */}
       <div className="flex shrink-0 flex-col items-end gap-0.5 pl-2 sm:pl-4">
-        <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]" suppressHydrationWarning>
-          {isLive ? `Started at ${formatMatchTime(match.utcDate, match.time)}` : localDate(match)}
+        <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]">
+          {isLive ? `Started at ${formatTime(match, mounted)}` : localDate(match, mounted)}
         </span>
         <div className="flex items-center gap-1.5 sm:gap-3">
           {!isLive && (
-            <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`} suppressHydrationWarning>
+            <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`}>
               {s.text}
             </span>
           )}
