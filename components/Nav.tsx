@@ -28,7 +28,7 @@ export default function Nav() {
           className="flex items-center transition-[filter] duration-200 hover:[filter:brightness(1.15)]"
           onClick={(e) => { setMenuOpen(false); navTo(e, "/"); }}
         >
-          <img src="/floodlight-logo.png" alt="Floodlight" className="h-5 sm:h-7" />
+          <img src="/floodlight-logo.png" alt="Floodlight" className="h-5 w-auto object-contain sm:h-7" />
         </Link>
 
         <nav className="hidden items-center gap-1 sm:flex">
