@@ -82,12 +82,9 @@ export default function PolicyPage() {
         </section>
 
         <section>
-          <h2 className="text-base font-semibold text-stone-100">Developer</h2>
+          <h2 className="text-base font-semibold text-stone-100">Contact</h2>
           <p className="mt-2">
-            Floodlight is developed and maintained by <strong>InterfaceLab OÜ</strong>, a software development company.
-          </p>
-          <p className="mt-1">
-            If you have questions about this privacy policy, contact us at <a href="mailto:contact@interfacelab.pro" className="text-stone-300 hover:underline">contact@interfacelab.pro</a>.
+            If you have questions about this privacy policy, contact us at <a href="mailto:ahmed@jaryah.com" className="text-stone-300 hover:underline">ahmed@jaryah.com</a>.
           </p>
         </section>
 
