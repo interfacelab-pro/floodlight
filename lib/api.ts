@@ -133,10 +133,12 @@ interface FDStandingsResponse {
   standings: FDStanding[];
 }
 
-export async function getFixtures(): Promise<Match[]> {
+export async function getFixtures(force = false): Promise<Match[]> {
   const cacheKey = "fixtures";
-  const cached = await kvGet<Match[]>(cacheKey);
-  if (cached) return cached;
+  if (!force) {
+    const cached = await kvGet<Match[]>(cacheKey);
+    if (cached) return cached;
+  }
 
   const data = await dedupedFetch<FDMatchResponse | null>(cacheKey, () => {
     return fetchJSON<FDMatchResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/matches`);
