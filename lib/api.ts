@@ -54,8 +54,9 @@ async function dedupedFetch<T>(key: string, fn: () => Promise<T>): Promise<T> {
 }
 
 function parseStatus(raw: string): Match["status"] {
-  if (raw === "IN_PLAY" || raw === "PAUSED") return "live";
-  if (raw === "FINISHED") return "finished";
+  const s = raw.toUpperCase();
+  if (s === "IN_PLAY" || s === "PAUSED" || s === "LIVE") return "live";
+  if (s === "FINISHED") return "finished";
   return "scheduled";
 }
 
