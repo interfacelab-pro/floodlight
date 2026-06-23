@@ -53,7 +53,7 @@ export default function PolicyPage() {
         <section>
           <h2 className="text-base font-semibold text-stone-100">Cookies</h2>
           <p className="mt-2">
-            Floodlight uses minimal cookies. Google Tag Manager may set cookies for analytics purposes. We do not use tracking cookies, advertising cookies, or any form of cross-site tracking.
+            Floodlight uses minimal cookies. Google Tag Manager, Google Analytics, and Microsoft Clarity may set cookies for analytics purposes. We do not use tracking cookies, advertising cookies, or any form of cross-site tracking.
           </p>
           <p className="mt-2">
             You can disable cookies in your browser settings at any time.
