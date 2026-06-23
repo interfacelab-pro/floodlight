@@ -16,7 +16,7 @@ export default async function Home() {
           <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
             FIFA World Cup 2026
           </span>
-          <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+          <h1 className="mt-0.5 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
             Fixtures &amp; Live Scores
           </h1>
         </div>
