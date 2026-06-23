@@ -64,6 +64,17 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
 
     if (!hadInitial.current) {
       fetchFixtures();
+    } else {
+      // Server provided initial data, but ISR cache may be stale.
+      // Fetch fresh data after 5s to correct any stale match statuses.
+      // Safe to do here: mounted is true, animate-fade-up is removed,
+      // so card updates are silent (no flash).
+      const timeoutId = setTimeout(fetchFixtures, 5_000);
+      return () => {
+        if (intervalRef.current) clearInterval(intervalRef.current);
+        clearInterval(nowInterval);
+        clearTimeout(timeoutId);
+      };
     }
 
     return () => {
