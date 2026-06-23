@@ -18,7 +18,7 @@ export default function PolicyPage() {
             Floodlight is a live scores website for the FIFA World Cup 2026. We collect minimal data and do not require user accounts.
           </p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li><strong>Usage Data:</strong> Anonymous page views and interactions via Google Tag Manager to understand how visitors use the site.</li>
+            <li><strong>Usage Data:</strong> Anonymous page views and interactions via Google Tag Manager (which loads Google Analytics and Microsoft Clarity) to understand how visitors use the site.</li>
             <li><strong>Device Information:</strong> Browser type, operating system, and screen size for analytics and responsive design improvements.</li>
             <li><strong>Location (optional):</strong> Your timezone is detected client-side to display match times in your local time. This data never leaves your browser.</li>
             <li><strong>Poll Votes:</strong> When you participate in match prediction polls, we store your vote (which team you predict will win) and an anonymous identifier stored in your browser to prevent duplicate voting. This cannot be traced back to you personally.</li>
@@ -40,7 +40,7 @@ export default function PolicyPage() {
           <h2 className="text-base font-semibold text-stone-100">Third-Party Services</h2>
           <p className="mt-2">We use the following third-party services:</p>
           <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li><strong>Google Tag Manager</strong> — For basic analytics and site measurement</li>
+            <li><strong>Google Tag Manager</strong> — Used to load Google Analytics and Microsoft Clarity for site analytics and visitor behavior insights</li>
             <li><strong>football-data.org</strong> — To fetch live match data, standings, and statistics</li>
             <li><strong>Vercel</strong> — To host and serve the website</li>
             <li><strong>Supabase</strong> — To store match prediction poll votes. We use Supabase&rsquo;s managed PostgreSQL database. Only anonymous poll data is stored (match ID, vote choice, anonymous voter ID).</li>
