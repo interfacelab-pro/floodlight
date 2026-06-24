@@ -13,7 +13,7 @@ export default async function Home() {
       <div className="mb-12 animate-fade-up">
         {/* Mobile: logo above text */}
         <div className="sm:hidden">
-          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="mb-3 h-14 w-auto object-contain" />
+          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="mb-3 h-12 w-auto object-contain" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
             FIFA World Cup 2026
           </span>
@@ -32,7 +32,7 @@ export default async function Home() {
               Fixtures &amp; Live Scores
             </h1>
           </div>
-          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="h-16 w-auto object-contain" />
+          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="h-14 w-auto object-contain" />
         </div>
       </div>
       <LiveFixtures initialFixtures={fixtures} serverTime={serverTime} />
