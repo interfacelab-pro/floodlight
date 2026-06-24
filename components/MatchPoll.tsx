@@ -94,7 +94,7 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
       <div className="space-y-1">
         <div className="flex items-center justify-between text-xs">
           <span className={selected ? "font-bold text-stone-100" : "text-stone-300"}>{label}</span>
-          <span className="text-stone-500 tabular-nums">{pct}% ({votes})</span>
+          <span className="text-stone-400 tabular-nums">{pct}% ({votes})</span>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-white/5">
           <div
@@ -122,7 +122,7 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
 
   return (
     <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
-      <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-stone-500">Who will win?</h3>
+      <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-stone-400">Who will win?</h3>
 
       {error && <p className="mb-2 text-xs text-red-400">{error}</p>}
 
@@ -131,7 +131,7 @@ export default function MatchPoll({ matchId, homeTeam, awayTeam }: { matchId: nu
           <Bar choice="home" label={homeTeam} />
           <Bar choice="draw" label="Draw" />
           <Bar choice="away" label={awayTeam} />
-          <p className="pt-1 text-center text-[10px] text-stone-500">
+          <p className="pt-1 text-center text-[10px] text-stone-400">
             {total} vote{total !== 1 ? "s" : ""}
           </p>
         </div>

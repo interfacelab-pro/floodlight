@@ -30,7 +30,7 @@ export default function GroupTable({
       </div>
       <table className="w-full text-xs sm:text-sm">
         <thead>
-          <tr className="border-b border-[var(--line)] text-[10px] text-stone-500 sm:text-xs">
+          <tr className="border-b border-[var(--line)] text-[10px] text-stone-400 sm:text-xs">
             <th className="px-1.5 py-1.5 text-left font-medium sm:px-3 sm:py-2">#</th>
             <th className="px-1.5 py-1.5 text-left font-medium sm:px-3 sm:py-2">Team</th>
             <th className="px-1 py-1.5 text-center font-medium sm:px-2 sm:py-2">P</th>
@@ -51,7 +51,7 @@ export default function GroupTable({
                 key={s.team.id}
                 className={`border-b border-white/[0.04] text-stone-300 last:border-0 ${rowTint(s.position)}`}
               >
-                <td className="px-1.5 py-1.5 text-left font-medium text-stone-500 sm:px-3 sm:py-2">
+                <td className="px-1.5 py-1.5 text-left font-medium text-stone-400 sm:px-3 sm:py-2">
                   {s.position}
                 </td>
                 <td className="max-w-[120px] px-1.5 py-1.5 font-medium text-stone-200 sm:max-w-none sm:px-3 sm:py-2">

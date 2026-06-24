@@ -9,7 +9,7 @@ export default function PolicyPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-stone-100">Privacy Policy</h1>
-      <p className="mt-1 text-sm text-stone-500">Last updated: June 21, 2026</p>
+      <p className="mt-1 text-sm text-stone-400">Last updated: June 21, 2026</p>
 
       <div className="mt-8 space-y-6 text-sm leading-relaxed text-stone-300">
         <section>

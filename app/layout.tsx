@@ -56,7 +56,7 @@ export default function RootLayout({
         <Analytics />
         <Nav />
         <main>{children}</main>
-        <footer className="border-t border-[var(--line)] py-8 text-center text-xs text-stone-500">
+        <footer className="border-t border-[var(--line)] py-8 text-center text-xs text-stone-400">
           <div className="mx-auto max-w-4xl px-4">
             <div className="mb-2 flex items-center justify-center">
               <img src="/floodlight-logo.png" alt="Floodlight" className="h-5 w-auto object-contain opacity-90" />

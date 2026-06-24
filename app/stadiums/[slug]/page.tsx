@@ -111,7 +111,7 @@ function SpotCard({ spot }: { spot: StadiumSpot }) {
         <div className="flex items-start justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold text-[var(--foreground)]">{spot.name}</h3>
-            <span className="text-[11px] uppercase tracking-wide text-stone-500">
+            <span className="text-[11px] uppercase tracking-wide text-stone-400">
               {typeConfig[spot.type]?.label ?? spot.type}
             </span>
           </div>
@@ -119,7 +119,7 @@ function SpotCard({ spot }: { spot: StadiumSpot }) {
 
         <p className="mt-2 text-sm leading-relaxed text-stone-400">{spot.description}</p>
 
-        <div className="mt-3 flex flex-col gap-1.5 text-[11px] text-stone-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1.5">
+        <div className="mt-3 flex flex-col gap-1.5 text-[11px] text-stone-400 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1.5">
             <span className="flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5" />
               {spot.distance}
@@ -215,7 +215,7 @@ export default async function StadiumDetailPage({
       <div className="mb-4">
         <a
           href="/stadiums"
-          className="inline-flex items-center gap-1 text-xs text-stone-500 transition-colors hover:text-stone-300"
+          className="inline-flex items-center gap-1 text-xs text-stone-400 transition-colors hover:text-stone-300"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           All Stadiums
@@ -241,14 +241,14 @@ export default async function StadiumDetailPage({
           <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold leading-none tracking-tight text-[var(--foreground)] sm:text-3xl">
             {stadium.name}
           </h1>
-          <p className="mt-1 text-sm text-stone-500">
+          <p className="mt-1 text-sm text-stone-400">
             {stadium.city}, {stadium.country}
           </p>
         </div>
 
         <p className="mt-3 text-sm leading-relaxed text-stone-400">{stadium.description}</p>
 
-        <div className="mt-5 flex flex-col gap-2 text-xs text-stone-500">
+        <div className="mt-5 flex flex-col gap-2 text-xs text-stone-400">
           <span className="flex items-center gap-1.5">
             <Users className="h-4 w-4" />
             Capacity: {stadium.capacity.toLocaleString()}
@@ -287,7 +287,7 @@ export default async function StadiumDetailPage({
             <Bus className="h-5 w-5 text-sky-400" />
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-sky-400">Getting There & Away</h2>
-              <p className="text-[11px] text-stone-500">Transport options to and from the stadium</p>
+              <p className="text-[11px] text-stone-400">Transport options to and from the stadium</p>
             </div>
           </div>
           <div className="space-y-3">
@@ -305,7 +305,7 @@ export default async function StadiumDetailPage({
             <Clock className="h-5 w-5 text-amber-400" />
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-400">Before the Match</h2>
-              <p className="text-[11px] text-stone-500">Bars, fan zones, and food spots near the stadium</p>
+              <p className="text-[11px] text-stone-400">Bars, fan zones, and food spots near the stadium</p>
             </div>
           </div>
           <div className="space-y-3">
@@ -322,7 +322,7 @@ export default async function StadiumDetailPage({
             <CheckCircle className="h-5 w-5 text-stone-400" />
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-stone-400">Good Anytime</h2>
-              <p className="text-[11px] text-stone-500">Attractions and spots worth visiting before or after</p>
+              <p className="text-[11px] text-stone-400">Attractions and spots worth visiting before or after</p>
             </div>
           </div>
           <div className="space-y-3">
@@ -339,7 +339,7 @@ export default async function StadiumDetailPage({
             <Moon className="h-5 w-5 text-indigo-400" />
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-indigo-400">After the Match</h2>
-              <p className="text-[11px] text-stone-500">Nightlife, late food, and safe transport options</p>
+              <p className="text-[11px] text-stone-400">Nightlife, late food, and safe transport options</p>
             </div>
           </div>
           <div className="space-y-3">

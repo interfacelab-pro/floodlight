@@ -19,7 +19,7 @@ export default async function StatsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
       <div className="mb-8 animate-fade-up">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
           FIFA World Cup 2026
         </span>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
@@ -33,7 +33,7 @@ export default async function StatsPage() {
       <div className="overflow-x-auto rounded-xl border border-[var(--line)] bg-[var(--surface)] animate-fade-up">
         <table className="w-full text-xs sm:text-sm">
           <thead>
-            <tr className="border-b border-[var(--line)] bg-white/[0.03] text-[10px] text-stone-500 sm:text-xs">
+            <tr className="border-b border-[var(--line)] bg-white/[0.03] text-[10px] text-stone-400 sm:text-xs">
               <th className="px-2 py-2 text-left font-medium sm:px-4 sm:py-3">#</th>
               <th className="px-2 py-2 text-left font-medium sm:px-4 sm:py-3">Player</th>
               <th className="px-2 py-2 text-left font-medium sm:px-4 sm:py-3">Team</th>
@@ -46,7 +46,7 @@ export default async function StatsPage() {
           <tbody>
             {scorers.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-sm text-stone-500">
+                <td colSpan={7} className="px-4 py-8 text-center text-sm text-stone-400">
                   No scorer data available yet.
                 </td>
               </tr>
@@ -60,7 +60,7 @@ export default async function StatsPage() {
                       leader ? "bg-white/[0.04] border-l-2 border-l-stone-600" : ""
                     }`}
                   >
-                    <td className="px-2 py-2 font-medium text-stone-500 sm:px-4 sm:py-3">
+                    <td className="px-2 py-2 font-medium text-stone-400 sm:px-4 sm:py-3">
                       {s.position}
                     </td>
                     <td className="max-w-[100px] truncate px-2 py-2 sm:max-w-none sm:px-4 sm:py-3">

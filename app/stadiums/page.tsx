@@ -16,7 +16,7 @@ export default async function StadiumsPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
       <div className="mb-8 animate-fade-up">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
           FIFA World Cup 2026
         </span>
         <h1 className="mt-0.5 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
@@ -70,12 +70,12 @@ export default async function StadiumsPage() {
                       {stadium.country}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-stone-500">{stadium.city}</p>
+                  <p className="mt-1 text-xs text-stone-400">{stadium.city}</p>
                   <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-stone-400">
                     {stadium.description}
                   </p>
                 </div>
-                <div className="mt-4 flex items-center gap-3 text-[11px] text-stone-500">
+                <div className="mt-4 flex items-center gap-3 text-[11px] text-stone-400">
                   <span className="flex items-center gap-1">
                     <Users className="h-3.5 w-3.5" />
                     {stadium.capacity.toLocaleString()}

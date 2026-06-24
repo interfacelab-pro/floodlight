@@ -11,7 +11,7 @@ function SectionHeader({ title, tone = "muted", count }: { title: string; tone?:
   return (
     <h2
       className={`mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider sm:text-sm ${
-        tone === "live" ? "text-green-400" : "text-stone-500"
+        tone === "live" ? "text-green-400" : "text-stone-400"
       }`}
     >
       {tone === "live" && <span className="live-dot h-2 w-2 rounded-full bg-green-400" />}

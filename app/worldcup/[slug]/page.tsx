@@ -139,10 +139,10 @@ export default async function MatchPage({
       <div className="mx-auto max-w-4xl px-3 py-4 sm:px-4 sm:py-8">
         <div className="mx-auto max-w-xl overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--surface)] animate-fade-up">
           {/* Header */}
-          <div className="flex items-center border-b border-[var(--line)] bg-white/[0.03] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-widest text-stone-500 sm:px-5 sm:py-3 sm:text-xs">
+          <div className="flex items-center border-b border-[var(--line)] bg-white/[0.03] px-3 py-2.5 text-[10px] font-semibold uppercase tracking-widest text-stone-400 sm:px-5 sm:py-3 sm:text-xs">
             <BackLink
               href="/"
-              className="shrink-0 text-base text-stone-500 transition-colors hover:text-stone-200 leading-none"
+              className="shrink-0 text-base text-stone-400 transition-colors hover:text-stone-200 leading-none"
             >
               &larr;
             </BackLink>
@@ -182,7 +182,7 @@ export default async function MatchPage({
                   <div className="font-[family-name:var(--font-display)] text-xl font-bold text-stone-600 sm:text-3xl">VS</div>
                 )}
                 {hasHT && (
-                  <div className="text-[10px] text-stone-500 tabular-nums sm:text-xs">
+                  <div className="text-[10px] text-stone-400 tabular-nums sm:text-xs">
                     HT {match.halfTimeScore?.home} &ndash; {match.halfTimeScore?.away}
                   </div>
                 )}
@@ -231,7 +231,7 @@ export default async function MatchPage({
               <div className="space-y-3 text-xs sm:text-sm">
                 {match.venue && (
                   <div>
-                    <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-500 sm:text-[10px]">
+                    <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">
                       Venue
                     </span>
                     <p className="mt-0.5 text-stone-300 sm:mt-1">{match.venue}</p>
@@ -239,7 +239,7 @@ export default async function MatchPage({
                 )}
                 {match.referees.length > 0 && (
                   <div>
-                    <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-500 sm:text-[10px]">
+                    <span className="text-[9px] font-semibold uppercase tracking-widest text-stone-400 sm:text-[10px]">
                       Referee
                     </span>
                     <p className="mt-0.5 text-stone-300 sm:mt-1">

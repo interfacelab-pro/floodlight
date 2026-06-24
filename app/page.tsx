@@ -14,7 +14,7 @@ export default async function Home() {
         {/* Mobile: logo above text */}
         <div className="sm:hidden">
           <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="mb-3 h-12 w-auto object-contain" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
+          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
             FIFA World Cup 2026
           </span>
           <h1 className="mt-0 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)]">
@@ -25,7 +25,7 @@ export default async function Home() {
         {/* Desktop: side by side */}
         <div className="hidden items-start justify-between sm:flex">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
               FIFA World Cup 2026
             </span>
             <h1 className="mt-0.5 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[var(--foreground)]">

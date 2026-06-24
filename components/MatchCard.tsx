@@ -47,9 +47,9 @@ function statusLabel(m: Match, useLocal: boolean): { text: string; className: st
     return { text: "LIVE", className: "text-green-400 font-semibold" };
   }
   if (m.status === "finished") {
-    return { text: "FT", className: "text-stone-500" };
+    return { text: "FT", className: "text-stone-400" };
   }
-  return { text: formatTime(m, useLocal), className: "text-stone-500" };
+  return { text: formatTime(m, useLocal), className: "text-stone-400" };
 }
 
 export default function MatchCard({ match }: { match: Match }) {
@@ -95,7 +95,7 @@ export default function MatchCard({ match }: { match: Match }) {
 
       {/* Left: Group + teams (stacked, left-aligned) */}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <span className="text-[9px] font-medium uppercase text-stone-500 sm:text-xs">
+        <span className="text-[9px] font-medium uppercase text-stone-400 sm:text-xs">
           {match.group ? `Group ${match.group}` : "\u00A0"}
         </span>
         <div className="flex items-center gap-1 text-[11px] font-medium text-stone-200 sm:text-sm">
@@ -113,7 +113,7 @@ export default function MatchCard({ match }: { match: Match }) {
 
       {/* Right: Date above score + status */}
       <div className="flex shrink-0 flex-col items-end gap-0.5 pl-2 sm:pl-4">
-        <span className="whitespace-nowrap text-[9px] text-stone-500 sm:text-[10px]">
+        <span className="whitespace-nowrap text-[9px] text-stone-400 sm:text-[10px]">
           {isLive ? `Started at ${formatTime(match, mounted)}` : localDate(match, mounted)}
         </span>
         <div className="flex items-center gap-1.5 sm:gap-3">

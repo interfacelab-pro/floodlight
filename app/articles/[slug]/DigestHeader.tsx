@@ -16,7 +16,7 @@ export default function DigestHeader({ digest }: { digest: DailyDigest }) {
           {digest.title}
         </h1>
 
-        <p className="mt-3 text-sm text-stone-500">{digest.date}</p>
+        <p className="mt-3 text-sm text-stone-400">{digest.date}</p>
 
         {(digest.bestPlayer || digest.attendance) && (
           <div className="mt-4 grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:gap-4">
@@ -54,7 +54,7 @@ function StatBox({
           : "border-[var(--line)] bg-white/[0.03]"
       }`}
     >
-      <div className="text-[10px] font-semibold uppercase tracking-widest text-stone-500">
+      <div className="text-[10px] font-semibold uppercase tracking-widest text-stone-400">
         {label}
       </div>
       <div

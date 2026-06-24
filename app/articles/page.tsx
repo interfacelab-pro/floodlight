@@ -130,11 +130,11 @@ export default async function ArticlesPage({
               {item.description}
             </p>
             {item.type === "digest" && item.bestPlayer && (
-              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-500">
+              <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-stone-400">
                 <span className="text-red-400/70">★ {item.bestPlayer}</span>
               </div>
             )}
-            <div className="mt-3 text-xs text-stone-500">
+            <div className="mt-3 text-xs text-stone-400">
               {item.date}
               {item.type === "guide" && <span> &middot; {item.readTime} read</span>}
             </div>
@@ -143,7 +143,7 @@ export default async function ArticlesPage({
       </div>
 
       {items.length === 0 && (
-        <p className="py-12 text-center text-sm text-stone-500">
+        <p className="py-12 text-center text-sm text-stone-400">
           No articles found.
         </p>
       )}
