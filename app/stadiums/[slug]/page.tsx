@@ -19,6 +19,7 @@ import {
   MapPin,
   ArrowLeft,
   Building2,
+  Music,
 } from "lucide-react";
 
 export const revalidate = 3600;
@@ -89,7 +90,7 @@ function SpotIcon({ type }: { type: SpotType }) {
     fan_zone: <Flag className="h-5 w-5 text-stone-400" />,
     merch: <ShoppingBag className="h-5 w-5 text-stone-400" />,
     transport: <Bus className="h-5 w-5 text-stone-400" />,
-    nightlife: <Moon className="h-5 w-5 text-stone-400" />,
+    nightlife: <Music className="h-5 w-5 text-stone-400" />,
     attraction: <Landmark className="h-5 w-5 text-stone-400" />,
     tailgate: <Flame className="h-5 w-5 text-stone-400" />,
     meetup: <Users className="h-5 w-5 text-stone-400" />,
