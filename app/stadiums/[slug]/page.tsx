@@ -105,21 +105,20 @@ function SpotIcon({ type }: { type: SpotType }) {
 function SpotCard({ spot }: { spot: StadiumSpot }) {
   return (
     <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4 transition-colors duration-200 hover:border-[var(--line-strong)]">
-      <div className="flex items-start gap-3">
-        <SpotIcon type={spot.type} />
-        <div className="min-w-0 flex-1">
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <h3 className="text-sm font-semibold text-[var(--foreground)]">{spot.name}</h3>
-              <span className="text-[11px] uppercase tracking-wide text-stone-500">
-                {typeConfig[spot.type]?.label ?? spot.type}
-              </span>
-            </div>
+      <SpotIcon type={spot.type} />
+      <div className="mt-3">
+        <div className="flex items-start justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-semibold text-[var(--foreground)]">{spot.name}</h3>
+            <span className="text-[11px] uppercase tracking-wide text-stone-500">
+              {typeConfig[spot.type]?.label ?? spot.type}
+            </span>
           </div>
+        </div>
 
-          <p className="mt-2 text-sm leading-relaxed text-stone-400">{spot.description}</p>
+        <p className="mt-2 text-sm leading-relaxed text-stone-400">{spot.description}</p>
 
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[11px] text-stone-500">
+        <div className="mt-3 flex flex-col gap-1.5 text-[11px] text-stone-500 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-4 sm:gap-y-1.5">
             <span className="flex items-center gap-1">
               <MapPin className="h-3.5 w-3.5" />
               {spot.distance}
@@ -164,7 +163,6 @@ function SpotCard({ spot }: { spot: StadiumSpot }) {
           </div>
         </div>
       </div>
-    </div>
   );
 }
 
