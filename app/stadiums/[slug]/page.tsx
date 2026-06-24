@@ -148,7 +148,7 @@ function SpotCard({ spot }: { spot: StadiumSpot }) {
             )}
           </div>
 
-          <div className="mt-3 flex items-center gap-3">
+          <div className="mt-3 flex items-baseline gap-3">
             <span className="truncate text-[11px] text-stone-600">{spot.address}</span>
             {spot.mapLink && (
               <a
