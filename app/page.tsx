@@ -10,8 +10,7 @@ export default async function Home() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      <div className="mb-12 animate-fade-up sm:flex sm:items-start sm:justify-between">
-        <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="mb-3 h-14 w-auto object-contain sm:mb-0 sm:h-16 sm:order-1" />
+      <div className="mb-12 flex animate-fade-up items-start justify-between">
         <div>
           <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
             FIFA World Cup 2026
@@ -20,6 +19,7 @@ export default async function Home() {
             Fixtures &amp; Live Scores
           </h1>
         </div>
+        <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="h-14 w-auto object-contain sm:h-16" />
       </div>
       <LiveFixtures initialFixtures={fixtures} serverTime={serverTime} />
     </div>

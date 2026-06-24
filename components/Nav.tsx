@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 const links = [
   { href: "/", label: "Matches" },
   { href: "/standings", label: "Standings" },
   { href: "/stats", label: "Stats" },
+  { href: "/stadiums", label: "Stadiums" },
   { href: "/articles", label: "Articles" },
 ];
 
@@ -58,13 +60,9 @@ export default function Nav() {
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
           {menuOpen ? (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <X size={20} />
           ) : (
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M3 5H17M3 10H17M3 15H17" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
+            <Menu size={20} />
           )}
         </button>
       </div>

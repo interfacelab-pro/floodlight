@@ -14,6 +14,7 @@
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 - **Articles** (`/articles`) — Blog posts with a filter bar (All / Daily Recaps / Guides & Analysis). Daily Digests are matchday recaps stored in Supabase with stats (matches played, goals, best player, attendance). Evergreen guides (format explainers, predictions, etc.) are static. Each article has its own page at `/articles/[slug]` with SEO metadata.
 - **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, local time display, and venue info. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Server-rendered with data (no loading state).
+- **Stadium Guides** (`/stadiums`) — Fan guide for every World Cup 2026 venue. List page shows all stadiums as cards. Each stadium page (`/stadiums/[slug]`) shows Before the Match (bars, fan zones, restaurants), Good Anytime (attractions), and After the Match (nightlife, late food, transport) sections. Each spot includes walking distance, price tier, crowd level, hours, rating, and a map link. Data is stored in Supabase (`stadiums` and `stadium_spots` tables). Stadium images can be added via the `image_url` column. Currently seeded with 3 stadiums (MetLife, SoFi, Estadio Azteca) with 8 curated spots each.
 
 ## API Routes
 - `/api/fixtures` — Returns all World Cup fixtures as JSON
@@ -21,6 +22,7 @@
 - `/api/scorers` — Returns top scorers as JSON
 - `/api/match/[id]` — Returns a single match's data
 - `/api/daily-digest` — GET (list digests or by slug) and POST (create new digest)
+- `/api/stadiums` — GET (list all stadiums, or single stadium with spots via `?slug=`)
 
 ## Data Sources
 - **football-data.org** (v4) — The only data source. Provides fixtures, group standings, top scorers, referees, goal events, half-time scores, and venue info.
@@ -48,6 +50,7 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 24, 2026: **Added Stadium Guide pages** — new `/stadiums` section with fan guides for World Cup 2026 venues. Each stadium page shows Before the Match (bars, fan zones, restaurants), Good Anytime (attractions), and After the Match (nightlife, transport) sections with distance, price, crowd level, hours, and map links. Data stored in Supabase (`stadiums` + `stadium_spots` tables). Seeded with 3 stadiums (MetLife, SoFi, Estadio Azteca) with 8 curated spots each. Stadium images can be added via the `image_url` column in Supabase. "Stadiums" link added to navbar.
 - June 23, 2026: **Fixed match cards flashing on page load (root cause — timezone hydration mismatch)** — the production server runs in UTC, the user's browser runs in local timezone. Three things used the local timezone during render: (1) LiveFixtures match groupings via `toDateString()`, (2) MatchCard date labels ("Today"/"Tomorrow") via `new Date()`, (3) MatchCard kickoff times via `toLocaleTimeString()`. The server and client produced different HTML, so React discarded the server HTML and re-rendered everything — replaying all `animate-fade-up` animations. Fix: LiveFixtures now uses UTC for all date comparisons before mount (identical on server and client = no hydration mismatch), switches to local timezone after mount. The `animate-fade-up` class is only applied before mount (plays once, then removed so it can't replay when cards re-group). MatchCard uses `suppressHydrationWarning` on timezone-dependent text so React silently updates instead of re-rendering.
 - June 23, 2026: **Spread guide article dates** — all 10 static guide articles previously had the same published date (June 20). Spread them out with 3-day gaps going backwards from June 20 (the latest): May 24, 27, 30, June 2, 5, 8, 11, 14, 17, 20. No future dates used.
 - June 23, 2026: **Added SEO schema & meta for article pages** — all article pages now have JSON-LD structured data (NewsArticle schema for daily digests, Article schema for guides) with headline, datePublished, author, publisher logo, canonical URL, and best-player mention. Enhanced meta tags with canonical URLs, OpenGraph article type + published time, and Twitter summary cards. The sitemap already auto-included digests (no change needed there). The daily-recap skill was updated to note that sitemap, meta, and schema are all automatic when publishing — no manual SEO steps needed. Also added `updatedAt` field to the DailyDigest interface.

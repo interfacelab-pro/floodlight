@@ -13,12 +13,15 @@ https://playfloodlight.com
 
 - **Top Scorers** `https://playfloodlight.com/stats` — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 
+- **Stadium Guides** `https://playfloodlight.com/stadiums` — Fan guide for every World Cup 2026 venue. Each stadium page (`/stadiums/{slug}`) shows Before the Match (bars, fan zones, restaurants), Getting There & Away (transport), Good Anytime (attractions), and After the Match (nightlife, late food) sections with distance, price tier, crowd level, hours, and map links. Currently covers MetLife Stadium, SoFi Stadium, and Estadio Azteca.
+
 - **Match Detail** `https://playfloodlight.com/worldcup/{team}-vs-{team}-2026` — Individual match view with team crests, full-time and half-time scores, referee info, venue, live status, kickoff countdown, and SEO-friendly URLs.
 
 ## Data Source
 - Primary API: football-data.org (v4)
 - Competition: FIFA World Cup 2026 (competition ID 2000)
 - Cache: 60-second in-memory TTL
+- Stadium guides stored in Supabase (`stadiums` and `stadium_spots` tables)
 
 ## Tech Stack
 - Framework: Next.js 14+ with App Router

@@ -74,3 +74,64 @@ CREATE POLICY "Anyone can insert poll votes" ON poll_votes
 -- Allow anyone to update match polls (needed for the server API)
 CREATE POLICY "Anyone can update match polls" ON match_polls
   FOR ALL USING (true);
+
+-- Stadium guides (fan guide for World Cup 2026 venues)
+CREATE TABLE IF NOT EXISTS stadiums (
+  id BIGSERIAL PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  city TEXT NOT NULL,
+  country TEXT NOT NULL,
+  address TEXT NOT NULL,
+  lat DOUBLE PRECISION NOT NULL,
+  lng DOUBLE PRECISION NOT NULL,
+  image_url TEXT,
+  description TEXT NOT NULL DEFAULT '',
+  capacity INTEGER NOT NULL DEFAULT 0,
+  matches_count INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_stadiums_slug ON stadiums(slug);
+
+-- Stadium spots (bars, restaurants, fan zones, transport, etc.)
+CREATE TABLE IF NOT EXISTS stadium_spots (
+  id BIGSERIAL PRIMARY KEY,
+  stadium_id BIGINT NOT NULL REFERENCES stadiums(id) ON DELETE CASCADE,
+  name TEXT NOT NULL,
+  type TEXT NOT NULL CHECK (type IN ('bar', 'restaurant', 'fan_zone', 'merch', 'transport', 'nightlife', 'attraction', 'tailgate', 'meetup')),
+  phase TEXT NOT NULL CHECK (phase IN ('pre_match', 'post_match', 'anytime')),
+  description TEXT NOT NULL DEFAULT '',
+  distance TEXT NOT NULL DEFAULT '',
+  address TEXT NOT NULL DEFAULT '',
+  price_tier TEXT CHECK (price_tier IN ('$', '$$', '$$$', '$$$$')),
+  crowd_level TEXT CHECK (crowd_level IN ('quiet', 'moderate', 'busy', 'packed')),
+  hours TEXT,
+  rating NUMERIC,
+  map_link TEXT,
+  featured BOOLEAN NOT NULL DEFAULT false,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+CREATE INDEX IF NOT EXISTS idx_stadium_spots_stadium ON stadium_spots(stadium_id);
+CREATE INDEX IF NOT EXISTS idx_stadium_spots_phase ON stadium_spots(phase);
+
+ALTER TABLE stadiums ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Anyone can read stadiums" ON stadiums
+  FOR SELECT USING (true);
+CREATE POLICY "Anyone can create stadiums" ON stadiums
+  FOR INSERT WITH CHECK (true);
+CREATE POLICY "Anyone can update stadiums" ON stadiums
+  FOR UPDATE USING (true) WITH CHECK (true);
+
+ALTER TABLE stadium_spots ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Anyone can read stadium spots" ON stadium_spots
+  FOR SELECT USING (true);
+CREATE POLICY "Anyone can create stadium spots" ON stadium_spots
+  FOR INSERT WITH CHECK (true);
+CREATE POLICY "Anyone can update stadium spots" ON stadium_spots
+  FOR UPDATE USING (true) WITH CHECK (true);
+CREATE POLICY "Anyone can delete stadium spots" ON stadium_spots
+  FOR DELETE USING (true);
