@@ -3,27 +3,30 @@
 > Live scores, fixtures, and group standings for the FIFA World Cup 2026.
 
 ## Site URL
-https://playfloodlight.com
+
+[playfloodlight.com](https://playfloodlight.com)
 
 ## Pages
 
-- **Homepage (Fixtures)** `https://playfloodlight.com/` — All World Cup 2026 matches grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows team crests, scores, and match status.
+- [**Homepage (Fixtures)**](https://playfloodlight.com/) — All World Cup 2026 matches grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows team crests, scores, and match status.
 
-- **Group Standings** `https://playfloodlight.com/standings` — All 12 group tables (A–L) with team crests and P/W/D/L/GD/Pts columns. Top 2 advance automatically, plus 8 best third-placed teams.
+- [**Group Standings**](https://playfloodlight.com/standings) — All 12 group tables (A–L) with team crests and P/W/D/L/GD/Pts columns. Top 2 advance automatically, plus 8 best third-placed teams.
 
-- **Top Scorers** `https://playfloodlight.com/stats` — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
+- [**Top Scorers**](https://playfloodlight.com/stats) — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 
-- **Stadium Guides** `https://playfloodlight.com/stadiums` — Fan guide for every World Cup 2026 venue. Each stadium page (`/stadiums/{slug}`) shows Before the Match (bars, fan zones, restaurants), Getting There & Away (transport), Good Anytime (attractions), and After the Match (nightlife, late food) sections with distance, price tier, crowd level, hours, and map links. Currently covers MetLife Stadium, SoFi Stadium, and Estadio Azteca.
+- [**Stadium Guides**](https://playfloodlight.com/stadiums) — Fan guide for every World Cup 2026 venue. Each stadium page shows Before the Match, Getting There & Away, Good Anytime, and After the Match sections with distance, price tier, crowd level, hours, and map links. Currently covers MetLife Stadium, SoFi Stadium, and Estadio Azteca.
 
-- **Match Detail** `https://playfloodlight.com/worldcup/{team}-vs-{team}-2026` — Individual match view with team crests, full-time and half-time scores, referee info, venue, live status, kickoff countdown, and SEO-friendly URLs.
+- [**Match Detail**](https://playfloodlight.com/worldcup/{team}-vs-{team}-2026) — Individual match view with team crests, full-time and half-time scores, referee info, venue, live status, kickoff countdown, and SEO-friendly URLs.
 
 ## Data Source
+
 - Primary API: football-data.org (v4)
 - Competition: FIFA World Cup 2026 (competition ID 2000)
 - Cache: 60-second in-memory TTL
 - Stadium guides stored in Supabase (`stadiums` and `stadium_spots` tables)
 
 ## Tech Stack
+
 - Framework: Next.js 14+ with App Router
 - Styling: Tailwind CSS
 - Fonts: Space Grotesk (headings), DM Sans (body)
