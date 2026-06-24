@@ -10,16 +10,30 @@ export default async function Home() {
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      <div className="mb-12 flex animate-fade-up items-start justify-between">
-        <div>
+      <div className="mb-12 animate-fade-up">
+        {/* Mobile: logo above text */}
+        <div className="sm:hidden">
+          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="mb-3 h-14 w-auto object-contain" />
           <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
             FIFA World Cup 2026
           </span>
-          <h1 className="mt-0.5 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+          <h1 className="mt-0 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)]">
             Fixtures &amp; Live Scores
           </h1>
         </div>
-        <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="h-14 w-auto object-contain sm:h-16" />
+
+        {/* Desktop: side by side */}
+        <div className="hidden items-start justify-between sm:flex">
+          <div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
+              FIFA World Cup 2026
+            </span>
+            <h1 className="mt-0.5 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[var(--foreground)]">
+              Fixtures &amp; Live Scores
+            </h1>
+          </div>
+          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="h-16 w-auto object-contain" />
+        </div>
       </div>
       <LiveFixtures initialFixtures={fixtures} serverTime={serverTime} />
     </div>
