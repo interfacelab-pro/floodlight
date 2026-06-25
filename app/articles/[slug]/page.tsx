@@ -1,5 +1,4 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
 import { getArticleBySlug } from "@/lib/articles";
 import { getDailyDigestBySlug, type DailyDigest } from "@/lib/daily-digest";
 import type { Article } from "@/lib/articles";
@@ -7,6 +6,8 @@ import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import DigestHeader from "./DigestHeader";
+import NewsletterSignup from "@/components/NewsletterSignup";
+import ClientLink from "@/components/ClientLink";
 
 const BASE_URL = "https://playfloodlight.com";
 
@@ -130,12 +131,12 @@ export default async function ArticlePage({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd(article)) }}
         />
-        <Link
+        <ClientLink
           href="/articles"
           className="inline-flex items-center gap-1 text-sm text-stone-400 transition-colors hover:text-stone-200"
         >
           &larr; All articles
-        </Link>
+        </ClientLink>
         <article className="mt-6 animate-fade-up rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-5 sm:px-6 sm:py-6">
           <header>
             <span className="inline-flex rounded-full border border-[var(--line-strong)] bg-white/[0.04] px-3 py-0.5 text-xs font-semibold tracking-wider text-stone-300">
@@ -154,6 +155,10 @@ export default async function ArticlePage({
             </ReactMarkdown>
           </div>
         </article>
+
+        <div className="mt-8 animate-fade-up">
+          <NewsletterSignup />
+        </div>
       </div>
     );
   }
@@ -167,12 +172,12 @@ export default async function ArticlePage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(digestJsonLd(digest)) }}
       />
-      <Link
+      <ClientLink
         href="/articles"
         className="inline-flex items-center gap-1 text-sm text-stone-400 transition-colors hover:text-stone-200"
       >
         &larr; All articles
-      </Link>
+      </ClientLink>
 
       <article className="mt-6 animate-fade-up overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--surface)]">
         <DigestHeader digest={digest} />
@@ -183,6 +188,10 @@ export default async function ArticlePage({
               {digest.content}
             </ReactMarkdown>
           </div>
+        </div>
+
+        <div className="mt-8 animate-fade-up px-5 pb-6 sm:px-6 sm:pb-8">
+          <NewsletterSignup />
         </div>
       </article>
     </div>

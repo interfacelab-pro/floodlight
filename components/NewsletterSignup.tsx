@@ -45,7 +45,7 @@ export default function NewsletterSignup() {
     <div className="rounded-xl border border-[var(--line)] bg-[var(--surface)] p-4">
       <h3 className="text-sm font-semibold text-stone-100">Get World Cup updates</h3>
       <p className="mt-1 text-xs text-stone-400">
-        Daily recaps and match alerts in your inbox.
+        Daily recaps delivered to your inbox.
       </p>
       <form onSubmit={handleSubmit} className="mt-3 flex flex-col gap-2 sm:flex-row">
         <input

@@ -39,16 +39,26 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
 
-  // Duplicate ignored — fetch existing token so we can include it in the welcome email
+  // Duplicate ignored — check if they're unsubscribed and re-subscribe them
   let unsubToken: string | null = insertData?.unsubscribe_token ?? null;
   if (insertData === null) {
     const { data: existing } = await supabaseAdmin
       .from("subscribers")
-      .select("unsubscribe_token")
+      .select("unsubscribe_token, unsubscribed")
       .eq("email", email)
       .maybeSingle();
-    unsubToken = existing?.unsubscribe_token ?? null;
-    return NextResponse.json({ ok: true, message: "You're already subscribed!" });
+
+    if (existing?.unsubscribed) {
+      // Re-subscribe them with a fresh token
+      unsubToken = randomBytes(32).toString("hex");
+      await supabaseAdmin
+        .from("subscribers")
+        .update({ unsubscribed: false, unsubscribe_token: unsubToken })
+        .eq("email", email);
+    } else {
+      unsubToken = existing?.unsubscribe_token ?? null;
+      return NextResponse.json({ ok: true, message: "You're already subscribed!" });
+    }
   }
 
   const unsubLink = `${BASE_URL}/unsubscribe?token=${unsubToken}`;
@@ -60,7 +70,7 @@ export async function POST(request: Request) {
       to: email,
       subject: "Welcome to Floodlight — World Cup 2026",
       html: welcomeHtml(unsubLink),
-      text: `Welcome to Floodlight!\n\nThanks for subscribing. You'll get World Cup 2026 daily recaps and match alerts in your inbox.\n\nVisit https://playfloodlight.com for live scores, standings, and stadium guides.\n\n---\nDon't want these emails? Unsubscribe: ${unsubLink}`,
+      text: `Welcome to Floodlight!\n\nThanks for subscribing. You'll get World Cup 2026 daily recaps in your inbox.\n\nVisit https://playfloodlight.com for live scores, standings, and stadium guides.\n\n---\nDon't want these emails? Unsubscribe: ${unsubLink}`,
     });
   } catch (e) {
     console.error("[subscribe] welcome email failed:", e);
@@ -87,7 +97,7 @@ function welcomeHtml(unsubLink: string): string {
   <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#09090b; color:#f5f5f4; padding:24px; margin:0;">
     <div style="max-width:480px; margin:0 auto;">
       <h1 style="font-size:22px; margin:0 0 16px;">Welcome to Floodlight</h1>
-      <p style="color:#a8a29e; font-size:15px; line-height:1.6;">Thanks for subscribing. You'll get World Cup 2026 daily recaps and match alerts in your inbox.</p>
+      <p style="color:#a8a29e; font-size:15px; line-height:1.6;">Thanks for subscribing. You'll get World Cup 2026 daily recaps in your inbox.</p>
       <p style="margin:24px 0;">
         <a href="https://playfloodlight.com" style="display:inline-block; background:#b91c1c; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:600;">View Live Scores</a>
       </p>

@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { articles, type Article } from "@/lib/articles";
 import { getDailyDigests } from "@/lib/daily-digest";
 import NewsletterSignup from "@/components/NewsletterSignup";
+import ClientLink from "@/components/ClientLink";
 
 interface MergedItem {
   slug: string;
@@ -84,7 +84,7 @@ export default async function ArticlesPage({
             (tab.href === "/articles" && !filter) ||
             tab.href === `/articles?filter=${filter}`;
           return (
-            <Link
+            <ClientLink
               key={tab.label}
               href={tab.href}
               className={`inline-flex rounded-lg px-5 py-2.5 text-xs font-semibold transition-all sm:text-sm ${
@@ -94,14 +94,14 @@ export default async function ArticlesPage({
               }`}
             >
               {tab.label}
-            </Link>
+            </ClientLink>
           );
         })}
       </div>
 
       <div className={digests.length > 0 ? "grid gap-4 sm:grid-cols-2" : "grid gap-4 sm:grid-cols-2"}>
         {items.map((item, i) => (
-          <Link
+          <ClientLink
             key={item.slug}
             href={`/articles/${item.slug}`}
             className={`card-lift group animate-fade-up rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-4 hover:border-[var(--line-strong)] ${
@@ -139,7 +139,7 @@ export default async function ArticlesPage({
               {item.date}
               {item.type === "guide" && <span> &middot; {item.readTime} read</span>}
             </div>
-          </Link>
+          </ClientLink>
         ))}
       </div>
 

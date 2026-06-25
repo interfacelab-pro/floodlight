@@ -14,7 +14,7 @@
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 - **Articles** (`/articles`) — Blog posts with a filter bar (All / Daily Recaps / Guides & Analysis). Daily Digests are matchday recaps stored in Supabase with stats (matches played, goals, best player, attendance). Evergreen guides (format explainers, predictions, etc.) are static. Each article has its own page at `/articles/[slug]` with SEO metadata.
 - **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, local time display, and venue info. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Server-rendered with data (no loading state).
-- **Stadium Guides** (`/stadiums`) — Fan guide for every World Cup 2026 venue. List page shows all stadiums as cards. Each stadium page (`/stadiums/[slug]`) shows Before the Match (bars, fan zones, restaurants), Good Anytime (attractions), and After the Match (nightlife, late food, transport) sections. Each spot includes walking distance, price tier, crowd level, hours, rating, and a map link. Data is stored in Supabase (`stadiums` and `stadium_spots` tables). Stadium images can be added via the `image_url` column. Currently seeded with 3 stadiums (MetLife, SoFi, Estadio Azteca) with 8 curated spots each.
+- **Stadium Guides** (`/stadiums`) — Fan guide for every World Cup 2026 venue. List page shows all stadiums as cards. Each stadium page (`/stadiums/[slug]`) shows Before the Match, Good Anytime, and After the Match sections with distance, price tier, crowd level, hours, rating, and map links. Data stored in Supabase (`stadiums` and `stadium_spots` tables). Currently seeded with 10 stadiums (MetLife, SoFi, AT&T, BC Place, Mercedes-Benz, Hard Rock, Lumen Field, BMO Field, Estadio Azteca, Estadio BBVA) with 8 curated spots each. Stadium images stored in `/public` as `{slug}-stadium.jpg` or `.webp`.
 
 ## API Routes
 - `/api/fixtures` — Returns all World Cup fixtures as JSON
@@ -23,6 +23,9 @@
 - `/api/match/[id]` — Returns a single match's data
 - `/api/daily-digest` — GET (list digests or by slug) and POST (create new digest)
 - `/api/stadiums` — GET (list all stadiums, or single stadium with spots via `?slug=`)
+- `/api/subscribe` — POST (subscribe email to daily recaps)
+- `/api/unsubscribe` — POST (unsubscribe via token)
+- `/api/send-digest` — POST (send a digest to all subscribers, protected by admin token)
 
 ## Data Sources
 - **football-data.org** (v4) — The only data source. Provides fixtures, group standings, top scorers, referees, goal events, half-time scores, and venue info.
@@ -39,6 +42,9 @@
 - **LocalTimeDisplay** — Converts UTC match times to the user's local timezone. Uses suppressHydrationWarning to avoid server/client timezone mismatch.
 - **MatchPoll** — Match prediction poll on a dark card. Vote buttons glow red on hover; after voting, results show as bars with the chosen option glowing red.
 - **BackLink** — Small client back-link used on the match detail page (forces full page navigation so it works inside the Ship Studio preview).
+- **ClientLink** — Client-side Link wrapper that forces full page navigation via `window.location.href`. Used in article pages and detail pages to work around Ship Studio's preview intercepting Next.js navigation.
+- **NewsletterSignup** — Email signup form card shown on homepage, articles list, and article detail pages. Submits to `/api/subscribe`, sends welcome email via Resend.
+- **Email system** — Subscribers stored in Supabase (`subscribers` table). Welcome email sent on signup via Resend (`news@playfloodlight.com`, display name "Floodlight"). Daily recaps sent via `scripts/send-digest.mjs`. Unsubscribe via `/unsubscribe?token={token}`. Resend contacts sync'd to "General" audience.
 
 ## Mobile Responsiveness
 The site is fully responsive and works great on phones:
@@ -50,6 +56,8 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 26, 2026: **Added 4 more Stadium Guides** — Hard Rock Stadium (Miami, 64,767), Lumen Field (Seattle, 69,000), BMO Field (Toronto, 40,000), and Estadio BBVA (Monterrey, 53,500). Each with 8 curated fan spots. Seeded via `scripts/seed-stadiums-batch3.js`. Total stadiums on the site: 10 of 16. Updated llms.txt to list all 10.
+- June 26, 2026: **Fixed article navigation in Ship Studio** — replaced all `<Link>` with `ClientLink` (forces full page navigation) in article pages to prevent the "Rendering" hang in the preview.
 - June 25, 2026: **Added unsubscribe flow** — every email (welcome + daily digest) now includes a unique unsubscribe link with a per-subscriber token. New `/unsubscribe` page auto-confirms on click. `POST /api/unsubscribe` validates the token, marks the subscriber as `unsubscribed: true` in Supabase (keeps the row for records), and removes the contact from Resend. The send-digest endpoint now skips anyone with `unsubscribed: true`. Two new columns added to the `subscribers` table: `unsubscribe_token` (unique, 32-byte hex) and `unsubscribed` (boolean).
 - June 25, 2026: **Add subscribers as Resend contacts** — every new signup is now added to the "General" audience in the Resend contacts dashboard (in addition to being stored in Supabase). Uses the `resend.contacts.create` API with the legacy `audienceId` option. Audience ID stored as `RESEND_AUDIENCE_ID` in `.env.local`.
 - June 25, 2026: **Added "send digest to subscribers" automation** — new `POST /api/send-digest` endpoint (protected with admin token) that fetches a daily recap by slug, fetches all subscribers from Supabase, and sends the recap as a styled HTML email via Resend's batch API (100 emails per batch). Includes a helper script `scripts/send-digest.mjs <slug>`. Resend from-address switched from sandbox `onboarding@resend.dev` to `news@playfloodlight.com` (domain verified). Rotated the exposed Resend API key.
