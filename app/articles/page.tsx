@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { articles, type Article } from "@/lib/articles";
 import { getDailyDigests } from "@/lib/daily-digest";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 interface MergedItem {
   slug: string;
@@ -146,6 +147,12 @@ export default async function ArticlesPage({
         <p className="py-12 text-center text-sm text-stone-400">
           No articles found.
         </p>
+      )}
+
+      {items.length > 0 && (
+        <div className="mt-10 animate-fade-up">
+          <NewsletterSignup />
+        </div>
       )}
     </div>
   );

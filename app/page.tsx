@@ -1,5 +1,6 @@
 import { getFixtures } from "@/lib/api";
 import LiveFixtures from "@/components/LiveFixtures";
+import NewsletterSignup from "@/components/NewsletterSignup";
 
 export const revalidate = 30;
 
@@ -36,6 +37,10 @@ export default async function Home() {
         </div>
       </div>
       <LiveFixtures initialFixtures={fixtures} serverTime={serverTime} />
+
+      <div className="mt-12 animate-fade-up">
+        <NewsletterSignup />
+      </div>
     </div>
   );
 }
