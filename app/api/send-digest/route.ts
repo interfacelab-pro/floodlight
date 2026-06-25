@@ -43,10 +43,11 @@ export async function POST(request: Request) {
     );
   }
 
-  // Fetch all subscribers
+  // Fetch all active subscribers (skip unsubscribed)
   const { data: subscribers, error: subError } = await supabaseAdmin
     .from("subscribers")
-    .select("email")
+    .select("email, unsubscribe_token")
+    .eq("unsubscribed", false)
     .order("id", { ascending: true });
 
   if (subError) {
@@ -59,29 +60,33 @@ export async function POST(request: Request) {
   if (!subscribers || subscribers.length === 0) {
     return NextResponse.json({
       ok: true,
-      message: "No subscribers yet — nothing to send.",
+      message: "No active subscribers — nothing to send.",
       sent: 0,
     });
   }
 
-  const html = digestToHtml(digest);
   const subject = digest.title;
 
   let sent = 0;
   let errors: string[] = [];
 
-  // Batch in chunks of BATCH_SIZE
+  // Batch in chunks of BATCH_SIZE — each email gets its own unsubscribe link
   for (let i = 0; i < subscribers.length; i += BATCH_SIZE) {
     const batch = subscribers.slice(i, i + BATCH_SIZE);
 
     try {
       const res = await resend.batch.send(
-        batch.map((s: { email: string }) => ({
-          from: FROM_EMAIL,
-          to: s.email,
-          subject,
-          html,
-        }))
+        batch.map((s: { email: string; unsubscribe_token: string | null }) => {
+          const unsubLink = s.unsubscribe_token
+            ? `https://playfloodlight.com/unsubscribe?token=${s.unsubscribe_token}`
+            : "";
+          return {
+            from: FROM_EMAIL,
+            to: s.email,
+            subject,
+            html: digestToHtml(digest, unsubLink),
+          };
+        })
       );
 
       // resend returns either { data: [...] } or { error }
@@ -169,10 +174,13 @@ function inlineMd(s: string): string {
   return out;
 }
 
-function digestToHtml(digest: { title: string; slug: string; date: string; content: string; excerpt?: string }): string {
+function digestToHtml(digest: { title: string; slug: string; date: string; content: string; excerpt?: string }, unsubLink: string): string {
   const body = markdownToHtml(digest.content);
   const url = `https://playfloodlight.com/articles/${digest.slug}`;
   const excerptsafe = digest.excerpt ? escapeHtml(digest.excerpt) : "";
+  const unsubFooter = unsubLink
+    ? `<p style="color:#78716c;font-size:11px;margin:8px 0 0;"><a href="${unsubLink}" style="color:#78716c;text-decoration:underline;">Unsubscribe</a></p>`
+    : "";
 
   return `<!DOCTYPE html>
 <html>
@@ -192,6 +200,7 @@ function digestToHtml(digest: { title: string; slug: string; date: string; conte
         <a href="${url}" style="display:inline-block;background:#b91c1c;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;font-size:14px;">Read on Floodlight</a>
       </p>
       <p style="color:#78716c;font-size:12px;margin:16px 0 0;">You're receiving this because you subscribed at playfloodlight.com.</p>
+      ${unsubFooter}
     </div>
   </body>
 </html>`;
