@@ -40,8 +40,26 @@ function formatTime(m: Match, useLocal: boolean): string {
 
 function statusLabel(m: Match, useLocal: boolean): { text: string; className: string } {
   if (m.status === "live") {
-    const pastHalftime = m.goals.some((g) => g.minute > 45);
-    if (m.rawStatus === "PAUSED" && !pastHalftime) {
+    if (m.rawStatus === "PAUSED") {
+      // API minute field says we're past minute 45 → second half, not halftime
+      if (m.minute != null && m.minute > 45) {
+        return { text: "LIVE", className: "text-green-400 font-semibold" };
+      }
+      // Fallback: time-based check (client-only to avoid hydration mismatch)
+      if (useLocal) {
+        try {
+          const matchStart = new Date(m.utcDate).getTime();
+          if (!isNaN(matchStart)) {
+            const elapsedMin = (Date.now() - matchStart) / 60000;
+            // 45 min first half + ~5 min stoppage + 15 min halftime ≈ 65 min
+            if (elapsedMin > 65) {
+              return { text: "LIVE", className: "text-green-400 font-semibold" };
+            }
+          }
+        } catch {
+          // invalid date, fall through to HT
+        }
+      }
       return { text: "HT", className: "text-amber-400 font-semibold" };
     }
     return { text: "LIVE", className: "text-green-400 font-semibold" };

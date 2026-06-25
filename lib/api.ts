@@ -96,6 +96,7 @@ interface FDMatch {
   id: number;
   utcDate: string;
   status: string;
+  minute: number | null;
   stage: string;
   group: string | null;
   homeTeam: FDTeam;
@@ -186,7 +187,7 @@ function mapMatch(m: FDMatch): Match {
     utcDate: m.utcDate ?? "",
     status: parseStatus(m.status),
     rawStatus: m.status,
-    minute: null,
+    minute: m.minute ?? null,
     homeTeam: { id: m.homeTeam.id, name: m.homeTeam.name || "TBD", crest: m.homeTeam.crest },
     awayTeam: { id: m.awayTeam.id, name: m.awayTeam.name || "TBD", crest: m.awayTeam.crest },
     homeScore: m.score?.fullTime?.home ?? null,
