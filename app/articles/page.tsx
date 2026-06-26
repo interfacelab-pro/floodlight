@@ -3,6 +3,19 @@ import { getDailyDigests } from "@/lib/daily-digest";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import ClientLink from "@/components/ClientLink";
 
+// Convert digest date like "June 23–24, 2026" or "June 25, 2026" to sortable Date.
+// Uses the last date in a range so multi-day recaps sort by their end date.
+function parseSortDate(dateStr: string): Date {
+  // Handle ranges: "June 23–24, 2026" → extract end date
+  const dash = dateStr.indexOf("\u2013");
+  if (dash !== -1) {
+    const afterDash = dateStr.slice(dash + 1).trim(); // "24, 2026"
+    const month = dateStr.split(/\s/)[0];             // "June"
+    return new Date(`${month} ${afterDash}`);
+  }
+  return new Date(dateStr);
+}
+
 interface MergedItem {
   slug: string;
   title: string;
@@ -57,7 +70,7 @@ export default async function ArticlesPage({
     ...articles.map(articleToItem),
   ];
 
-  items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+  items.sort((a, b) => parseSortDate(b.date).getTime() - parseSortDate(a.date).getTime());
 
   if (filter === "digests") {
     items = items.filter((i) => i.type === "digest");
