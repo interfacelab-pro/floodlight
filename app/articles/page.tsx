@@ -119,7 +119,7 @@ export default async function ArticlesPage({
           <ClientLink
             key={item.slug}
             href={`/articles/${item.slug}`}
-            className={`card-lift group animate-fade-up rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-4 hover:border-[var(--line-strong)] ${
+            className={`card-lift group flex flex-col justify-between animate-fade-up rounded-xl border border-[var(--line)] bg-[var(--surface)] px-5 py-4 hover:border-[var(--line-strong)] ${
               item.type === "digest" ? "relative overflow-hidden" : ""
             }`}
             style={{ animationDelay: `${100 + i * 50}ms` }}
@@ -127,6 +127,7 @@ export default async function ArticlesPage({
             {item.type === "digest" && (
               <div className="pointer-events-none absolute right-0 top-0 h-24 w-24 translate-x-6 -translate-y-6 rounded-full bg-[var(--accent)]/5 blur-2xl" />
             )}
+            <div className="flex-1">
             <span
               className={`inline-flex rounded-full border px-2.5 py-0.5 text-[10px] font-semibold tracking-wider ${
                 item.type === "digest"
@@ -150,7 +151,8 @@ export default async function ArticlesPage({
                 <span className="text-red-400/70">★ {item.bestPlayer}</span>
               </div>
             )}
-            <div className="mt-3 text-xs text-stone-400">
+            </div>
+            <div className="mt-4 text-xs text-stone-400">
               {item.date}
               {item.type === "guide" && <span> &middot; {item.readTime} read</span>}
             </div>
