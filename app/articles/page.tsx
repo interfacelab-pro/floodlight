@@ -57,6 +57,8 @@ export default async function ArticlesPage({
     ...articles.map(articleToItem),
   ];
 
+  items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
   if (filter === "digests") {
     items = items.filter((i) => i.type === "digest");
   } else if (filter === "guides") {
