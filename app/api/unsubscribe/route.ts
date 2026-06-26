@@ -43,15 +43,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
 
-  // Also remove the contact from Resend
+  // Also mark the contact as unsubscribed in Resend (keeps the contact, just flips the flag)
   if (AUDIENCE_ID && sub.email) {
     try {
-      await resend.contacts.remove({
+      await resend.contacts.update({
         email: sub.email,
         audienceId: AUDIENCE_ID,
-      } as { email: string; audienceId: string });
+        unsubscribed: true,
+      } as { email: string; audienceId: string; unsubscribed: boolean });
     } catch (e) {
-      console.error("[unsubscribe] resend contact removal failed:", e);
+      console.error("[unsubscribe] resend contact update failed:", e);
       // non-blocking — subscriber is marked unsubscribed in Supabase either way
     }
   }

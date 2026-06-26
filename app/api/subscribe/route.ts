@@ -76,15 +76,23 @@ export async function POST(request: Request) {
     console.error("[subscribe] welcome email failed:", e);
   }
 
-  // Add as a contact in Resend
+  // Add as a contact in Resend (try update first in case it already exists, fall back to create)
   if (AUDIENCE_ID) {
     try {
-      await resend.contacts.create({
-        audienceId: AUDIENCE_ID,
+      const updateRes = await resend.contacts.update({
         email,
-      } as { audienceId: string; email: string });
+        audienceId: AUDIENCE_ID,
+        unsubscribed: false,
+      } as { email: string; audienceId: string; unsubscribed: boolean });
+      if (updateRes.error && updateRes.error.name === "not_found") {
+        // Contact was fully removed — create fresh
+        await resend.contacts.create({
+          email,
+          audienceId: AUDIENCE_ID,
+        } as { email: string; audienceId: string });
+      }
     } catch (e) {
-      console.error("[subscribe] resend contact creation failed:", e);
+      console.error("[subscribe] resend contact sync failed:", e);
     }
   }
 
