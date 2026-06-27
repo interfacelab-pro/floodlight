@@ -57,6 +57,8 @@ export async function generateMetadata({
         ? `${home} ${match.homeScore}\u2013${match.awayScore} ${away} — ${stageLabel(match.stage)} full-time result from the FIFA World Cup 2026.`
         : `${home} vs ${away} — ${stageLabel(match.stage)} match scheduled for the FIFA World Cup 2026. View kickoff time and match details.`;
 
+  const ogUrl = `/api/og?type=match&home=${encodeURIComponent(home)}&away=${encodeURIComponent(away)}&score=${encodeURIComponent(score)}&status=${encodeURIComponent(statusText)}&homeCrest=${encodeURIComponent(match.homeTeam.crest || "")}&awayCrest=${encodeURIComponent(match.awayTeam.crest || "")}`;
+
   return {
     title,
     description,
@@ -64,6 +66,13 @@ export async function generateMetadata({
       title,
       description,
       type: "website",
+      images: [{ url: ogUrl, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogUrl],
     },
   };
 }

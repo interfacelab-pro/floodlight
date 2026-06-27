@@ -38,9 +38,20 @@ export async function generateMetadata({
   const stadium = await getStadiumBySlug(slug);
   if (!stadium) return { title: "Stadium Not Found — Floodlight" };
 
+  const ogUrl = `/api/og?type=article&title=${encodeURIComponent(stadium.name + " Fan Guide")}&date=${encodeURIComponent(stadium.city + ", " + stadium.country)}&category=Stadium+Guide`;
   return {
     title: `${stadium.name} Fan Guide — Floodlight`,
     description: `${stadium.description.slice(0, 155)}`,
+    openGraph: {
+      title: `${stadium.name} Fan Guide — Floodlight`,
+      description: `${stadium.description.slice(0, 155)}`,
+      images: [{ url: ogUrl, width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${stadium.name} Fan Guide — Floodlight`,
+      images: [ogUrl],
+    },
   };
 }
 

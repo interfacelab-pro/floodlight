@@ -11,6 +11,27 @@ import ClientLink from "@/components/ClientLink";
 
 const BASE_URL = "https://playfloodlight.com";
 
+function ShareButtons({ url, title }: { url: string; title: string }) {
+  const encodedUrl = encodeURIComponent(url);
+  const encodedText = encodeURIComponent(title);
+  const tweetUrl = `https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`;
+
+  return (
+    <div className="flex items-center gap-3">
+      <span className="text-[11px] font-medium uppercase tracking-wider text-stone-500">Share</span>
+      <a
+        href={tweetUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--line)] px-3 py-1.5 text-xs text-stone-400 transition-colors hover:border-[var(--line-strong)] hover:text-stone-200"
+      >
+        <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="currentColor"><path d="M18.2 2.3h3.3l-7.3 8.3 8.6 11.4h-6.7l-5.3-6.9-6 6.9H2l7.9-9-8.3-10.7h6.9l4.8 6.4L18.2 2.3zm-1.2 17.5h1.8L7 3.9H5l12 15.9z"/></svg>
+        X
+      </a>
+    </div>
+  );
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -23,6 +44,8 @@ export async function generateMetadata({
   if (article) {
     const title = `${article.title} — Floodlight`;
     const description = article.description;
+    const ogSlug = article.category || "Guide";
+    const ogUrl = `/api/og?type=article&title=${encodeURIComponent(article.title)}&date=${encodeURIComponent(article.publishedAt)}&category=${encodeURIComponent(ogSlug)}`;
     return {
       title,
       description,
@@ -34,11 +57,13 @@ export async function generateMetadata({
         url,
         publishedTime: article.publishedAt,
         siteName: "Floodlight",
+        images: [{ url: ogUrl, width: 1200, height: 630 }],
       },
       twitter: {
         card: "summary_large_image",
         title,
         description,
+        images: [ogUrl],
       },
     };
   }
@@ -47,6 +72,7 @@ export async function generateMetadata({
   if (digest) {
     const title = `${digest.title} — Floodlight`;
     const description = digest.excerpt || "FIFA World Cup 2026 daily recap.";
+    const ogUrl = `/api/og?type=article&title=${encodeURIComponent(digest.title)}&date=${encodeURIComponent(digest.date)}&category=Daily+Recap`;
     return {
       title,
       description,
@@ -58,11 +84,13 @@ export async function generateMetadata({
         url,
         publishedTime: digest.createdAt,
         siteName: "Floodlight",
+        images: [{ url: ogUrl, width: 1200, height: 630 }],
       },
       twitter: {
         card: "summary_large_image",
         title,
         description,
+        images: [ogUrl],
       },
     };
   }
@@ -156,6 +184,10 @@ export default async function ArticlePage({
           </div>
         </article>
 
+        <div className="mt-6 animate-fade-up">
+          <ShareButtons url={`${BASE_URL}/articles/${slug}`} title={article.title} />
+        </div>
+
         <div className="mt-8 animate-fade-up">
           <NewsletterSignup />
         </div>
@@ -188,6 +220,10 @@ export default async function ArticlePage({
               {digest.content}
             </ReactMarkdown>
           </div>
+        </div>
+
+        <div className="mt-6 animate-fade-up px-5 sm:px-6">
+          <ShareButtons url={`${BASE_URL}/articles/${slug}`} title={digest.title} />
         </div>
 
         <div className="mt-8 animate-fade-up px-5 pb-6 sm:px-6 sm:pb-8">
