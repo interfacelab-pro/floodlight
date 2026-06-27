@@ -3,6 +3,22 @@ import { randomBytes } from "crypto";
 import { supabaseAdmin } from "@/lib/supabase";
 import { resend, FROM_EMAIL, AUDIENCE_ID } from "@/lib/resend";
 
+async function syncResendContact(email: string): Promise<void> {
+  if (!AUDIENCE_ID) return;
+  try {
+    const res = await resend.contacts.update({
+      email,
+      audienceId: AUDIENCE_ID,
+      unsubscribed: false,
+    } as { email: string; audienceId: string; unsubscribed: boolean });
+    if (res.error?.name === "not_found") {
+      await resend.contacts.create({ email, audienceId: AUDIENCE_ID } as { email: string; audienceId: string });
+    }
+  } catch (e) {
+    console.error("[subscribe] resend contact sync failed:", e);
+  }
+}
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const BASE_URL = "https://playfloodlight.com";
 
@@ -57,6 +73,8 @@ export async function POST(request: Request) {
         .eq("email", email);
     } else {
       unsubToken = existing?.unsubscribe_token ?? null;
+      // Re-sync Resend contact (in case it was deleted from Resend separately)
+      await syncResendContact(email);
       return NextResponse.json({ ok: true, message: "You're already subscribed!" });
     }
   }
@@ -76,25 +94,8 @@ export async function POST(request: Request) {
     console.error("[subscribe] welcome email failed:", e);
   }
 
-  // Add as a contact in Resend (try update first in case it already exists, fall back to create)
-  if (AUDIENCE_ID) {
-    try {
-      const updateRes = await resend.contacts.update({
-        email,
-        audienceId: AUDIENCE_ID,
-        unsubscribed: false,
-      } as { email: string; audienceId: string; unsubscribed: boolean });
-      if (updateRes.error && updateRes.error.name === "not_found") {
-        // Contact was fully removed — create fresh
-        await resend.contacts.create({
-          email,
-          audienceId: AUDIENCE_ID,
-        } as { email: string; audienceId: string });
-      }
-    } catch (e) {
-      console.error("[subscribe] resend contact sync failed:", e);
-    }
-  }
+  // Sync to Resend contacts
+  await syncResendContact(email);
 
   return NextResponse.json({ ok: true, message: "Subscribed! Check your inbox for a welcome email." });
 }
@@ -102,16 +103,16 @@ export async function POST(request: Request) {
 function welcomeHtml(unsubLink: string): string {
   return `<!DOCTYPE html>
 <html>
-  <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#09090b; color:#f5f5f4; padding:24px; margin:0;">
-    <div style="max-width:480px; margin:0 auto;">
-      <h1 style="font-size:22px; margin:0 0 16px;">Welcome to Floodlight</h1>
-      <p style="color:#a8a29e; font-size:15px; line-height:1.6;">Thanks for subscribing. You'll get World Cup 2026 daily recaps in your inbox.</p>
-      <p style="margin:24px 0;">
-        <a href="https://playfloodlight.com" style="display:inline-block; background:#b91c1c; color:#fff; padding:12px 24px; border-radius:8px; text-decoration:none; font-weight:600;">View Live Scores</a>
+  <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f4;color:#292524;padding:24px;margin:0;">
+    <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:12px;padding:32px;">
+      <h1 style="font-size:22px;margin:0 0 16px;color:#1c1917;">Welcome to Floodlight</h1>
+      <p style="color:#57534e;font-size:15px;line-height:1.6;margin:0 0 24px;">Thanks for subscribing. You'll get World Cup 2026 daily recaps in your inbox.</p>
+      <p style="margin:0 0 24px;">
+        <a href="https://playfloodlight.com" style="display:inline-block;background:#b91c1c;color:#fff;padding:12px 24px;border-radius:8px;text-decoration:none;font-weight:600;">View Live Scores</a>
       </p>
-      <hr style="border:0; border-top:1px solid #27272a; margin:24px 0;" />
-      <p style="color:#78716c; font-size:12px;">Floodlight — FIFA World Cup 2026 live scores, fixtures &amp; standings</p>
-      <p style="color:#78716c; font-size:11px; margin-top:8px;"><a href="${unsubLink}" style="color:#78716c; text-decoration:underline;">Unsubscribe</a></p>
+      <hr style="border:0;border-top:1px solid #e7e5e4;margin:24px 0;" />
+      <p style="color:#a8a29e;font-size:12px;margin:0;">Floodlight — FIFA World Cup 2026 live scores, fixtures &amp; standings</p>
+      <p style="color:#a8a29e;font-size:11px;margin:8px 0 0;"><a href="${unsubLink}" style="color:#a8a29e;text-decoration:underline;">Unsubscribe</a></p>
     </div>
   </body>
 </html>`;
