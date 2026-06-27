@@ -10,7 +10,7 @@
 
 - [**Homepage (Fixtures)**](https://playfloodlight.com/) — All World Cup 2026 matches grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows team crests, scores, and match status.
 
-- [**Group Standings**](https://playfloodlight.com/standings) — All 12 group tables (A–L) with team crests and P/W/D/L/GD/Pts columns. Top 2 advance automatically, plus 8 best third-placed teams.
+- [**Standings & Knockout**](https://playfloodlight.com/standings) — All 12 group tables (A–L) with team crests, a Best Third-Placed ranking (top 8 qualify), and a Round of 32 knockout bracket showing confirmed matchups with TBD placeholders. Tabs switch between views.
 
 - [**Top Scorers**](https://playfloodlight.com/stats) — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 
@@ -18,7 +18,7 @@
 
 - [**Match Detail**](https://playfloodlight.com/worldcup/{team}-vs-{team}-2026) — Individual match view with team crests, full-time and half-time scores, referee info, venue, live status, kickoff countdown, and SEO-friendly URLs.
 
-- [**Articles**](https://playfloodlight.com/articles) — Daily digest recaps and stadium fan guides. Filterable by Daily Recaps or Guides & Analysis. Each article at `/articles/{slug}`.
+- [**Articles**](https://playfloodlight.com/articles) — Daily digest recaps, stadium fan guides, and football culture features. Organized as Daily Recaps (match coverage) and Guides & Analysis (stadiums, academies, team profiles). Each article at `/articles/{slug}`.
 
 - [**Newsletter Signup**](https://playfloodlight.com/) — Email subscription form on the homepage and articles pages. Subscribers receive daily recaps via email. Welcome email includes unsubscribe link. Manage via `/unsubscribe?token={token}`.
 
