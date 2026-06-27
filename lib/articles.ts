@@ -660,6 +660,92 @@ Any of these paths produce some of the biggest names in the World Cup. Next time
     category: "Guides",
     readTime: "7 min",
   },
+  {
+    slug: "cape-verde-world-cup-2026-football-history",
+    title: "Cape Verde at the World Cup: The Small Nation That Shocked Football",
+    description: "A nation of 600,000 people, three draws, and a place in the Round of 32. The story of Cape Verde's remarkable World Cup debut and the football culture behind it.",
+    content: `They have no big stadiums. No professional league that anyone outside the islands has heard of. Their population is smaller than many cities in the countries they are competing against. And yet Cape Verde are through to the knockout stage of the 2026 World Cup.
+
+Three draws. Three clean sheets. A group finish above Uruguay and Saudi Arabia. This is the story of how a tiny island nation became the story of the tournament.
+
+## The Nation
+
+Cape Verde (Cabo Verde) is an archipelago of ten volcanic islands off the coast of West Africa, about 500 kilometres west of Senegal. It was uninhabited when Portuguese explorers arrived in the 15th century and became a trading post for the Atlantic slave trade. Independence came in 1975.
+
+Today, around 600,000 people live on the islands, and another million or so live abroad — mostly in Portugal, France, the Netherlands, and the United States. That diaspora is key to understanding Cape Verdean football.
+
+The islands themselves are stunning but challenging. Volcanic terrain, limited arable land, and regular droughts have made life hard for generations. Football has always been an escape, a source of pride, and a way out.
+
+## When Did Cape Verde Start Playing Football?
+
+Football came to Cape Verde with the Portuguese in the late 19th century, as it did across the Portuguese empire. The first clubs formed in the early 1900s on the islands of São Vicente and Santiago. By the 1930s, the islands had a regional league structure, and players from Cape Verde were already moving to Portugal to play for clubs there.
+
+The Cape Verdean Football Federation (FCF) was founded in 1982. Cape Verde joined FIFA in 1986 and CAF in 1995. For decades, they were considered minnows — respected but rarely feared.
+
+## FIFA Ranking
+
+Cape Verde have never been a top-ranked team, but they have been remarkably consistent for a nation of their size. Their highest-ever FIFA ranking is 65th, achieved in 2024. They have spent most of the last decade inside the top 75, which puts them ahead of several much larger nations.
+
+As of the 2026 World Cup, Cape Verde sit at 68th in the world — the third-lowest ranked team in the tournament but the highest-ranked debutant.
+
+## Football Culture
+
+Football is not just the most popular sport in Cape Verde — it is the national obsession. On matchdays, the streets empty. Bars fill with fans in the national blue and white. The music of Cesária Évora and other morna singers might provide the soundtrack, but the conversation is always about the game.
+
+The Cape Verdean style reflects their heritage. Players are technically gifted, comfortable on the ball, and tactically disciplined. This is not accidental. The influence of Portuguese football is everywhere — from the coaching methods to the way young players are taught to think about the game.
+
+What sets Cape Verde apart is their resilience. These are players who have fought for everything. Very few have had an easy path to professional football. That toughness — the refusal to accept defeat — was on full display in every group match.
+
+## Academies and Youth Development
+
+Cape Verde does not have the academy infrastructure of Nigeria, Ghana, or Ivory Coast. There is no Clairefontaine or La Masia in the islands. Instead, development happens in three ways:
+
+**Local clubs and academies** — The islands have a network of local clubs and small academies that develop young players in their early years. The Cape Verdean Championship, contested by clubs from across the islands, provides competitive football. But the level is modest and resources are limited.
+
+**The Portuguese connection** — The real engine of Cape Verdean football development is Portugal. Young Cape Verdean players have been moving to Portuguese academies for decades — Sporting, Benfica, Porto, Braga, Vitória Guimarães, and smaller clubs all have Cape Verdean players in their youth systems. The colonial link means Cape Verdean players have Portuguese passports, making them eligible to play in any European league.
+
+**The diaspora** — Cape Verdean communities in Portugal, France, the Netherlands, and Luxembourg produce a steady stream of talented players. Many hold dual nationality and choose to represent Cape Verde at international level. This diaspora pipeline is how a nation of 600,000 can field a team of players from professional leagues across Europe.
+
+## Stadiums
+
+Cape Verde's stadiums reflect the country's size and resources:
+
+**Estádio Nacional de Cabo Verde** — Located in Praia, the capital city on Santiago Island. Built in 2014 with Chinese aid, it is the country's largest stadium with a capacity of about 10,000. It hosts the national team's home matches. Despite its modest size, it is one of the most vocal and passionate venues in African football.
+
+**Estádio Municipal Adérito Sena** — Located in Mindelo on São Vicente Island. Capacity of around 5,000. It is the second-largest stadium and hosts matches in the national championship.
+
+Several other smaller stadiums exist across the islands — in Sal, São Filipe, and Assomada — but none exceed 5,000 capacity.
+
+## The World Cup 2026 Campaign
+
+Cape Verde were drawn in Group H alongside Spain (the group favourites), Uruguay (a two-time World Cup winner), and Saudi Arabia (frequent World Cup participants). Everyone expected them to finish bottom.
+
+**Match 1: Spain 0-0 Cape Verde** — The opening statement. Cape Verde went to Spain's game and held them to a goalless draw. Spain dominated possession as they always do, but Cape Verde's defence refused to break. A point against one of the tournament favourites. The message was sent: this team will not be pushed around.
+
+**Match 2: Uruguay 2-2 Cape Verde** — The match that announced Cape Verde's arrival. Uruguay led 2-1 at half-time and looked in control. Most debutants would have folded. Cape Verde did not. They came out for the second half with renewed belief, found an equaliser, and held on for a famous 2-2 draw. Two points from two matches against Spain and Uruguay. Suddenly, Group H was wide open.
+
+**Match 3: Cape Verde 0-0 Saudi Arabia** — A goalless draw was enough. Cape Verde needed a point to be sure of progression, and they got it. Three clean sheets in three matches. Unbeaten through the group stage. Second place in Group H. The Round of 32 awaits.
+
+## The Players
+
+Cape Verde's squad is built around players developed in Europe but carrying the islands in their hearts:
+
+Many play in Portugal's Primeira Liga, one of Europe's top feeder leagues. Others are in France, Belgium, the Netherlands, and Turkey. The team does not rely on a single superstar — instead, they function as a disciplined unit that is greater than the sum of its parts.
+
+The defence conceded zero goals in the group stage. The midfield is industrious and technically sound. The attack is quick on the counter. It is a system that suits a team that knows it will see less of the ball against bigger opponents.
+
+## What This Means
+
+Cape Verde reaching the Round of 32 is not a fluke. It is the result of decades of development, a smart approach to using the diaspora, and a football culture that prizes technical ability and resilience.
+
+For a nation of 600,000 people, just qualifying for the World Cup would have been enough. Reaching the knockout stage is extraordinary. Whatever happens against their Round of 32 opponent, Cape Verde have already made their mark on the tournament.
+
+The islands of Cape Verde are tiny on a world map. But on the football map, they are growing fast.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-27",
+    category: "Guides",
+    readTime: "8 min",
+  },
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
