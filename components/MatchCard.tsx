@@ -70,6 +70,19 @@ function statusLabel(m: Match, useLocal: boolean): { text: string; className: st
   return { text: formatTime(m, useLocal), className: "text-stone-400" };
 }
 
+function stageLabel(stage: string): string {
+  const map: Record<string, string> = {
+    GROUP_STAGE: "",
+    LAST_32: "Round of 32",
+    LAST_16: "Round of 16",
+    QUARTER_FINALS: "Quarter-finals",
+    SEMI_FINALS: "Semi-finals",
+    THIRD_PLACE: "Third Place",
+    FINAL: "Final",
+  };
+  return map[stage] ?? "\u00A0";
+}
+
 export default function MatchCard({ match }: { match: Match }) {
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
@@ -111,10 +124,10 @@ export default function MatchCard({ match }: { match: Match }) {
       }`}
     >
 
-      {/* Left: Group + teams (stacked, left-aligned) */}
+      {/* Left: Round + teams (stacked, left-aligned) */}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-[9px] font-medium uppercase text-stone-400 sm:text-xs">
-          {match.group ? `Group ${match.group}` : "\u00A0"}
+          {match.group ? `Group ${match.group}` : stageLabel(match.stage)}
         </span>
         <div className="flex items-center gap-1 text-[11px] font-medium text-stone-200 sm:text-sm">
           {match.homeTeam.crest && (
