@@ -9,6 +9,7 @@ const links = [
   { href: "/", label: "Matches" },
   { href: "/standings", label: "Standings" },
   { href: "/stats", label: "Stats" },
+  { href: "/teams", label: "Teams" },
   { href: "/stadiums", label: "Stadiums" },
   { href: "/articles", label: "Articles" },
 ];

@@ -14,13 +14,19 @@
 
 - [**Top Scorers**](https://playfloodlight.com/stats) — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 
-- [**Stadium Guides**](https://playfloodlight.com/stadiums) — Fan guide for every World Cup 2026 venue. Each stadium page shows Before the Match, Getting There & Away, Good Anytime, and After the Match sections with distance, price tier, crowd level, hours, and map links. Currently covers MetLife Stadium, SoFi Stadium, AT&T Stadium, BC Place, Mercedes-Benz Stadium, Hard Rock Stadium, Lumen Field, BMO Field, Estadio Azteca, and Estadio BBVA (10 of 16).
+- [**Teams**](https://playfloodlight.com/teams) — Browse all 48 World Cup teams. Each team has a detail page at `/teams/{team-name}` with full squad roster (sorted by position), match results, and JSON-LD SportsTeam structured data.
 
 - [**Match Detail**](https://playfloodlight.com/worldcup/{team}-vs-{team}-2026) — Individual match view with team crests, full-time and half-time scores, referee info, venue, live status, kickoff countdown, and SEO-friendly URLs.
 
-- [**Articles**](https://playfloodlight.com/articles) — Daily digest recaps, stadium fan guides, and football culture features. Organized as Daily Recaps (match coverage) and Guides & Analysis (stadiums, academies, team profiles). Each article at `/articles/{slug}`.
+- [**Stadium Guides**](https://playfloodlight.com/stadiums) — Fan guide for every World Cup 2026 venue. Each stadium page shows Before the Match, Getting There & Away, Good Anytime, and After the Match sections with distance, price tier, crowd level, hours, and map links. Currently covers MetLife Stadium, SoFi Stadium, AT&T Stadium, BC Place, Mercedes-Benz Stadium, Hard Rock Stadium, Lumen Field, BMO Field, Estadio Azteca, and Estadio BBVA (10 of 16).
 
-- [**Newsletter Signup**](https://playfloodlight.com/) — Email subscription form on the homepage and articles pages. Subscribers receive daily recaps via email. Welcome email includes unsubscribe link. Manage via `/unsubscribe?token={token}`.
+- [**Articles**](https://playfloodlight.com/articles) — Daily digest recaps, stadium fan guides, and football culture features. Organized as Daily Recaps (match coverage) and Guides & Analysis (stadiums, academies, team profiles, player career breakdowns). Each article at `/articles/{slug}`.
+
+## Notable Articles
+
+- [**Ronaldo's 975 Career Goals: Complete Breakdown**](https://playfloodlight.com/articles/ronaldo-900-career-goals-complete-breakdown) — Every goal Cristiano Ronaldo has scored in his career by club, competition, season, milestone, and records held. Published June 29, 2026.
+
+- [**World Cup 2026 Daily Recap — June 28**](https://playfloodlight.com/articles/world-cup-2026-june-28-recap) — Argentina finish group stage perfect, Algeria vs Austria 3-3 thriller, Canada win first knockout match. Published June 29, 2026.
 
 ## Data Source
 

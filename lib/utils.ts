@@ -30,3 +30,14 @@ export function matchTeamPairFromSlug(slug: string): { home: string; away: strin
   const normalize = (s: string) => s.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
   return { home: normalize(parts[0]), away: normalize(parts[1]) };
 }
+
+export function teamNameToSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function teamFromSlug(slug: string, teams: { name: string }[]): { name: string } | undefined {
+  return teams.find((t) => teamNameToSlug(t.name) === slug);
+}

@@ -1,6 +1,6 @@
 import { kvGet, kvSet, kvStaleGet } from "./kv";
 import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_FIXTURES, CACHE_TTL_STANDINGS, CACHE_TTL_SCORERS } from "./constants";
-import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry } from "./types";
+import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry, TeamDetail } from "./types";
 import { matchTeamPairFromSlug } from "./utils";
 
 const KEY = process.env.FOOTBALL_DATA_KEY;
@@ -293,6 +293,59 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
   const stale = await kvStaleGet<ScorerEntry[]>(cacheKey);
   if (stale) return stale;
 
+  return [];
+}
+
+interface FDTeamCompetition {
+  id: number;
+  name: string;
+  shortName: string;
+  tla: string;
+  crest: string;
+  address: string;
+  website: string;
+  founded: number;
+  venue: string | null;
+  squad: { id: number; name: string; position: string; dateOfBirth: string; nationality: string }[];
+}
+
+interface FDTeamsResponse {
+  teams: FDTeamCompetition[];
+}
+
+export async function getTeams(force = false): Promise<TeamDetail[]> {
+  const cacheKey = "teams";
+  if (!force) {
+    const cached = await kvGet<TeamDetail[]>(cacheKey);
+    if (cached) return cached;
+  }
+  const data = await dedupedFetch<FDTeamsResponse | null>(cacheKey, () => {
+    return fetchJSON<FDTeamsResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/teams`);
+  });
+  if (data?.teams) {
+    const teams: TeamDetail[] = data.teams.map((t) => ({
+      id: t.id,
+      name: t.name,
+      shortName: t.shortName,
+      tla: t.tla,
+      crest: t.crest,
+      address: t.address,
+      website: t.website,
+      founded: t.founded,
+      venue: t.venue,
+      squad: (t.squad ?? []).map((p) => ({
+        id: p.id,
+        name: p.name,
+        position: p.position,
+        dateOfBirth: p.dateOfBirth,
+        nationality: p.nationality,
+      })),
+    }));
+    await kvSet(cacheKey, teams, 86400); // 24 hour cache
+    return teams;
+  }
+  const stale = await kvStaleGet<TeamDetail[]>(cacheKey);
+  if (stale) return stale;
   return [];
 }
 

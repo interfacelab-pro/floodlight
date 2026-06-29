@@ -10,8 +10,9 @@
 
 ## Pages
 - **Fixtures** (`/`) — All World Cup 2026 matches, grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Server-rendered with data (search engines see the matches), then polls for live updates in the browser. Shows date, team crests, group letter, score, and LIVE/HT/FT status.
-- **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts.
+- **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts. Includes a "Full Bracket" tab showing all knockout rounds in a bracket-style visual.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
+- **Teams** (`/teams`) — Browse all 48 World Cup teams. List page shows cards with team crest, name, squad count, founded year, and venue. Each team has a detail page at `/teams/{team-name}` with their full squad roster (sorted by position), list of matches with results, and JSON-LD SportsTeam structured data.
 - **Articles** (`/articles`) — Blog posts with a filter bar (All / Daily Recaps / Guides & Analysis). Daily Digests are matchday recaps stored in Supabase with stats (matches played, goals, best player, attendance). Evergreen guides (format explainers, predictions, etc.) are static. Each article has its own page at `/articles/[slug]` with SEO metadata.
 - **Match Detail** (`/worldcup/[slug]`) — Individual match view with team crests, full-time and half-time score, referee info, LIVE/HT status badge, kickoff countdown for upcoming matches, local time display, and venue info. URLs include the match ID for unique links (e.g., `/worldcup/123-brazil-vs-argentina-2026`). Each page has dynamic meta tags and JSON-LD SportsEvent structured data for SEO and AEO. Server-rendered with data (no loading state).
 - **Stadium Guides** (`/stadiums`) — Fan guide for every World Cup 2026 venue. List page shows all stadiums as cards. Each stadium page (`/stadiums/[slug]`) shows Before the Match, Good Anytime, and After the Match sections with distance, price tier, crowd level, hours, rating, and map links. Data stored in Supabase (`stadiums` and `stadium_spots` tables). Currently seeded with 10 stadiums (MetLife, SoFi, AT&T, BC Place, Mercedes-Benz, Hard Rock, Lumen Field, BMO Field, Estadio Azteca, Estadio BBVA) with 8 curated spots each. Stadium images stored in `/public` as `{slug}-stadium.jpg` or `.webp`.
@@ -33,7 +34,7 @@
 - **API Keys:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
 
 ## Components
-- **Nav** — Sticky dark top bar with the red Floodlight logo (glows red on hover), Matches / Standings / Stats / Articles links, and a green "● N Live" badge that appears whenever matches are in progress. Active page shown as a glowing red pill.
+- **Nav** — Sticky dark top bar with the red Floodlight logo (glows red on hover), Matches / Standings / Stats / Teams / Stadiums / Articles links, and a green "● N Live" badge that appears whenever matches are in progress. Active page shown as a glowing red pill.
 - **LiveFixtures** — Client component that fetches `/api/fixtures` on load, then polls every 60 seconds only when live matches exist. Uses localStorage to cache fixtures for instant repeat loads. Groups matches into Live Now, Today's Matches, Full Time, Upcoming, and All Recent Results. Cards fade up in a staggered cascade on load; a shimmer skeleton shows while loading.
 - **MatchCard** — Single match row on a dark surface. Live matches get a green glow and a pulsing live dot; the score sits in a glowing chip and flashes green briefly whenever a goal goes in. Hover lifts the card. Links to match detail pages with unique URLs like `/worldcup/123-brazil-vs-argentina-2026`. All times shown in user's local time.
 - **LiveBadge** — Status badge for the match detail page: a glowing green "Live" pill with a radar-ping dot, or an amber "Half Time" pill during the break.
@@ -56,6 +57,10 @@ The site is fully responsive and works great on phones:
 - **Touch targets** — Links and buttons have a minimum 44px tap area on touch devices
 
 ## Recent Changes
+- June 29, 2026: **Published a new Daily Recap** — "Argentina Finish Perfect, Canada Win First Knockout Match — World Cup Day 18" covers 3 finished matches from June 28 (Jordan 1-3 Argentina, Algeria 3-3 Austria, South Africa 0-1 Canada). 3 matches, 11 goals, best player Lionel Messi (Argentina). First knockout match of the tournament covered. Live at `/articles/world-cup-2026-june-28-recap`.
+- June 29, 2026: **Published "Ronaldo's 975 Career Goals" article** — comprehensive breakdown of every goal Cristiano Ronaldo has scored in his career, organized by club, competition, season, milestone, body part, and records held. Live at `/articles/ronaldo-900-career-goals-complete-breakdown`. 12 min read.
+- June 29, 2026: **Multi-league architecture planned** — created `MULTI-LEAGUE-PLAN.md` with complete plan to pivot from World Cup–only to a multi-league site (Premier League, La Liga, etc.) after the tournament ends. League-first routing structure decided. Nav will get a league selector. See the plan file for the full checklist.
+- June 27, 2026: **Added Teams pages and Full Bracket visual** — new `/teams` page shows all 48 World Cup teams as a grid of cards with crest, squad count, and venue. Each team has its own page at `/teams/{team-name}` with full squad roster (sorted by position: GK, DF, MF, FW), match results, and JSON-LD structured data. "Teams" link added to navbar between Stats and Stadiums. Knockout bracket on the standings page now has a "Full Bracket" tab showing all 6 knockout rounds (Round of 32 through Final) with a flex-based bracket layout. Team data is cached for 24 hours. Sitemap includes all team pages.
 - June 26, 2026: **Published a new Daily Recap** — "Mexico Go Perfect, Netherlands Top Group F — World Cup Day 15" covers 6 finished matches from June 25 (Czechia 0-3 Mexico, South Africa 1-0 South Korea, Ecuador 2-1 Germany, Curaçao 0-2 Ivory Coast, Tunisia 1-3 Netherlands, Japan 1-1 Sweden). 6 matches, 15 goals, best player Raúl Jiménez (Mexico). Live at `/articles/world-cup-2026-june-25-recap`. Emailed to subscribers.
 - June 26, 2026: **Added 4 more Stadium Guides** — Hard Rock Stadium (Miami, 64,767), Lumen Field (Seattle, 69,000), BMO Field (Toronto, 40,000), and Estadio BBVA (Monterrey, 53,500). Each with 8 curated fan spots. Seeded via `scripts/seed-stadiums-batch3.js`. Total stadiums on the site: 10 of 16. Updated llms.txt to list all 10.
 - June 26, 2026: **Fixed article navigation in Ship Studio** — replaced all `<Link>` with `ClientLink` (forces full page navigation) in article pages to prevent the "Rendering" hang in the preview.
@@ -107,11 +112,20 @@ The site is fully responsive and works great on phones:
 - June 19, 2026: Improved match detail layout with card-style design and consistent border radius
 - June 20, 2026: Removed team detail pages, extra time/penalty scores, and matchday display to simplify the site
 
+## Multi-League Future
+
+The site is currently World Cup–only. After the tournament ends, Floodlight will become a multi-league hub following the plan in `MULTI-LEAGUE-PLAN.md`:
+
+- **League-first routing:** URLs like `/{league}/standings`, `/{league}/teams`
+- **Nav league picker:** Dropdown to switch between Premier League, La Liga, etc.
+- **WC archive:** World Cup content preserved under `/worldcup-2026/`
+- **Built on football-data.org** — same API, just different competition IDs
+
 ## How to Customize
 - **To change colors:** Edit `app/globals.css` — the `:root` variables control the whole theme. `--background` (page), `--surface` (cards), `--foreground` (text), `--accent` (red), `--live` (green), and the red glow is a `radial-gradient` on `body`.
 - **To add a new page:** Create a folder in `app/` with a `page.tsx` file (e.g., `app/about/page.tsx`) — use the same dark classes (`bg-[var(--surface)]`, `text-stone-300`, etc.) and the `animate-fade-up` class for a smooth entrance.
 - **To swap API key:** Update `FOOTBALL_DATA_KEY` in `.env.local`
-- **To add new leagues:** Update `lib/constants.ts` with new competition IDs and seasons
+- **To add new leagues:** Follow the plan in `MULTI-LEAGUE-PLAN.md`
 
 ## Deployment
 - **Domain:** playfloodlight.com

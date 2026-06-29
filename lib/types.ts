@@ -63,6 +63,27 @@ export interface GroupData {
   standings: GroupStanding[];
 }
 
+export interface Player {
+  id: number;
+  name: string;
+  position: string;
+  dateOfBirth: string;
+  nationality: string;
+}
+
+export interface TeamDetail {
+  id: number;
+  name: string;
+  shortName: string;
+  tla: string;
+  crest: string;
+  address: string;
+  website: string;
+  founded: number;
+  venue: string | null;
+  squad: Player[];
+}
+
 export interface ScorerEntry {
   position: number;
   playerName: string;

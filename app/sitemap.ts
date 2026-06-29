@@ -1,5 +1,5 @@
-import { getFixtures } from "@/lib/api";
-import { matchSlug } from "@/lib/utils";
+import { getFixtures, getTeams } from "@/lib/api";
+import { matchSlug, teamNameToSlug } from "@/lib/utils";
 import { getDailyDigests } from "@/lib/daily-digest";
 import { getStadiums } from "@/lib/stadiums";
 import { articles } from "@/lib/articles";
@@ -13,6 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/standings`, lastModified: new Date(), changeFrequency: "hourly", priority: 0.8 },
     { url: `${baseUrl}/stats`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
     { url: `${baseUrl}/articles`, lastModified: new Date(), changeFrequency: "daily", priority: 0.7 },
+    { url: `${baseUrl}/teams`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/stadiums`, lastModified: new Date(), changeFrequency: "weekly", priority: 0.7 },
   ];
 
@@ -28,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let matchPages: MetadataRoute.Sitemap = [];
   let digestPages: MetadataRoute.Sitemap = [];
   let stadiumPages: MetadataRoute.Sitemap = [];
+  let teamPages: MetadataRoute.Sitemap = [];
 
   try {
     const fixtures = await getFixtures();
@@ -61,5 +63,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   } catch {}
 
-  return [...staticPages, ...guidePages, ...matchPages, ...digestPages, ...stadiumPages];
+  try {
+    const teams = await getTeams();
+    teamPages = teams.map((t) => ({
+      url: `${baseUrl}/teams/${teamNameToSlug(t.name)}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    }));
+  } catch {}
+
+  return [...staticPages, ...guidePages, ...matchPages, ...digestPages, ...stadiumPages, ...teamPages];
 }

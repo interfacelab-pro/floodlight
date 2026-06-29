@@ -21,7 +21,13 @@ export default async function StandingsPage() {
   ]);
 
   const knockoutMatches = fixtures.filter(
-    (m) => m.stage === "LAST_32" || m.stage === "LAST_16"
+    (m) =>
+      m.stage === "LAST_32" ||
+      m.stage === "LAST_16" ||
+      m.stage === "QUARTER_FINALS" ||
+      m.stage === "SEMI_FINALS" ||
+      m.stage === "THIRD_PLACE" ||
+      m.stage === "FINAL"
   );
 
   return (
