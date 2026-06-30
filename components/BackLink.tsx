@@ -14,7 +14,7 @@ export default function BackLink({
 }) {
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
-    window.location.href = href;
+    window.history.back();
   }
   return (
     <Link href={href} onClick={handleClick} className={className} aria-label="Back">
