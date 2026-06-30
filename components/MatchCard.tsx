@@ -160,12 +160,7 @@ export default function MatchCard({ match }: { match: Match }) {
               ref={scoreRef}
               className="order-2 sm:order-1 rounded-md bg-white/5 px-1.5 py-0.5 text-sm font-bold tabular-nums text-stone-100 sm:px-2 sm:py-1 sm:text-base"
             >
-              {match.homeScore}–{match.awayScore}
-            </span>
-          )}
-          {showPens && (
-            <span className="text-[9px] text-stone-500 sm:text-[10px]">
-              {match.penaltyScore!.home}–{match.penaltyScore!.away} pens
+              {match.homeScore}{showPens ? ` (${match.penaltyScore!.home})` : ""}–{match.awayScore}{showPens ? ` (${match.penaltyScore!.away})` : ""}
             </span>
           )}
         </div>

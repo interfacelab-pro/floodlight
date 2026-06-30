@@ -130,7 +130,7 @@ export default function KnockoutTable({
                   </div>
                   {hasScore && (
                     <span className="shrink-0 text-sm font-bold tabular-nums text-stone-100">
-                      {m.homeScore}
+                      {m.homeScore}{hasPens ? ` (${m.penaltyScore!.home})` : ""}
                     </span>
                   )}
                 </div>
@@ -149,16 +149,11 @@ export default function KnockoutTable({
                   </div>
                   {hasScore && (
                     <span className="shrink-0 text-sm font-bold tabular-nums text-stone-100">
-                      {m.awayScore}
+                      {m.awayScore}{hasPens ? ` (${m.penaltyScore!.away})` : ""}
                     </span>
                   )}
                 </div>
               </Link>
-              {hasPens && (
-                <div className="mt-1.5 text-right text-[10px] text-stone-500">
-                  {m.penaltyScore!.home}–{m.penaltyScore!.away} pens
-                </div>
-              )}
             </div>
           );
         })}
