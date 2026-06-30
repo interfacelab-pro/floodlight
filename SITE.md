@@ -10,7 +10,7 @@
 
 ## Pages
 - **Fixtures** (`/`) — All World Cup 2026 matches, grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Server-rendered with data (search engines see the matches), then polls for live updates in the browser. Shows date, team crests, group letter, score, and LIVE/HT/FT status.
-- **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts. Includes a "Full Bracket" tab showing all knockout rounds in a bracket-style visual.
+- **Standings** (`/standings`) — All 12 World Cup group tables (A–L) in a 2-column grid. Top 2 advance automatically, plus 8 best third-placed teams. Each table shows team crests and P/W/D/L/GD/Pts. Includes Round of 32 matchups and Best Third-Placed ranking.
 - **Stats** (`/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
 - **Teams** (`/teams`) — Browse all 48 World Cup teams. List page shows cards with team crest, name, squad count, founded year, and venue. Each team has a detail page at `/teams/{team-name}` with their full squad roster (sorted by position), list of matches with results, and JSON-LD SportsTeam structured data.
 - **Articles** (`/articles`) — Blog posts with a filter bar (All / Daily Recaps / Guides & Analysis). Daily Digests are matchday recaps stored in Supabase with stats (matches played, goals, best player, attendance). Evergreen guides (format explainers, predictions, etc.) are static. Each article has its own page at `/articles/[slug]` with SEO metadata.

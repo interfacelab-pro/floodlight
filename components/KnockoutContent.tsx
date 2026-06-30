@@ -4,7 +4,6 @@ import { useState } from "react";
 import StandingsContent from "./StandingsContent";
 import KnockoutTable from "./KnockoutTable";
 import ThirdPlaceTable from "./ThirdPlaceTable";
-import KnockoutBracket from "./KnockoutBracket";
 import type { Match } from "@/lib/types";
 import type { GroupStanding } from "@/lib/types";
 
@@ -20,13 +19,12 @@ export default function KnockoutContent({
   groups: GroupData[];
   knockoutMatches: Match[];
 }) {
-  const [tab, setTab] = useState<"groups" | "third" | "round32" | "bracket">("groups");
+  const [tab, setTab] = useState<"groups" | "third" | "round32">("groups");
 
   const tabs = [
     { key: "groups" as const, label: "Group Standings" },
     { key: "third" as const, label: "Best Third-Placed" },
     { key: "round32" as const, label: "Round of 32" },
-    { key: "bracket" as const, label: "Full Bracket" },
   ];
 
   return (
@@ -51,10 +49,8 @@ export default function KnockoutContent({
         <StandingsContent groups={groups} />
       ) : tab === "third" ? (
         <ThirdPlaceTable groups={groups} />
-      ) : tab === "round32" ? (
-        <KnockoutTable matches={knockoutMatches} stage="LAST_32" />
       ) : (
-        <KnockoutBracket matches={knockoutMatches} />
+        <KnockoutTable matches={knockoutMatches} stage="LAST_32" />
       )}
     </>
   );
