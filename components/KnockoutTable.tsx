@@ -95,9 +95,7 @@ export default function KnockoutTable({
                     LIVE
                   </span>
                 ) : isFinished ? (
-                  <span className="font-medium uppercase tracking-wide text-stone-400">
-                    {hasPens ? "FT" : "Full Time"}
-                  </span>
+                  <span className="font-medium uppercase tracking-wide text-stone-400">FT</span>
                 ) : (
                   <span className="font-medium uppercase tracking-wide text-stone-400">
                     {localDate(m, mounted)}
