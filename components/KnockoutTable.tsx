@@ -1,7 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
-import Link from "next/link";
+import { useSyncExternalStore, type MouseEvent } from "react";
 import type { Match } from "@/lib/types";
 import { matchSlug } from "@/lib/utils";
 
@@ -107,12 +106,20 @@ export default function KnockoutTable({
               </div>
 
               {/* Teams */}
-              <Link
-                href={`/worldcup/${matchSlug(m)}`}
-                onClick={(e) => {
-                  if (isTBD) e.preventDefault();
+              <div
+                role="link"
+                tabIndex={0}
+                onClick={(e: MouseEvent) => {
+                  if (isTBD) return;
+                  e.preventDefault();
+                  window.location.href = `/worldcup/${matchSlug(m)}`;
                 }}
-                className="block"
+                onKeyDown={(e: React.KeyboardEvent) => {
+                  if (e.key === "Enter" && !isTBD) {
+                    window.location.href = `/worldcup/${matchSlug(m)}`;
+                  }
+                }}
+                className="block cursor-pointer"
               >
                 {/* Home team */}
                 <div className="flex items-center justify-between gap-2">
@@ -151,7 +158,7 @@ export default function KnockoutTable({
                     </span>
                   )}
                 </div>
-              </Link>
+              </div>
             </div>
           );
         })}
