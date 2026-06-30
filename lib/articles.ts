@@ -998,6 +998,115 @@ The islands of Cape Verde are tiny on a world map. But on the football map, they
     category: "Guides",
     readTime: "8 min",
   },
+  {
+    slug: "morocco-world-cup-2026-campaign-and-history",
+    title: "Morocco at the World Cup 2026: Unbeaten, Fearless, and Building on History",
+    description: "Morocco's remarkable 2026 World Cup campaign so far — unbeaten through the group stage and Round of 32, their historic 2022 semi-final run, key players, and how far they can go.",
+    content: `Morocco are unbeaten at the 2026 World Cup. Four matches played. Three wins. One draw against Brazil. A 4-3 victory over the Netherlands in the Round of 32. And now a Round of 16 clash with Canada awaits.
+
+This is not luck. This is a football nation on the rise, building on the most historic run by any African team in World Cup history. Here is everything you need to know about Morocco at the 2026 World Cup.
+
+## The 2026 Campaign So Far
+
+Morocco were drawn into Group C alongside Brazil, Scotland, and Haiti. A tough group, with the tournament favourites Brazil as the clear top seed.
+
+### Brazil 1-1 Morocco (Group Stage)
+
+Matchday one, and Morocco announced themselves immediately. Brazil took the lead, but Morocco responded and held the tournament favourites to a 1-1 draw. It was a statement result — not just that Morocco could compete, but that they could dictate stretches of play against the best team in the world.
+
+The draw gave Morocco a point and, more importantly, belief. They had gone toe-to-toe with Brazil and walked away level.
+
+### Scotland 0-1 Morocco (Group Stage)
+
+Matchday two was about turning one point into three. Scotland, needing a result to keep their tournament alive, pushed hard but could not break Morocco down. Morocco scored the only goal of the game before half-time and held on for a composed, professional 1-0 win.
+
+Four points from two matches, with Brazil yet to play Scotland. Morocco were in control of their own destiny.
+
+### Morocco 4-2 Haiti (Group Stage)
+
+The group stage finale was a six-goal thriller. Haiti needed a win to have any chance of advancing and came out fighting. It was 2-2 at half-time — a chaotic, open game that could have gone either way.
+
+Morocco found another gear in the second half. Two goals after the break sealed a 4-2 win and confirmed their place in the knockout stage. Seven points from three matches, level with Brazil at the top of Group C. Only goal difference separated them — Brazil top, Morocco second.
+
+### Netherlands 3-4 Morocco (Round of 32)
+
+The knockout stage brought the Netherlands — Group F winners, unbeaten in the group stage, and one of the most dangerous sides in Europe.
+
+Goalless at half-time. Then the goals came. Morocco scored four past the Dutch — including the winner — to advance with a stunning 4-3 victory. Ismael Saibari, Morocco's top scorer in the tournament with three goals, was at the heart of the attack.
+
+The win sent a message to the rest of the tournament: Morocco are not just here to make up the numbers. They are here to compete with anyone.
+
+## Total Stats
+
+| Stat | Value |
+|------|-------|
+| Played | 4 |
+| Won | 3 |
+| Drawn | 1 |
+| Lost | 0 |
+| Goals For | 10 |
+| Goals Against | 6 |
+| Group Finish | 2nd (Group C) |
+| Best Result | Round of 16 (still in tournament) |
+
+## The 2022 World Cup — The Run That Changed Everything
+
+Morocco's 2022 World Cup campaign was the greatest by any African or Arab nation in the tournament's history. They became the first African team ever to reach the semi-finals.
+
+The run was built on defence. They conceded only one goal in five matches before the semi-final — an own goal against Canada in the group stage.
+
+Along the way, they beat Belgium (the world's second-ranked team at the time), Spain on penalties (after controlling the match), and Portugal (keeping Cristiano Ronaldo quiet). Only France, the eventual runners-up, could beat them — a 2-0 defeat in the semi-final.
+
+That run changed how the world sees Moroccan football. It also changed how Morocco sees itself. Before 2022, reaching the Round of 16 was the ceiling. After 2022, the semi-finals became the expectation.
+
+## Key Players
+
+### Ismael Saibari (Forward)
+
+Saibari is Morocco's top scorer at the 2026 World Cup with three goals so far. He has been the focal point of Morocco's attack, scoring crucial goals in the group stage and the Round of 32. His movement, finishing, and ability to appear in the right place at the right time have made him indispensable.
+
+### Achraf Hakimi (Right-back)
+
+One of the best right-backs in the world. Hakimi's pace, technical ability, and overlapping runs make him Morocco's primary attacking outlet from defence. He was a key figure in the 2022 run and remains central to everything Morocco do in 2026.
+
+### Hakim Ziyech (Winger)
+
+The creative heartbeat of the team. Ziyech's vision, passing range, and set-piece delivery give Morocco a dimension that few teams can match. He was outstanding in the 4-2 win over Haiti, pulling the strings as Morocco's attack overwhelmed the Haitian defence.
+
+### Sofyan Amrabat (Midfielder)
+
+The defensive midfielder who was one of the stars of the 2022 World Cup. Amrabat breaks up play, reads danger before it develops, and allows Morocco's more creative players to push forward. His presence in the midfield is the reason Morocco can play with such attacking freedom.
+
+### Yassine Bounou (Goalkeeper)
+
+"Bono" was the hero of the 2022 penalty shootout against Spain. Still Morocco's first-choice keeper, his experience and composure give the entire defence confidence. A goalkeeper who can win you a match on his own.
+
+## Morocco's Football Culture
+
+Football is not just the most popular sport in Morocco — it is woven into the fabric of daily life. In cafes across Casablanca, Rabat, Marrakech, and Tangier, every match is a communal event. Streets empty when the national team plays. The sound of car horns celebrates every goal.
+
+Moroccan football has deep roots. The country has produced world-class players for generations, from Larbi Ben Barek (the "Black Pearl") in the 1950s to the golden generation of the 2020s that reached the World Cup semi-finals.
+
+The domestic league, Botola Pro, is one of the most competitive in Africa. Clubs like Wydad Casablanca, Raja Casablanca, and FAR Rabat have passionate fanbases and a history of producing talent. The Mohamed V Stadium in Casablanca, when full, is one of the most intimidating venues in world football.
+
+What sets Morocco apart is the connection between the national team and the diaspora. Moroccan players born and raised in the Netherlands, France, Belgium, Spain, and Italy have chosen to represent the country of their parents and grandparents. Players like Hakim Ziyech (born in the Netherlands), Noussair Mazraoui (Netherlands), and Sofyan Amrabat (Netherlands) are products of European academies who brought their technical education back to Morocco. This blend of European tactical discipline and Moroccan passion is the secret to the team's success.
+
+## The Road Ahead
+
+Morocco face Canada in the Round of 16 on July 4. Canada, one of the co-hosts, reached the knockout stage by finishing second in Group B and beat South Africa 1-0 in the Round of 32.
+
+If Morocco beat Canada, they would face the winner of the Argentina vs Cape Verde match in the quarter-finals — a potential rematch with one of the tournament favourites. The bracket is opening up, and Morocco's path to another semi-final run is real.
+
+The 2026 team is different from the 2022 team. They are more experienced, more confident, and more attacking. In 2022, they conceded one goal in five matches. In 2026, they have scored 10 goals in four matches. The defensive solidity remains, but the attacking ambition has grown.
+
+Can they go all the way? The semi-final is within reach. Beyond that, in a single-elimination tournament, anything can happen. Morocco have already shown they can beat anyone.
+
+One thing is certain: the Atlas Lions are not satisfied with merely being here. They came to make history again.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-06-30",
+    category: "Guides",
+    readTime: "8 min",
+  },
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
