@@ -1028,11 +1028,11 @@ The group stage finale was a six-goal thriller. Haiti needed a win to have any c
 
 Morocco found another gear in the second half. Two goals after the break sealed a 4-2 win and confirmed their place in the knockout stage. Seven points from three matches, level with Brazil at the top of Group C. Only goal difference separated them — Brazil top, Morocco second.
 
-### Netherlands 0-0 Morocco (aet, 3-4 pens) — Round of 32
+### Netherlands 1-1 Morocco (aet, 3-4 pens) — Round of 32
 
 The knockout stage brought the Netherlands — Group F winners, unbeaten in the group stage, and one of the most dangerous sides in Europe.
 
-Goalless at half-time. Goalless after 90 minutes. Goalless after 120 minutes. Morocco's defence, led by Sofyan Amrabat and Yassine Bounou, refused to break against a Dutch attack that had scored freely in the group stage.
+Neither side could find the breakthrough in the first half. Both teams scored in the second, sending the match to extra time at 1-1. Extra time could not separate them either. Morocco's defence, led by Sofyan Amrabat and Yassine Bounou, held firm against a Dutch attack that had scored freely in the group stage.
 
 Penalties would decide it. Morocco held their nerve, scoring four of their spot kicks to win the shootout 4-3 and advance to the Round of 16. Ismael Saibari, Morocco's top scorer in the tournament with three goals, was among the scorers from the spot.
 
@@ -1046,8 +1046,8 @@ The win sent a message to the rest of the tournament: Morocco are not just here 
 | Won | 3 |
 | Drawn | 1 |
 | Lost | 0 |
-| Goals For | 6 |
-| Goals Against | 3 |
+| Goals For | 7 |
+| Goals Against | 4 |
 | Group Finish | 2nd (Group C) |
 | Best Result | Round of 16 (still in tournament) |
 
