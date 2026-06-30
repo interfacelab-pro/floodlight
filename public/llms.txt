@@ -28,6 +28,8 @@
 
 - [**World Cup 2026 Daily Recap — June 28**](https://playfloodlight.com/articles/world-cup-2026-june-28-recap) — Argentina finish group stage perfect, Algeria vs Austria 3-3 thriller, Canada win first knockout match. Published June 29, 2026.
 
+- [**World Cup 2026 Daily Recap — June 29**](https://playfloodlight.com/articles/world-cup-2026-june-29-recap) — Paraguay beat Germany on penalties after 1-1 draw in the biggest upset of the tournament; Brazil come from behind to beat Japan 2-1. Published June 29, 2026.
+
 ## Data Source
 
 - Primary API: football-data.org (v4)
