@@ -72,8 +72,13 @@ interface FDScoreDetail {
 }
 
 interface FDScore {
+  winner: string | null;
+  duration: string;
   fullTime: FDScoreDetail;
   halfTime: FDScoreDetail | null;
+  regularTime: FDScoreDetail | null;
+  extraTime: FDScoreDetail | null;
+  penalties: FDScoreDetail | null;
 }
 
 interface FDReferee {
@@ -164,6 +169,9 @@ function mapMatch(m: FDMatch): Match {
   const halfTimeScore: ScoreDetail | null = m.score?.halfTime
     ? { home: m.score.halfTime.home, away: m.score.halfTime.away }
     : null;
+  const penaltyScore: ScoreDetail | null = m.score?.penalties
+    ? { home: m.score.penalties.home, away: m.score.penalties.away }
+    : null;
   const referees: Referee[] = (m.referees ?? []).map((r) => ({
     id: r.id,
     name: r.name,
@@ -180,6 +188,15 @@ function mapMatch(m: FDMatch): Match {
       scorer: g.scorer.name,
       assist: g.assist?.name ?? null,
     }));
+  // Use regularTime for 90-min score, add extraTime for 120-min score
+  const rt = m.score?.regularTime;
+  const et = m.score?.extraTime;
+  let homeScore = rt?.home ?? m.score?.fullTime?.home ?? null;
+  let awayScore = rt?.away ?? m.score?.fullTime?.away ?? null;
+  if (rt && et && et.home != null && et.away != null && rt.home != null && rt.away != null) {
+    homeScore = rt.home + et.home;
+    awayScore = rt.away + et.away;
+  }
   return {
     id: m.id,
     date: m.utcDate?.split("T")[0] ?? "",
@@ -190,9 +207,10 @@ function mapMatch(m: FDMatch): Match {
     minute: m.minute ?? null,
     homeTeam: { id: m.homeTeam.id, name: m.homeTeam.name || "TBD", crest: m.homeTeam.crest },
     awayTeam: { id: m.awayTeam.id, name: m.awayTeam.name || "TBD", crest: m.awayTeam.crest },
-    homeScore: m.score?.fullTime?.home ?? null,
-    awayScore: m.score?.fullTime?.away ?? null,
+    homeScore,
+    awayScore,
     halfTimeScore,
+    penaltyScore,
     group: (m.group ?? "").replace(/^GROUP[ _]?/i, ""),
     stage: m.stage ?? "",
     venue: m.venue ?? null,

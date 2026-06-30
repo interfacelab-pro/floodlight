@@ -38,6 +38,7 @@ export interface Match {
   homeScore: number | null;
   awayScore: number | null;
   halfTimeScore: ScoreDetail | null;
+  penaltyScore: ScoreDetail | null;
   group: string;
   stage: string;
   venue: string | null;

@@ -89,6 +89,8 @@ export default function MatchCard({ match }: { match: Match }) {
   const s = statusLabel(match, mounted);
   const hasScore = match.homeScore !== null && match.awayScore !== null;
   const isLive = match.status === "live";
+  const hasPenalties = match.penaltyScore?.home !== null && match.penaltyScore?.home !== undefined;
+  const showPens = hasPenalties && match.status === "finished";
 
   const scoreRef = useRef<HTMLSpanElement>(null);
   const prevScore = useRef(`${match.homeScore}-${match.awayScore}`);
@@ -150,7 +152,7 @@ export default function MatchCard({ match }: { match: Match }) {
         <div className="flex items-center gap-1.5 sm:gap-3">
           {(!isLive || s.text === "HT") && (
             <span className={`flex items-center gap-1.5 text-[10px] sm:text-xs sm:order-2 ${s.className}`}>
-              {s.text}
+              {showPens ? "FT" : s.text}
             </span>
           )}
           {hasScore && (
@@ -159,6 +161,11 @@ export default function MatchCard({ match }: { match: Match }) {
               className="order-2 sm:order-1 rounded-md bg-white/5 px-1.5 py-0.5 text-sm font-bold tabular-nums text-stone-100 sm:px-2 sm:py-1 sm:text-base"
             >
               {match.homeScore}–{match.awayScore}
+            </span>
+          )}
+          {showPens && (
+            <span className="text-[9px] text-stone-500 sm:text-[10px]">
+              {match.penaltyScore!.home}–{match.penaltyScore!.away} pens
             </span>
           )}
         </div>

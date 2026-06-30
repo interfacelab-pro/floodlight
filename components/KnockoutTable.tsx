@@ -71,6 +71,7 @@ export default function KnockoutTable({
           const hasScore = m.homeScore !== null && m.awayScore !== null;
           const isFinished = m.status === "finished";
           const isLive = m.status === "live";
+          const hasPens = m.penaltyScore?.home !== null && m.penaltyScore?.home !== undefined;
 
           return (
             <div
@@ -94,7 +95,9 @@ export default function KnockoutTable({
                     LIVE
                   </span>
                 ) : isFinished ? (
-                  <span className="font-medium uppercase tracking-wide text-stone-400">Full Time</span>
+                  <span className="font-medium uppercase tracking-wide text-stone-400">
+                    {hasPens ? "FT" : "Full Time"}
+                  </span>
                 ) : (
                   <span className="font-medium uppercase tracking-wide text-stone-400">
                     {localDate(m, mounted)}
@@ -151,6 +154,11 @@ export default function KnockoutTable({
                   )}
                 </div>
               </Link>
+              {hasPens && (
+                <div className="mt-1.5 text-right text-[10px] text-stone-500">
+                  {m.penaltyScore!.home}–{m.penaltyScore!.away} pens
+                </div>
+              )}
             </div>
           );
         })}
