@@ -1002,7 +1002,7 @@ The islands of Cape Verde are tiny on a world map. But on the football map, they
     slug: "morocco-world-cup-2026-campaign-and-history",
     title: "Morocco at the World Cup 2026: Unbeaten, Fearless, and Building on History",
     description: "Morocco's remarkable 2026 World Cup campaign so far — unbeaten through the group stage and Round of 32, their historic 2022 semi-final run, key players, and how far they can go.",
-    content: `Morocco are unbeaten at the 2026 World Cup. Four matches played. Three wins. One draw against Brazil. A 4-3 victory over the Netherlands in the Round of 32. And now a Round of 16 clash with Canada awaits.
+    content: `Morocco are unbeaten at the 2026 World Cup. Four matches played. Three wins. One draw against Brazil. A penalty shootout victory over the Netherlands in the Round of 32. And now a Round of 16 clash with Canada awaits.
 
 This is not luck. This is a football nation on the rise, building on the most historic run by any African team in World Cup history. Here is everything you need to know about Morocco at the 2026 World Cup.
 
@@ -1028,11 +1028,13 @@ The group stage finale was a six-goal thriller. Haiti needed a win to have any c
 
 Morocco found another gear in the second half. Two goals after the break sealed a 4-2 win and confirmed their place in the knockout stage. Seven points from three matches, level with Brazil at the top of Group C. Only goal difference separated them — Brazil top, Morocco second.
 
-### Netherlands 3-4 Morocco (Round of 32)
+### Netherlands 0-0 Morocco (aet, 3-4 pens) — Round of 32
 
 The knockout stage brought the Netherlands — Group F winners, unbeaten in the group stage, and one of the most dangerous sides in Europe.
 
-Goalless at half-time. Then the goals came. Morocco scored four past the Dutch — including the winner — to advance with a stunning 4-3 victory. Ismael Saibari, Morocco's top scorer in the tournament with three goals, was at the heart of the attack.
+Goalless at half-time. Goalless after 90 minutes. Goalless after 120 minutes. Morocco's defence, led by Sofyan Amrabat and Yassine Bounou, refused to break against a Dutch attack that had scored freely in the group stage.
+
+Penalties would decide it. Morocco held their nerve, scoring four of their spot kicks to win the shootout 4-3 and advance to the Round of 16. Ismael Saibari, Morocco's top scorer in the tournament with three goals, was among the scorers from the spot.
 
 The win sent a message to the rest of the tournament: Morocco are not just here to make up the numbers. They are here to compete with anyone.
 
@@ -1044,8 +1046,8 @@ The win sent a message to the rest of the tournament: Morocco are not just here 
 | Won | 3 |
 | Drawn | 1 |
 | Lost | 0 |
-| Goals For | 10 |
-| Goals Against | 6 |
+| Goals For | 6 |
+| Goals Against | 3 |
 | Group Finish | 2nd (Group C) |
 | Best Result | Round of 16 (still in tournament) |
 
