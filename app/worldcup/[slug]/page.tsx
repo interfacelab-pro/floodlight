@@ -195,6 +195,11 @@ export default async function MatchPage({
                     HT {match.halfTimeScore?.home} &ndash; {match.halfTimeScore?.away}
                   </div>
                 )}
+                {match.penaltyScore?.home != null && (
+                  <div className="text-[10px] text-stone-500 tabular-nums sm:text-xs">
+                    Pens {match.penaltyScore.home} &ndash; {match.penaltyScore.away}
+                  </div>
+                )}
                 <div>
                   {match.status === "live" ? (
                     <LiveBadge match={match} />
