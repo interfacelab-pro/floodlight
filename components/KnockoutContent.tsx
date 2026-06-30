@@ -12,6 +12,13 @@ interface GroupData {
   standings: GroupStanding[];
 }
 
+const tabs = [
+  { key: "groups" as const, label: "Group Standings" },
+  { key: "third" as const, label: "Best Third-Placed" },
+  { key: "round32" as const, label: "Round of 32" },
+  { key: "round16" as const, label: "Round of 16" },
+];
+
 export default function KnockoutContent({
   groups,
   knockoutMatches,
@@ -19,17 +26,12 @@ export default function KnockoutContent({
   groups: GroupData[];
   knockoutMatches: Match[];
 }) {
-  const [tab, setTab] = useState<"groups" | "third" | "round32">("groups");
-
-  const tabs = [
-    { key: "groups" as const, label: "Group Standings" },
-    { key: "third" as const, label: "Best Third-Placed" },
-    { key: "round32" as const, label: "Round of 32" },
-  ];
+  const [tab, setTab] = useState<"groups" | "third" | "round32" | "round16">("round32");
 
   return (
     <>
-      <div className="mb-6 flex flex-wrap gap-2 animate-fade-up">
+      {/* Desktop tabs */}
+      <div className="mb-6 hidden flex-wrap gap-2 animate-fade-up sm:flex">
         {tabs.map((t) => (
           <button
             key={t.key}
@@ -45,12 +47,34 @@ export default function KnockoutContent({
         ))}
       </div>
 
+      {/* Mobile dropdown */}
+      <div className="mb-6 sm:hidden animate-fade-up">
+        <select
+          value={tab}
+          onChange={(e) => setTab(e.target.value as typeof tab)}
+          className="w-full cursor-pointer rounded-lg border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 text-sm font-semibold text-stone-200 outline-none appearance-none"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23999999' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E")`,
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "right 12px center",
+          }}
+        >
+          {tabs.map((t) => (
+            <option key={t.key} value={t.key} className="bg-[var(--surface)] text-stone-200">
+              {t.label}
+            </option>
+          ))}
+        </select>
+      </div>
+
       {tab === "groups" ? (
         <StandingsContent groups={groups} />
       ) : tab === "third" ? (
         <ThirdPlaceTable groups={groups} />
-      ) : (
+      ) : tab === "round32" ? (
         <KnockoutTable matches={knockoutMatches} stage="LAST_32" />
+      ) : (
+        <KnockoutTable matches={knockoutMatches} stage="LAST_16" />
       )}
     </>
   );
