@@ -30,6 +30,8 @@
 
 - [**World Cup 2026 Daily Recap — June 29**](https://playfloodlight.com/articles/world-cup-2026-june-29-recap) — Paraguay beat Germany on penalties after 1-1 draw in the biggest upset of the tournament; Brazil come from behind to beat Japan 2-1. Published June 29, 2026.
 
+- [**Morocco at the World Cup 2026**](https://playfloodlight.com/articles/morocco-world-cup-2026-campaign-and-history) — Morocco's unbeaten campaign so far: draw vs Brazil, wins over Scotland and Haiti, penalty shootout victory over Netherlands in the Round of 32, 2022 semi-final legacy, key players, and football culture. Published June 30, 2026.
+
 ## Data Source
 
 - Primary API: football-data.org (v4)
