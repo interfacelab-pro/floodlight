@@ -1109,6 +1109,56 @@ One thing is certain: the Atlas Lions are not satisfied with merely being here. 
     category: "Guides",
     readTime: "8 min",
   },
+  {
+    slug: "ronaldo-vs-modric-one-last-dance",
+    title: "Ronaldo vs Modri\u0107: Two Legends, One Last Dance",
+    description: "Portugal\u2019s 2-1 Round of 32 win over Croatia was more than a match result. It was the final World Cup meeting between two titans \u2014 Cristiano Ronaldo and Luka Modri\u0107 \u2014 who defined an era.",
+    content: `Cristiano Ronaldo and Luka Modri\u0107 stood at the centre circle of BMO Field in Toronto as the final whistle confirmed Portugal\u2019s 2-1 victory. Ronaldo walked straight to Modri\u0107 before celebrating with his own teammates. They embraced for several seconds. No grand gestures, no jersey swaps for the cameras \u2014 just two men who had shared a dressing room for six years at Real Madrid, now sharing one last moment on football's biggest stage.
+
+The embrace became the defining image of the Round of 32. It spread across social media within minutes, not because it was staged, but because it was earned across 20 years at the highest level: five Ballon d'Ors between them, four Champions League titles won together, and hundreds of moments that defined modern football.
+
+## The Match: Portugal 2-1 Croatia
+
+Croatia struck first. Ivan Peri\u0161i\u0107, the veteran winger who has delivered in big moments for over a decade, scored from a well-worked set piece in the first half. Croatia's movement in the box created space on the near post, and Peri\u0161i\u0107 attacked the ball with the precision of a man who has done it dozens of times before.
+
+Portugal responded after half-time. The equaliser came from the penalty spot after a VAR review. Ronaldo stepped up \u2014 composed, deliberate, his trademark stutter-step run \u2014 and placed the ball into the bottom corner. It was his first ever World Cup knockout goal, a statistical gap that had followed him across six tournaments. At 41 years old, he also became the oldest player to score in a World Cup knockout match.
+
+Gon\u00e7alo Ramos made it 2-1. The same striker who announced himself with a hat-trick against Switzerland in 2022 found space behind Croatia's defensive line and finished low across the goalkeeper. Croatia pushed for an equaliser and thought they had found it, but VAR ruled it out for offside by a margin measured in centimetres. Modri\u0107 stood with his hands on his knees, head down. That image \u2014 the captain at the end of the road \u2014 became the second defining photograph of the night.
+
+## Modri\u0107's Final Bow
+
+Modri\u0107 played the full 90 minutes at age 40. His passing accuracy sat above 88 percent. He covered more ground than any other Croatian outfielder. The performance was not a sentimental farewell tour \u2014 he competed.
+
+His international career ends with 175 caps for Croatia, 25 goals, a 2018 World Cup final appearance, a 2022 third-place finish, and the Golden Ball as the best player of the 2018 tournament. No midfielder in the modern era has controlled major tournaments the way Modri\u0107 did in Russia. That achievement stands independent of any result in Toronto.
+
+Croatia's golden generation \u2014 Modri\u0107, Peri\u0161i\u0107, Kova\u010di\u0107, Lovren, Brozovi\u0107 \u2014 now closes its chapter. A nation of 4 million people reached a World Cup final and finished third. That run, driven largely by one man's brilliance, will be studied for decades.
+
+## Ronaldo's Knockout Ghost, Laid to Rest
+
+Before this match, Ronaldo had scored in World Cup group stages across multiple tournaments but never in a knockout round. That fact had become a recurring talking point, amplified every time Portugal exited early. The penalty in Toronto did not just help Portugal advance \u2014 it erased a footnote that had followed one of the most scrutinised careers in sport.
+
+At 41, Ronaldo is not the explosive winger who terrorised defences at Manchester United and Real Madrid. He is something different now: a smarter, more positional player who picks his moments. His deeper positioning in the second half drew Croatian markers out of position, creating the space for Ramos to exploit. The goal itself was a product of experience, not athleticism. That is the evolution of a legend who refuses to stop adapting.
+
+## What Comes Next
+
+The win set up a Round of 16 clash against Spain \u2014 an Iberian derby with enormous stakes. Portugal entered that fixture as genuine contenders, with Ronaldo, Ramos, Bruno Fernandes, and Bernardo Silva all operating at a high level.
+
+For Croatia, the elimination marks the end of an era. The Croatian Football Federation faces the task of rebuilding around a younger core \u2014 Jo\u0161ko Gvardiol and Martin Baturina represent the next wave. The 2018 generation, the team that overachieved so consistently it stopped feeling like overachievement, has played its last World Cup together.
+
+## The Embrace
+
+The image that will last longest from this match is not a goal or a save. It is Ronaldo and Modri\u0107 at the centre circle after full-time. Two captains. Two legends. One career continuing, one ending.
+
+Ronaldo later said: \u201cLuka is one of the greatest I have ever played with and against. I have the deepest respect for everything he has done for football.\u201d
+
+Modri\u0107 said: \u201cI gave everything for this shirt and for this country. I have no regrets. We fought until the end.\u201d
+
+That mutual respect, forged over six seasons as Real Madrid teammates and tested across two decades of competition, was the real story of the night. The scoreline mattered, but the moment mattered more.`,
+    author: "Floodlight Team",
+    publishedAt: "2026-07-03",
+    category: "Match Reports",
+    readTime: "6 min",
+  },
 ];
 
 export function getArticleBySlug(slug: string): Article | undefined {
