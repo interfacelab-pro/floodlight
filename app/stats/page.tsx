@@ -6,6 +6,7 @@ export const revalidate = 600;
 export const metadata: Metadata = {
   title: "Top Scorers — Floodlight",
   description: "Live FIFA World Cup 2026 top scorers leaderboard. Tracking the Golden Boot race with goals, assists, and matches played.",
+  alternates: { canonical: "https://playfloodlight.com/stats" },
   openGraph: {
     title: "Top Scorers — Floodlight",
     description: "Live FIFA World Cup 2026 top scorers leaderboard. Tracking the Golden Boot race with goals, assists, and matches played.",

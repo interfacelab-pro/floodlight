@@ -1,7 +1,14 @@
+import type { Metadata } from "next";
 import { articles, type Article } from "@/lib/articles";
 import { getDailyDigests } from "@/lib/daily-digest";
 import NewsletterSignup from "@/components/NewsletterSignup";
 import ClientLink from "@/components/ClientLink";
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    alternates: { canonical: "https://playfloodlight.com/articles" },
+  };
+}
 
 // Convert digest date like "June 23–24, 2026" or "June 25, 2026" to sortable Date.
 // Uses the last date in a range so multi-day recaps sort by their end date.

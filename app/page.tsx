@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import { getFixtures } from "@/lib/api";
 import LiveFixtures from "@/components/LiveFixtures";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 export const revalidate = 30;
+
+const BASE_URL = "https://playfloodlight.com";
+
+export const metadata: Metadata = {
+  alternates: { canonical: BASE_URL },
+};
 
 export default async function Home() {
   const fixtures = await getFixtures();

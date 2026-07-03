@@ -8,6 +8,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Teams — Floodlight",
   description: "Browse all 48 teams competing in the FIFA World Cup 2026. View squad rosters, player details, and match schedules for every nation.",
+  alternates: { canonical: "https://playfloodlight.com/teams" },
   openGraph: {
     title: "Teams — Floodlight",
     description: "Browse all 48 teams competing in the FIFA World Cup 2026.",

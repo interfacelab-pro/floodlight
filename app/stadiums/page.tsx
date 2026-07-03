@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Stadium Guides — Floodlight",
   description:
     "Your complete fan guide to every World Cup 2026 stadium. Find the best bars, fan zones, restaurants, and transport tips before and after the match.",
+  alternates: { canonical: "https://playfloodlight.com/stadiums" },
 };
 
 export const revalidate = 3600;

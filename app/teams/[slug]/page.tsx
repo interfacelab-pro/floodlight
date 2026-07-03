@@ -17,6 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${match.name} — Floodlight`,
     description: `Full squad roster, player details, and match schedule for ${match.name} at the FIFA World Cup 2026.`,
+    alternates: { canonical: `https://playfloodlight.com/teams/${slug}` },
     openGraph: {
       title: `${match.name} — Floodlight`,
       description: `Full squad roster, player details, and match schedule for ${match.name} at the FIFA World Cup 2026.`,

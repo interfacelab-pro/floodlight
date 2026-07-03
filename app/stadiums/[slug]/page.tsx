@@ -42,6 +42,7 @@ export async function generateMetadata({
   return {
     title: `${stadium.name} Fan Guide — Floodlight`,
     description: `${stadium.description.slice(0, 155)}`,
+    alternates: { canonical: `https://playfloodlight.com/stadiums/${slug}` },
     openGraph: {
       title: `${stadium.name} Fan Guide — Floodlight`,
       description: `${stadium.description.slice(0, 155)}`,

@@ -62,6 +62,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    alternates: { canonical: `https://playfloodlight.com/worldcup/${slug}` },
     openGraph: {
       title,
       description,

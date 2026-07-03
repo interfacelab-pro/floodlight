@@ -7,6 +7,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "Standings & Knockout — Floodlight",
   description: "Live FIFA World Cup 2026 group standings and Round of 32 knockout bracket. All 12 groups A–L with points, goal difference, and qualification zones.",
+  alternates: { canonical: "https://playfloodlight.com/standings" },
   openGraph: {
     title: "Standings & Knockout — Floodlight",
     description: "Live FIFA World Cup 2026 group standings and Round of 32 knockout bracket.",
