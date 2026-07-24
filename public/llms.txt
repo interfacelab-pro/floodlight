@@ -1,6 +1,6 @@
-# Floodlight — FIFA World Cup 2026 Live Scores
+# Floodlight — Live Football Scores, Standings & Stats
 
-> Live scores, fixtures, and group standings for the FIFA World Cup 2026.
+> Live scores, fixtures, standings, and top scorers across top club football leagues.
 
 ## Site URL
 
@@ -8,41 +8,68 @@
 
 ## Pages
 
-- [**Homepage (Fixtures)**](https://playfloodlight.com/) — All World Cup 2026 matches grouped into Live Now, Today's Matches, Full Time, Upcoming, and Recent Results. Auto-refreshes every 60 seconds. Shows team crests, scores, and match status.
+### Main Pages
 
-- [**Standings & Knockout**](https://playfloodlight.com/standings) — All 12 group tables (A–L) with team crests, a Best Third-Placed ranking (top 8 qualify), and a Round of 32 knockout bracket showing confirmed matchups with TBD placeholders. Tabs switch between views.
+- [**Matches**](https://playfloodlight.com/) — All matches from active leagues grouped into Live Now, Upcoming, and Recent Results. Each card shows the league name, team crests, score, and match status. Load More paging with 5 cards initially.
 
-- [**Top Scorers**](https://playfloodlight.com/stats) — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name, nationality, and team crest.
+- [**Standings**](https://playfloodlight.com/standings) — League tables with team crests, points, goal difference, and qualification/relegation zone highlighting. League switcher shows all 9 club leagues. Defaults to the currently active league.
 
-- [**Teams**](https://playfloodlight.com/teams) — Browse all 48 World Cup teams. Each team has a detail page at `/teams/{team-name}` with full squad roster (sorted by position), match results, and JSON-LD SportsTeam structured data.
+- [**Top Scorers**](https://playfloodlight.com/stats) — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name and team crest. League switcher for all club leagues.
 
-- [**Match Detail**](https://playfloodlight.com/worldcup/{team}-vs-{team}-2026) — Individual match view with team crests, full-time and half-time scores, referee info, venue, live status, kickoff countdown, and SEO-friendly URLs.
+- [**Teams**](https://playfloodlight.com/teams) — Browse all teams in each league. Each team has a detail page at `/{league}/teams/{team-name}` with full squad roster, match results, and JSON-LD SportsTeam structured data.
 
-- [**Stadium Guides**](https://playfloodlight.com/stadiums) — Fan guide for every World Cup 2026 venue. Each stadium page shows Before the Match, Getting There & Away, Good Anytime, and After the Match sections with distance, price tier, crowd level, hours, and map links. Currently covers MetLife Stadium, SoFi Stadium, AT&T Stadium, BC Place, Mercedes-Benz Stadium, Hard Rock Stadium, Lumen Field, BMO Field, Estadio Azteca, and Estadio BBVA (10 of 16).
+- [**Stadium Guides**](https://playfloodlight.com/stadiums) — Iconic football venues across the Americas with bars, restaurants, transport tips, and map links. Covers 10 stadiums including MetLife Stadium, SoFi Stadium, Estadio Azteca, AT&T Stadium, and more.
 
-- [**Articles**](https://playfloodlight.com/articles) — Daily digest recaps, stadium fan guides, and football culture features. Organized as Daily Recaps (match coverage) and Guides & Analysis (stadiums, academies, team profiles, player career breakdowns). Each article at `/articles/{slug}`.
+- [**Articles**](https://playfloodlight.com/articles) — Daily digest recaps, stadium fan guides, and football culture features. Filtered by All, Daily Recaps, or Guides & Analysis.
 
-## Notable Articles
+### League-Specific Pages
 
-- [**Ronaldo's 975 Career Goals: Complete Breakdown**](https://playfloodlight.com/articles/ronaldo-900-career-goals-complete-breakdown) — Every goal Cristiano Ronaldo has scored in his career by club, competition, season, milestone, and records held. Published June 29, 2026.
+Each league has its own section at `/{league}` (e.g. `/premier-league`):
 
-- [**World Cup 2026 Daily Recap — June 28**](https://playfloodlight.com/articles/world-cup-2026-june-28-recap) — Argentina finish group stage perfect, Algeria vs Austria 3-3 thriller, Canada win first knockout match. Published June 29, 2026.
+- `/{league}` — League fixtures with live polling
+- `/{league}/standings` — League table
+- `/{league}/stats` — Top scorers for that league
+- `/{league}/teams` — Team list with squad detail pages
+- `/{league}/teams/{slug}` — Individual team page with roster and match history
+- `/{league}/match/{slug}` — Match detail page with scores, venue, and referee info
 
-- [**World Cup 2026 Daily Recap — June 29**](https://playfloodlight.com/articles/world-cup-2026-june-29-recap) — Paraguay beat Germany on penalties after 1-1 draw in the biggest upset of the tournament; Brazil come from behind to beat Japan 2-1. Published June 29, 2026.
+### Available Leagues
 
-- [**Morocco at the World Cup 2026**](https://playfloodlight.com/articles/morocco-world-cup-2026-campaign-and-history) — Morocco's unbeaten campaign so far: draw vs Brazil, wins over Scotland and Haiti, penalty shootout victory over Netherlands in the Round of 32, 2022 semi-final legacy, key players, and football culture. Published June 30, 2026.
+| League | Slug | Status |
+|--------|------|--------|
+| Premier League | `premier-league` | Starts Aug 22, 2026 |
+| La Liga | `la-liga` | Starts Aug 16, 2026 |
+| Serie A | `serie-a` | Starts Aug 23, 2026 |
+| Bundesliga | `bundesliga` | Starts Aug 22, 2026 |
+| Ligue 1 | `ligue-1` | Starts Aug 16, 2026 |
+| Eredivisie | `eredivisie` | Starts Aug 9, 2026 |
+| Primeira Liga | `primeira-liga` | Starts Aug 9, 2026 |
+| Championship | `championship` | Starts Aug 1, 2026 |
+| Campeonato Brasileiro Série A | `brasileirao` | Active (in progress) |
+
+Leagues that haven't started yet display "Season hasn't started yet" with their start date. Active leagues auto-fetch match data. Each league activates 3 days before its start date to load upcoming fixtures.
+
+### Notable Articles
+
+- [**Ronaldo's 975 Career Goals: Complete Breakdown**](https://playfloodlight.com/articles/ronaldo-900-career-goals-complete-breakdown) — Every goal Cristiano Ronaldo has scored in his career by club, competition, season, milestone, and records held.
+- [**World Cup 2026 Daily Recap — June 28**](https://playfloodlight.com/articles/world-cup-2026-june-28-recap) — Argentina finish group stage perfect, Algeria vs Austria 3-3 thriller, Canada win first knockout match.
+- [**World Cup 2026 Daily Recap — June 29**](https://playfloodlight.com/articles/world-cup-2026-june-29-recap) — Paraguay beat Germany on penalties; Brazil come from behind to beat Japan 2-1.
+- [**Morocco at the World Cup 2026**](https://playfloodlight.com/articles/morocco-world-cup-2026-campaign-and-history) — Morocco's unbeaten campaign, key players, and football culture.
 
 ## Data Source
 
 - Primary API: football-data.org (v4)
-- Competition: FIFA World Cup 2026 (competition ID 2000)
-- Cache: 60-second in-memory TTL
-- Stadium guides stored in Supabase (`stadiums` and `stadium_spots` tables)
+- Leagues: Premier League (2021), La Liga (2014), Serie A (2019), Bundesliga (2002), Ligue 1 (2015), Eredivisie (2003), Primeira Liga (2017), Championship (2016), Brasileirão (2013)
+- Archive: FIFA World Cup 2026 (competition ID 2000) — match pages preserved at `/worldcup/{slug}`
+- Cache: Vercel KV with TTLs of 30s (fixtures), 5min (standings), 10min (scorers), 24hr (teams)
+- Stadium data stored in Supabase
+- API rate limit rules enforced: `.claude/rules/api-rate-limits.md`
 
 ## Tech Stack
 
 - Framework: Next.js 14+ with App Router
 - Styling: Tailwind CSS
 - Fonts: Space Grotesk (headings), DM Sans (body)
-- Hosting: Cloudflare Pages via OpenNext
+- Hosting: Vercel
 - Domain: playfloodlight.com
+- Analytics: Vercel Analytics

@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { getFixtures } from "@/lib/api";
-import LiveFixtures from "@/components/LiveFixtures";
+import { LEAGUES, isLeagueActive, formatStartDate } from "@/lib/constants";
+import type { LeagueConfig } from "@/lib/constants";
+import type { Match } from "@/lib/types";
+import AllFixtures from "@/components/AllFixtures";
 import NewsletterSignup from "@/components/NewsletterSignup";
 
 export const revalidate = 30;
@@ -11,39 +14,53 @@ export const metadata: Metadata = {
   alternates: { canonical: BASE_URL },
 };
 
+interface LeagueMatches {
+  league: LeagueConfig;
+  matches: Match[];
+}
+
+const CLUB_LEAGUES = LEAGUES.filter((l) => l.type === "LEAGUE");
+const ACTIVE_LEAGUES = CLUB_LEAGUES.filter((l) => isLeagueActive(l));
+const UPCOMING_LEAGUES = CLUB_LEAGUES.filter((l) => !isLeagueActive(l));
+
 export default async function Home() {
-  const fixtures = await getFixtures();
-  // eslint-disable-next-line react-hooks/purity -- server component, Date.now() is safe here
-  const serverTime = Date.now();
+  const leagueData: LeagueMatches[] = [];
+
+  for (const league of ACTIVE_LEAGUES) {
+    if (leagueData.length > 0) {
+      await new Promise((r) => setTimeout(r, 200));
+    }
+    try {
+      const matches = await getFixtures(false, league.id);
+      if (matches.length > 0) {
+        leagueData.push({ league, matches });
+      }
+    } catch {
+      // skip league on failure
+    }
+  }
+
+  const upcomingInfo = UPCOMING_LEAGUES.map((l) => ({
+    slug: l.slug,
+    startDateLabel: formatStartDate(l),
+  }));
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      <div className="mb-12 animate-fade-up">
-        {/* Mobile: logo above text */}
-        <div className="sm:hidden">
-          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="mb-3 h-12 w-auto object-contain" />
-          <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
-            FIFA World Cup 2026
-          </span>
-          <h1 className="mt-0 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)]">
-            Fixtures &amp; Live Scores
-          </h1>
-        </div>
-
-        {/* Desktop: side by side */}
-        <div className="hidden items-start justify-between sm:flex">
-          <div>
-            <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
-              FIFA World Cup 2026
-            </span>
-            <h1 className="mt-0.5 font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight text-[var(--foreground)]">
-              Fixtures &amp; Live Scores
-            </h1>
-          </div>
-          <img src="/fifa-wc-2026-logo.png" alt="FIFA World Cup 2026" className="h-14 w-auto object-contain" />
-        </div>
+      <div className="mb-8 animate-fade-up">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
+          Matches
+        </h1>
+        <p className="mt-1 text-sm text-stone-400">
+          All leagues &middot; Sorted by kickoff time
+        </p>
       </div>
-      <LiveFixtures initialFixtures={fixtures} serverTime={serverTime} />
+
+      <AllFixtures
+        leagueData={leagueData}
+        allLeagues={CLUB_LEAGUES}
+        upcomingInfo={upcomingInfo}
+      />
 
       <div className="mt-12 animate-fade-up">
         <NewsletterSignup />

@@ -5,7 +5,7 @@ import { Building2, Users, Trophy } from "lucide-react";
 export const metadata: Metadata = {
   title: "Stadium Guides — Floodlight",
   description:
-    "Your complete fan guide to every World Cup 2026 stadium. Find the best bars, fan zones, restaurants, and transport tips before and after the match.",
+    "Your complete guide to iconic football stadiums across the Americas. Find the best bars, restaurants, and transport tips for match day.",
   alternates: { canonical: "https://playfloodlight.com/stadiums" },
 };
 
@@ -18,14 +18,15 @@ export default async function StadiumsPage() {
     <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
       <div className="mb-8 animate-fade-up">
         <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
-          FIFA World Cup 2026
+          Iconic Venues
         </span>
         <h1 className="mt-0.5 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
           Stadium Guides
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-stone-400">
-          Everything you need before and after kickoff — the best bars, fan zones,
-          restaurants, and transport tips for every World Cup venue.
+          Explore the stadiums that hosted the world's biggest moments — from
+          World Cup finals to legendary club nights. Find bars, restaurants, and
+          transport tips for match day.
         </p>
       </div>
 

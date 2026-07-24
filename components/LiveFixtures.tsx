@@ -5,7 +5,13 @@ import type { Match } from "@/lib/types";
 import MatchCard from "./MatchCard";
 import { loadCached, saveCached, CACHE_TTL } from "@/lib/client-storage";
 
-const FIXTURES_KEY = "fixtures";
+function cacheKeyFor(leagueSlug?: string): string {
+  return leagueSlug ? `fixtures:${leagueSlug}` : "fixtures";
+}
+
+function apiPathFor(leagueSlug?: string): string {
+  return leagueSlug ? `/api/fixtures?league=${leagueSlug}` : "/api/fixtures";
+}
 
 function SectionHeader({ title, tone = "muted", count }: { title: string; tone?: "live" | "muted"; count?: number }) {
   return (
@@ -25,14 +31,17 @@ function SectionHeader({ title, tone = "muted", count }: { title: string; tone?:
   );
 }
 
-export default function LiveFixtures({ initialFixtures, serverTime }: { initialFixtures?: Match[]; serverTime?: number }) {
+export default function LiveFixtures({ initialFixtures, serverTime, leagueSlug, competitionId }: { initialFixtures?: Match[]; serverTime?: number; leagueSlug?: string; competitionId?: number }) {
   const [fixtures, setFixtures] = useState<Match[]>(initialFixtures ?? []);
   const [loading, setLoading] = useState(!initialFixtures);
   const [upcomingVisible, setUpcomingVisible] = useState(5);
   const [now, setNow] = useState<number>(serverTime ?? Date.now());
   const [mounted, setMounted] = useState(false);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pollsRemaining = useRef(240); // max 4 hours of polling (240 * 60s)
   const hadInitial = useRef(!!initialFixtures);
+  const cacheKey = cacheKeyFor(leagueSlug);
+  const apiPath = apiPathFor(leagueSlug);
 
   useEffect(() => {
     setMounted(true);
@@ -40,7 +49,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
     const nowInterval = setInterval(() => setNow(Date.now()), 60_000);
 
     if (!hadInitial.current) {
-      const cached = loadCached<Match[]>(FIXTURES_KEY);
+      const cached = loadCached<Match[]>(cacheKey);
       if (cached && cached.length > 0) {
         setFixtures(cached);
         setLoading(false);
@@ -49,11 +58,11 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
 
     async function fetchFixtures() {
       try {
-        const res = await fetch("/api/fixtures");
+        const res = await fetch(apiPath);
         const data = await res.json();
         if (Array.isArray(data) && data.length > 0) {
           setFixtures(data);
-          saveCached(FIXTURES_KEY, data, CACHE_TTL.fixtures);
+          saveCached(cacheKey, data, CACHE_TTL.fixtures);
         }
       } catch {
         // keep previous data on error
@@ -65,10 +74,6 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
     if (!hadInitial.current) {
       fetchFixtures();
     } else {
-      // Server provided initial data, but ISR cache may be stale.
-      // Fetch fresh data after 5s to correct any stale match statuses.
-      // Safe to do here: mounted is true, animate-fade-up is removed,
-      // so card updates are silent (no flash).
       const timeoutId = setTimeout(fetchFixtures, 5_000);
       return () => {
         if (intervalRef.current) clearInterval(intervalRef.current);
@@ -81,7 +86,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
       if (intervalRef.current) clearInterval(intervalRef.current);
       clearInterval(nowInterval);
     };
-  }, []);
+  }, [apiPath, cacheKey]);
 
   useEffect(() => {
     if (intervalRef.current) {
@@ -90,14 +95,20 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
     }
 
     const hasLive = fixtures.some((m) => m.status === "live");
-    if (hasLive) {
+    if (hasLive && pollsRemaining.current > 0) {
       intervalRef.current = setInterval(async () => {
+        pollsRemaining.current -= 1;
+        if (pollsRemaining.current <= 0 && intervalRef.current) {
+          clearInterval(intervalRef.current);
+          intervalRef.current = null;
+          return;
+        }
         try {
-          const res = await fetch("/api/fixtures");
+          const res = await fetch(apiPath);
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
             setFixtures(data);
-            saveCached(FIXTURES_KEY, data, CACHE_TTL.fixtures);
+            saveCached(cacheKey, data, CACHE_TTL.fixtures);
           }
         } catch {
           // keep previous data on error
@@ -172,7 +183,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <div className="space-y-2">
             {liveMatches.map((m, i) => (
               <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 50}ms` }}>
-                <MatchCard match={m} />
+                <MatchCard match={m} leagueSlug={leagueSlug} competitionId={competitionId} />
               </div>
             ))}
           </div>
@@ -186,7 +197,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <div className="space-y-2">
             {scheduledToday.map((m, i) => (
               <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 40}ms` }}>
-                <MatchCard match={m} />
+                <MatchCard match={m} leagueSlug={leagueSlug} competitionId={competitionId} />
               </div>
             ))}
           </div>
@@ -200,7 +211,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <div className="space-y-2">
             {tomorrowMatches.map((m, i) => (
               <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
-                <MatchCard match={m} />
+                <MatchCard match={m} leagueSlug={leagueSlug} competitionId={competitionId} />
               </div>
             ))}
           </div>
@@ -214,7 +225,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <div className="space-y-2">
             {futureMatches.slice(0, upcomingVisible).map((m, i) => (
               <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${Math.min(i, 8) * 40}ms` }}>
-                <MatchCard match={m} />
+                <MatchCard match={m} leagueSlug={leagueSlug} competitionId={competitionId} />
               </div>
             ))}
           </div>
@@ -242,7 +253,7 @@ export default function LiveFixtures({ initialFixtures, serverTime }: { initialF
           <div className="space-y-2">
             {recentResults.reverse().map((m, i) => (
               <div key={m.id} className={!mounted ? "animate-fade-up" : ""} style={{ animationDelay: `${i * 30}ms` }}>
-                <MatchCard match={m} />
+                <MatchCard match={m} leagueSlug={leagueSlug} competitionId={competitionId} />
               </div>
             ))}
           </div>

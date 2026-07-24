@@ -158,7 +158,7 @@ function digestJsonLd(digest: DailyDigest): object {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: digest.title,
-    description: digest.excerpt || "FIFA World Cup 2026 daily recap.",
+    description: digest.excerpt || "Floodlight daily football recap.",
     url,
     datePublished: digest.createdAt,
     dateModified: digest.updatedAt || digest.createdAt,

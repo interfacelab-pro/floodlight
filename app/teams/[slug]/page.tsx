@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTeams, getFixtures } from "@/lib/api";
-import { teamNameToSlug, teamFromSlug, matchSlug } from "@/lib/utils";
+import { teamNameToSlug, teamFromSlug, matchSlug, cleanTeamName } from "@/lib/utils";
 import ClientLink from "@/components/ClientLink";
 import Link from "next/link";
+
+export const revalidate = 86400;
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -16,11 +18,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!match) return { title: "Team Not Found — Floodlight" };
   return {
     title: `${match.name} — Floodlight`,
-    description: `Full squad roster, player details, and match schedule for ${match.name} at the FIFA World Cup 2026.`,
+    description: `Full squad roster, player details, and match schedule for ${match.name}.`,
     alternates: { canonical: `https://playfloodlight.com/teams/${slug}` },
     openGraph: {
       title: `${match.name} — Floodlight`,
-      description: `Full squad roster, player details, and match schedule for ${match.name} at the FIFA World Cup 2026.`,
+      description: `Full squad roster, player details, and match schedule for ${match.name}.`,
       type: "article",
     },
   };
@@ -45,6 +47,7 @@ function positionLabel(pos: string): string {
 
 function stageLabel(stage: string): string {
   const map: Record<string, string> = {
+    REGULAR_SEASON: "Group Stage",
     GROUP_STAGE: "Group Stage",
     LAST_32: "Round of 32",
     LAST_16: "Round of 16",
@@ -58,7 +61,8 @@ function stageLabel(stage: string): string {
 
 export default async function TeamDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [teams, fixtures] = await Promise.all([getTeams(), getFixtures()]);
+  const teams = await getTeams();
+  const fixtures = await getFixtures();
   const match = teamFromSlug(slug, teams);
   if (!match) notFound();
 
@@ -119,7 +123,7 @@ export default async function TeamDetailPage({ params }: Props) {
           <div className="text-left">
             <div className="flex flex-wrap items-baseline justify-start gap-3">
               <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
-                {team.name}
+                {cleanTeamName(team.name)}
               </h1>
               {team.tla && (
                 <span className="rounded-md bg-white/10 px-2 py-0.5 font-mono text-xs font-semibold uppercase tracking-wider text-stone-300">
@@ -243,7 +247,7 @@ export default async function TeamDetailPage({ params }: Props) {
                       <div className="h-6 w-6 shrink-0 rounded-full border border-[var(--line)]" />
                     )}
                     <span className="truncate text-sm font-medium text-stone-200">
-                      {isHome ? "vs" : "at"} {opponent.name}
+                      {isHome ? "vs" : "at"} {cleanTeamName(opponent.name)}
                     </span>
                   </div>
 

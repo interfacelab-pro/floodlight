@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useSyncExternalStore, type MouseEvent } from "react";
 import type { Match } from "@/lib/types";
-import { matchSlug } from "@/lib/utils";
+import { matchSlug, cleanTeamName } from "@/lib/utils";
 
 function localDate(m: Match, useLocal: boolean): string {
   if (!m.utcDate) return m.date;
@@ -72,6 +72,7 @@ function statusLabel(m: Match, useLocal: boolean): { text: string; className: st
 
 function stageLabel(stage: string): string {
   const map: Record<string, string> = {
+    REGULAR_SEASON: "",
     GROUP_STAGE: "",
     LAST_32: "Round of 32",
     LAST_16: "Round of 16",
@@ -83,7 +84,7 @@ function stageLabel(stage: string): string {
   return map[stage] ?? "\u00A0";
 }
 
-export default function MatchCard({ match }: { match: Match }) {
+export default function MatchCard({ match, leagueSlug, competitionId, leagueName }: { match: Match; leagueSlug?: string; competitionId?: number; leagueName?: string }) {
   const mounted = useSyncExternalStore(() => () => {}, () => true, () => false);
 
   const s = statusLabel(match, mounted);
@@ -110,7 +111,9 @@ export default function MatchCard({ match }: { match: Match }) {
     prevScore.current = cur;
     hadScore.current = nowHasScore;
   }, [match.homeScore, match.awayScore]);
-  const href = `/worldcup/${matchSlug(match)}`;
+  const matchPath = leagueSlug ? `${leagueSlug}/match` : "worldcup";
+  const suffix = competitionId ? String(competitionId) : "2026";
+  const href = `/${matchPath}/${matchSlug(match, suffix)}`;
 
   function handleClick(e: MouseEvent<HTMLAnchorElement>) {
     e.preventDefault();
@@ -129,18 +132,18 @@ export default function MatchCard({ match }: { match: Match }) {
       {/* Left: Round + teams (stacked, left-aligned) */}
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="text-[9px] font-medium uppercase text-stone-400 sm:text-xs">
-          {match.group ? `Group ${match.group}` : stageLabel(match.stage)}
+          {leagueName ?? (match.group ? `Group ${match.group}` : stageLabel(match.stage))}
         </span>
         <div className="flex items-center gap-1 text-[11px] font-medium text-stone-200 sm:text-sm">
           {match.homeTeam.crest && (
             <img src={match.homeTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain" />
           )}
-          <span className="truncate">{match.homeTeam.name}</span>
+          <span className="truncate">{cleanTeamName(match.homeTeam.name)}</span>
           <span className="text-stone-600">v</span>
           {match.awayTeam.crest && (
             <img src={match.awayTeam.crest} alt="" className="h-3 w-3 sm:h-4 sm:w-4 shrink-0 object-contain" />
           )}
-          <span className="truncate">{match.awayTeam.name}</span>
+          <span className="truncate">{cleanTeamName(match.awayTeam.name)}</span>
         </div>
       </div>
 

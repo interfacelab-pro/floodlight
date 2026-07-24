@@ -1,4 +1,5 @@
 import type { GroupStanding } from "@/lib/types";
+import { cleanTeamName } from "@/lib/utils";
 
 interface GroupData {
   group: string;
@@ -69,7 +70,7 @@ export default function ThirdPlaceTable({
                       {s.team.crest && (
                         <img src={s.team.crest} alt="" className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 object-contain" />
                       )}
-                      <span className="truncate font-medium text-stone-200">{s.team.name}</span>
+                      <span className="truncate font-medium text-stone-200">{cleanTeamName(s.team.name)}</span>
                     </div>
                   </td>
                   <td className="px-1.5 py-2 text-center text-stone-400 sm:px-3">{s.group}</td>

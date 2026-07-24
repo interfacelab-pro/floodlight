@@ -25,17 +25,17 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Floodlight — FIFA World Cup 2026 Live Scores",
+    default: "Floodlight — Football Scores, Fixtures & Standings",
     template: "%s",
   },
-  description: "Live scores, fixtures, and group standings for the FIFA World Cup 2026. Fast, mobile-friendly, always current.",
+  description: "Live scores, fixtures, and standings for top football leagues. Fast, mobile-friendly, always current.",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "Floodlight — FIFA World Cup 2026 Live Scores",
-    description: "Live scores, fixtures, and group standings for the FIFA World Cup 2026. Fast, mobile-friendly, always current.",
+    title: "Floodlight — Football Scores, Fixtures & Standings",
+    description: "Live scores, fixtures, and standings for top football leagues. Fast, mobile-friendly, always current.",
     type: "website",
   },
 };
@@ -61,7 +61,7 @@ export default function RootLayout({
             <div className="mb-2 flex items-center justify-center">
               <img src="/floodlight-logo.png" alt="Floodlight" className="h-5 w-auto object-contain opacity-90" />
             </div>
-            <p>FIFA World Cup 2026 &middot; Live scores, fixtures &amp; standings</p>
+            <p>Live scores, fixtures &amp; standings</p>
             <p className="mt-1">
               &copy; {new Date().getFullYear()} Floodlight &middot;{" "}
               <Link href="/policy" className="text-stone-400 hover:text-stone-200 transition-colors">Privacy Policy</Link>

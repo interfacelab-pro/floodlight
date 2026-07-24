@@ -36,7 +36,7 @@ export default function Nav() {
 
         <nav className="hidden items-center gap-1 sm:flex">
           {links.map((link) => {
-            const active = pathname === link.href;
+            const active = pathname === link.href || pathname.startsWith(link.href + "/");
             return (
               <Link
                 key={link.href}
@@ -54,26 +54,20 @@ export default function Nav() {
           })}
         </nav>
 
-        {/* Mobile hamburger */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
           className="flex h-9 w-9 items-center justify-center rounded-md text-stone-400 hover:bg-white/5 hover:text-[var(--foreground)] sm:hidden"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
         >
-          {menuOpen ? (
-            <X size={20} />
-          ) : (
-            <Menu size={20} />
-          )}
+          {menuOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
       </div>
 
-      {/* Mobile menu dropdown */}
       {menuOpen && (
         <div className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-2 sm:hidden">
           <nav className="flex flex-col gap-1">
             {links.map((link) => {
-              const active = pathname === link.href;
+              const active = pathname === link.href || pathname.startsWith(link.href + "/");
               return (
                 <Link
                   key={link.href}

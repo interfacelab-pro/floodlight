@@ -1,4 +1,5 @@
 import type { GroupStanding } from "@/lib/types";
+import { cleanTeamName } from "@/lib/utils";
 
 function rowTint(pos: number): string {
   if (pos <= 2) return "bg-green-500/[0.06] border-l-2 border-l-green-500/50";
@@ -59,7 +60,7 @@ export default function GroupTable({
                     {s.team.crest && (
                       <img src={s.team.crest} alt="" className="h-3.5 w-3.5 sm:h-4 sm:w-4 shrink-0 object-contain" />
                     )}
-                    <span className="truncate">{s.team.name}</span>
+                    <span className="truncate">{cleanTeamName(s.team.name)}</span>
                     {live && (
                       <span className="inline-flex items-center gap-1 rounded-sm border border-green-500/30 bg-green-500/10 px-1 py-0.5 text-[10px] font-semibold tabular-nums leading-none text-green-400">
                         {live.score}

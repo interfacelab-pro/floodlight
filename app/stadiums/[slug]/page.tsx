@@ -189,9 +189,9 @@ export default async function StadiumDetailPage({
 
   if (!stadium) notFound();
 
-  const preMatch = stadium.spots.filter((s) => s.phase === "pre_match" && s.type !== "transport").sort((a, b) => a.sortOrder - b.sortOrder);
-  const postMatch = stadium.spots.filter((s) => s.phase === "post_match" && s.type !== "transport").sort((a, b) => a.sortOrder - b.sortOrder);
-  const anytime = stadium.spots.filter((s) => s.phase === "anytime").sort((a, b) => a.sortOrder - b.sortOrder);
+  const preMatch = stadium.spots.filter((s) => s.phase === "pre_match" && s.type !== "transport" && s.type !== "fan_zone").sort((a, b) => a.sortOrder - b.sortOrder);
+  const postMatch = stadium.spots.filter((s) => s.phase === "post_match" && s.type !== "transport" && s.type !== "fan_zone").sort((a, b) => a.sortOrder - b.sortOrder);
+  const anytime = stadium.spots.filter((s) => s.phase === "anytime" && s.type !== "fan_zone").sort((a, b) => a.sortOrder - b.sortOrder);
   const transport = stadium.spots.filter((s) => s.type === "transport").sort((a, b) => a.sortOrder - b.sortOrder);
 
   const mapEmbedUrl = `https://www.google.com/maps?q=${stadium.lat},${stadium.lng}&z=14&output=embed`;
@@ -267,7 +267,7 @@ export default async function StadiumDetailPage({
           </span>
           <span className="flex items-center gap-1.5">
             <Trophy className="h-4 w-4" />
-            {stadium.matchesCount} World Cup matches
+            {stadium.matchesCount} matches hosted
           </span>
           <a
             href={`https://www.google.com/maps?q=${stadium.lat},${stadium.lng}`}

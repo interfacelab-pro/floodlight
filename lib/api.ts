@@ -3,6 +3,10 @@ import { API_BASE, WORLD_CUP_COMPETITION_ID, CACHE_TTL_FIXTURES, CACHE_TTL_STAND
 import type { Match, GroupData, ScoreDetail, Referee, Goal, ScorerEntry, TeamDetail } from "./types";
 import { matchTeamPairFromSlug } from "./utils";
 
+function compCacheKey(prefix: string, competitionId: number): string {
+  return `${prefix}:${competitionId}`;
+}
+
 const KEY = process.env.FOOTBALL_DATA_KEY;
 const inflight = new Map<string, Promise<unknown>>();
 
@@ -140,15 +144,15 @@ interface FDStandingsResponse {
   standings: FDStanding[];
 }
 
-export async function getFixtures(force = false): Promise<Match[]> {
-  const cacheKey = "fixtures";
+export async function getFixtures(force = false, competitionId = WORLD_CUP_COMPETITION_ID): Promise<Match[]> {
+  const cacheKey = compCacheKey("fixtures", competitionId);
   if (!force) {
     const cached = await kvGet<Match[]>(cacheKey);
     if (cached) return cached;
   }
 
   const data = await dedupedFetch<FDMatchResponse | null>(cacheKey, () => {
-    return fetchJSON<FDMatchResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/matches`);
+    return fetchJSON<FDMatchResponse>(`/competitions/${competitionId}/matches`);
   });
 
   if (data?.matches) {
@@ -158,7 +162,7 @@ export async function getFixtures(force = false): Promise<Match[]> {
     return fixtures;
   }
 
-  console.log("[API] fixtures failed — trying stale");
+  console.log(`[API] fixtures failed for comp ${competitionId} — trying stale`);
   const stale = await kvStaleGet<Match[]>(cacheKey);
   if (stale) return stale;
 
@@ -219,13 +223,13 @@ function mapMatch(m: FDMatch): Match {
   };
 }
 
-export async function getStandings(): Promise<GroupData[]> {
-  const cacheKey = "standings";
+export async function getStandings(competitionId = WORLD_CUP_COMPETITION_ID): Promise<GroupData[]> {
+  const cacheKey = compCacheKey("standings", competitionId);
   const cached = await kvGet<GroupData[]>(cacheKey);
   if (cached) return cached;
 
-  const data = await dedupedFetch<FDStandingsResponse | null>("standings", () => {
-    return fetchJSON<FDStandingsResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/standings`);
+  const data = await dedupedFetch<FDStandingsResponse | null>(cacheKey, () => {
+    return fetchJSON<FDStandingsResponse>(`/competitions/${competitionId}/standings`);
   });
 
   if (data?.standings) {
@@ -250,7 +254,7 @@ export async function getStandings(): Promise<GroupData[]> {
     return groups;
   }
 
-  console.log("[API] standings failed — trying stale");
+  console.log(`[API] standings failed for comp ${competitionId} — trying stale`);
   const stale = await kvStaleGet<GroupData[]>(cacheKey);
   if (stale) return stale;
 
@@ -282,13 +286,13 @@ interface FDScorersResponse {
   scorers: FDScorer[];
 }
 
-export async function getTopScorers(): Promise<ScorerEntry[]> {
-  const cacheKey = "scorers";
+export async function getTopScorers(competitionId = WORLD_CUP_COMPETITION_ID): Promise<ScorerEntry[]> {
+  const cacheKey = compCacheKey("scorers", competitionId);
   const cached = await kvGet<ScorerEntry[]>(cacheKey);
   if (cached) return cached;
 
   const data = await dedupedFetch<FDScorersResponse | null>(cacheKey, () => {
-    return fetchJSON<FDScorersResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/scorers`);
+    return fetchJSON<FDScorersResponse>(`/competitions/${competitionId}/scorers`);
   });
 
   if (data?.scorers) {
@@ -307,7 +311,7 @@ export async function getTopScorers(): Promise<ScorerEntry[]> {
     return scorers;
   }
 
-  console.log("[API] scorers failed — trying stale");
+  console.log(`[API] scorers failed for comp ${competitionId} — trying stale`);
   const stale = await kvStaleGet<ScorerEntry[]>(cacheKey);
   if (stale) return stale;
 
@@ -331,14 +335,14 @@ interface FDTeamsResponse {
   teams: FDTeamCompetition[];
 }
 
-export async function getTeams(force = false): Promise<TeamDetail[]> {
-  const cacheKey = "teams";
+export async function getTeams(force = false, competitionId = WORLD_CUP_COMPETITION_ID): Promise<TeamDetail[]> {
+  const cacheKey = compCacheKey("teams", competitionId);
   if (!force) {
     const cached = await kvGet<TeamDetail[]>(cacheKey);
     if (cached) return cached;
   }
   const data = await dedupedFetch<FDTeamsResponse | null>(cacheKey, () => {
-    return fetchJSON<FDTeamsResponse>(`/competitions/${WORLD_CUP_COMPETITION_ID}/teams`);
+    return fetchJSON<FDTeamsResponse>(`/competitions/${competitionId}/teams`);
   });
   if (data?.teams) {
     const teams: TeamDetail[] = data.teams.map((t) => ({
@@ -400,7 +404,7 @@ export async function getMatchById(id: string, force = false): Promise<Match | n
   return null;
 }
 
-export async function getMatchBySlugCached(slug: string): Promise<Match | null> {
+export async function getMatchBySlugCached(slug: string, competitionId = WORLD_CUP_COMPETITION_ID): Promise<Match | null> {
   const idPrefix = slug.match(/^(\d+)-/);
   if (idPrefix) {
     const cacheKey = `match-${idPrefix[1]}`;
@@ -408,7 +412,7 @@ export async function getMatchBySlugCached(slug: string): Promise<Match | null> 
     if (cached) return cached;
   }
 
-  const fixtures = await kvGet<Match[]>("fixtures");
+  const fixtures = await kvGet<Match[]>(compCacheKey("fixtures", competitionId));
   if (!fixtures) return null;
 
   const pair = matchTeamPairFromSlug(slug);
@@ -434,14 +438,14 @@ export async function getMatchBySlugCached(slug: string): Promise<Match | null> 
   return result;
 }
 
-export async function getMatchBySlug(slug: string): Promise<Match | null> {
+export async function getMatchBySlug(slug: string, competitionId = WORLD_CUP_COMPETITION_ID): Promise<Match | null> {
   const idPrefix = slug.match(/^(\d+)-/);
   if (idPrefix) {
     const byId = await getMatchById(idPrefix[1]);
     if (byId) return byId;
   }
 
-  const fixtures = await getFixtures();
+  const fixtures = await getFixtures(false, competitionId);
 
   const pair = matchTeamPairFromSlug(slug);
   if (!pair) return null;

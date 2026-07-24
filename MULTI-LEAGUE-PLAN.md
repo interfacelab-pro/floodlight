@@ -1,6 +1,6 @@
 # Multi-League Architecture Plan
 
-> **Status:** Planning phase — prepare now, implement after World Cup ends (July 19, 2026)
+> **Status:** Phase 1 complete — Premier League live. More leagues configurable in `lib/constants.ts`.
 >
 > **Goal:** Turn Floodlight from a World Cup–only site into a multi-league football hub
 
@@ -209,28 +209,34 @@ The league dropdown on the left switches the context. Nav links stay the same bu
 - `components/GroupTable.tsx` — needs "league table" mode (single table, no groups)
 - `components/Nav.tsx` — add league selector
 
-## 8. File-by-File Migration Checklist
+## 8. File-by-File Migration Checklist — Phase 1 Complete
 
-- [ ] `lib/constants.ts` — add `LEAGUES` config and types
-- [ ] `lib/api.ts` — add `competitionId` param to all functions
-- [ ] `lib/api.ts` — namespace KV keys per league
-- [ ] `lib/types.ts` — add `League` type
-- [ ] `app/[league]/page.tsx` — create (matches)
-- [ ] `app/[league]/standings/page.tsx` — create
-- [ ] `app/[league]/stats/page.tsx` — create
-- [ ] `app/[league]/teams/page.tsx` — create
-- [ ] `app/[league]/teams/[slug]/page.tsx` — create
-- [ ] `app/[league]/match/[slug]/page.tsx` — create
-- [ ] `app/worldcup-2026/page.tsx` — move current WC main page
-- [ ] `app/worldcup-2026/standings/` — move WC standings
-- [ ] `app/worldcup-2026/stats/` — move WC stats
-- [ ] `app/worldcup-2026/teams/` — move WC teams
-- [ ] `app/worldcup-2026/teams/[slug]/` — move WC team detail
-- [ ] `app/page.tsx` — redirect to `/{default-league}` or keep WC
-- [ ] `components/Nav.tsx` — add league switcher
-- [ ] `components/StandingsContent.tsx` — add league table mode
+- [x] `lib/constants.ts` — add `LEAGUES` config and types
+- [x] `lib/api.ts` — add `competitionId` param to all functions
+- [x] `lib/api.ts` — namespace KV keys per league
+- [x] `lib/types.ts` — add `League` type (done in constants)
+- [x] `app/[league]/page.tsx` — create (matches)
+- [x] `app/[league]/standings/page.tsx` — create
+- [x] `app/[league]/stats/page.tsx` — create
+- [x] `app/[league]/teams/page.tsx` — create
+- [x] `app/[league]/teams/[slug]/page.tsx` — create
+- [x] `app/[league]/match/[slug]/page.tsx` — create
+- [ ] `app/worldcup-2026/page.tsx` — move current WC main page (future)
+- [ ] `app/worldcup-2026/standings/` — move WC standings (future)
+- [ ] `app/worldcup-2026/stats/` — move WC stats (future)
+- [ ] `app/worldcup-2026/teams/` — move WC teams (future)
+- [ ] `app/worldcup-2026/teams/[slug]/` — move WC team detail (future)
+- [x] `app/page.tsx` — redirect to `/{default-league}`
+- [x] `components/Nav.tsx` — add league switcher
+- [x] `components/LeagueTable.tsx` — add league table component
 - [ ] Update sitemap for all league pages
 - [ ] Add 301 redirects for old WC URLs
+
+### Future Phases
+- Activate more leagues (update `lib/constants.ts` — leagues are already configured)
+- Move World Cup to `/worldcup-2026/` archive with redirects
+- Update sitemap for all league pages
+- Add 301 redirects from old `/standings`, `/stats`, `/teams` to `/worldcup-2026/...`
 
 ---
 

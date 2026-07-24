@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import StandingsContent from "./StandingsContent";
 import KnockoutTable from "./KnockoutTable";
 import ThirdPlaceTable from "./ThirdPlaceTable";
+import GroupTable from "./GroupTable";
 import type { Match } from "@/lib/types";
 import type { GroupStanding } from "@/lib/types";
 
@@ -26,7 +26,7 @@ export default function KnockoutContent({
   groups: GroupData[];
   knockoutMatches: Match[];
 }) {
-  const [tab, setTab] = useState<"groups" | "third" | "round32" | "round16">("round32");
+  const [tab, setTab] = useState<"groups" | "third" | "round32" | "round16">("round16");
 
   return (
     <>
@@ -68,7 +68,13 @@ export default function KnockoutContent({
       </div>
 
       {tab === "groups" ? (
-        <StandingsContent groups={groups} />
+        <div className="grid gap-4 sm:grid-cols-2 animate-fade-up">
+          {groups.map((g, i) => (
+            <div key={g.group} style={{ animationDelay: `${i * 40}ms` }}>
+              <GroupTable group={g.group} standings={g.standings} />
+            </div>
+          ))}
+        </div>
       ) : tab === "third" ? (
         <ThirdPlaceTable groups={groups} />
       ) : tab === "round32" ? (

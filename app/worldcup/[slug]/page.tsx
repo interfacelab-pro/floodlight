@@ -6,7 +6,9 @@ import Countdown from "@/components/Countdown";
 import LiveBadge from "@/components/LiveBadge";
 import MatchPoll from "@/components/MatchPoll";
 import BackLink from "@/components/BackLink";
-import { matchSlug } from "@/lib/utils";
+import { matchSlug, cleanTeamName } from "@/lib/utils";
+
+export const revalidate = 3600;
 
 function stageLabel(stage: string): string {
   if (stage === "GROUP_STAGE") return "Group Stage";
@@ -43,8 +45,8 @@ export async function generateMetadata({
   const match = await getMatchBySlugCached(slug);
   if (!match) return { title: "Match — Floodlight" };
 
-  const home = match.homeTeam.name;
-  const away = match.awayTeam.name;
+  const home = cleanTeamName(match.homeTeam.name);
+  const away = cleanTeamName(match.awayTeam.name);
   const hasScore = match.homeScore !== null && match.awayScore !== null;
   const score = hasScore ? `${match.homeScore}\u2013${match.awayScore}` : "vs";
   const statusText = match.status === "live" ? "Live" : match.status === "finished" ? "Full Time" : "Upcoming";
@@ -171,12 +173,12 @@ export default async function MatchPage({
                 {match.homeTeam.crest && (
                   <img
                     src={match.homeTeam.crest}
-                    alt={`${match.homeTeam.name} crest`}
+                    alt={`${cleanTeamName(match.homeTeam.name)} crest`}
                     className="h-10 w-10 sm:h-16 sm:w-16 shrink-0 object-contain"
                   />
                 )}
                 <span className="max-w-[90px] truncate text-center text-[10px] font-bold text-stone-100 leading-tight sm:max-w-none sm:text-sm">
-                  {match.homeTeam.name}
+                  {cleanTeamName(match.homeTeam.name)}
                 </span>
               </div>
 
@@ -215,12 +217,12 @@ export default async function MatchPage({
                 {match.awayTeam.crest && (
                   <img
                     src={match.awayTeam.crest}
-                    alt={`${match.awayTeam.name} crest`}
+                    alt={`${cleanTeamName(match.awayTeam.name)} crest`}
                     className="h-10 w-10 sm:h-16 sm:w-16 shrink-0 object-contain"
                   />
                 )}
                 <span className="max-w-[90px] truncate text-center text-[10px] font-bold text-stone-100 leading-tight sm:max-w-none sm:text-sm">
-                  {match.awayTeam.name}
+                  {cleanTeamName(match.awayTeam.name)}
                 </span>
               </div>
             </div>
@@ -271,7 +273,7 @@ export default async function MatchPage({
 
         {match.status === "scheduled" && (
           <div className="mx-auto mt-4 max-w-xl animate-fade-up" style={{ animationDelay: "120ms" }}>
-            <MatchPoll matchId={match.id} homeTeam={match.homeTeam.name} awayTeam={match.awayTeam.name} />
+            <MatchPoll matchId={match.id} homeTeam={cleanTeamName(match.homeTeam.name)} awayTeam={cleanTeamName(match.awayTeam.name)} />
           </div>
         )}
       </div>

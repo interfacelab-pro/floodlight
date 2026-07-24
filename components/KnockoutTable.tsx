@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore, type MouseEvent } from "react";
 import type { Match } from "@/lib/types";
-import { matchSlug } from "@/lib/utils";
+import { matchSlug, cleanTeamName } from "@/lib/utils";
 
 function localDate(m: Match, useLocal: boolean): string {
   if (!m.utcDate) return m.date;
@@ -130,7 +130,7 @@ export default function KnockoutTable({
                       <div className="h-4 w-4 shrink-0 rounded-full border border-[var(--line)]" />
                     )}
                     <span className={`truncate text-sm font-medium ${m.homeTeam.name === "TBD" ? "text-stone-500" : "text-stone-100"}`}>
-                      {m.homeTeam.name}
+                      {m.homeTeam.name === "TBD" ? "TBD" : cleanTeamName(m.homeTeam.name)}
                     </span>
                   </div>
                   {hasScore && (
@@ -149,7 +149,7 @@ export default function KnockoutTable({
                       <div className="h-4 w-4 shrink-0 rounded-full border border-[var(--line)]" />
                     )}
                     <span className={`truncate text-sm font-medium ${m.awayTeam.name === "TBD" ? "text-stone-500" : "text-stone-100"}`}>
-                      {m.awayTeam.name}
+                      {m.awayTeam.name === "TBD" ? "TBD" : cleanTeamName(m.awayTeam.name)}
                     </span>
                   </div>
                   {hasScore && (
