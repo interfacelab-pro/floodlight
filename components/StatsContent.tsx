@@ -37,20 +37,35 @@ export default function StatsContent({ leagues, defaultLeague, initialLeague, in
   return (
     <div className="space-y-6">
       {/* League switcher */}
-      <div className="flex flex-wrap gap-1.5 animate-fade-up">
-        {leagues.map((league) => (
-          <button
-            key={league.slug}
-            onClick={() => switchLeague(league.slug)}
-            className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
-              selectedSlug === league.slug
-                ? "bg-[var(--accent)] text-white shadow-sm"
-                : "bg-[var(--surface)] text-stone-400 hover:text-stone-200 border border-[var(--line)]"
-            }`}
-          >
-            {league.shortName}
-          </button>
-        ))}
+      <div className="animate-fade-up">
+        <select
+          value={selectedSlug}
+          onChange={(e) => switchLeague(e.target.value)}
+          className="sm:hidden block w-full cursor-pointer rounded-lg border border-[var(--line)] bg-[var(--surface)] py-2.5 px-4 pr-10 text-xs font-semibold text-stone-200"
+          style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23a8a29e' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: "no-repeat", backgroundPosition: "right 0.75rem center", backgroundSize: "1rem", WebkitAppearance: "none", MozAppearance: "none", appearance: "none" }}
+        >
+          {leagues.map((league) => (
+            <option key={league.slug} value={league.slug}>
+              {league.shortName}
+            </option>
+          ))}
+        </select>
+
+        <div className="hidden sm:flex flex-wrap gap-1.5">
+          {leagues.map((league) => (
+            <button
+              key={league.slug}
+              onClick={() => switchLeague(league.slug)}
+              className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-semibold transition-all sm:text-sm ${
+                selectedSlug === league.slug
+                  ? "bg-[var(--accent)] text-white shadow-sm"
+                  : "bg-[var(--surface)] text-stone-400 hover:text-stone-200 border border-[var(--line)]"
+              }`}
+            >
+              {league.shortName}
+            </button>
+          ))}
+        </div>
       </div>
 
       {loading ? (
