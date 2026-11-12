@@ -15,6 +15,12 @@ export default function Nav() {
             Drills
           </a>
           <a
+            href="/guides"
+            className="hidden items-center rounded-full px-3 py-2 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--foreground)] md:inline-flex"
+          >
+            Age guides
+          </a>
+          <a
             href="/#how-it-works"
             className="hidden items-center rounded-full px-3 py-2 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--foreground)] md:inline-flex"
           >

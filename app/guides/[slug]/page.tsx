@@ -1,0 +1,250 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { GUIDES, getGuide } from "@/lib/coaching/guides";
+import { getAgeGroup } from "@/lib/coaching/ages";
+import { DRILLS } from "@/lib/coaching/drills";
+import { buildPlan, pickDrills, planToSearch, type PlanInput } from "@/lib/coaching/plan";
+import { faqJsonLd } from "@/lib/coaching/faq";
+import { blockColor } from "@/components/coach/PlanTimeline";
+import DrillCard from "@/components/coach/DrillCard";
+import FaqSection from "@/components/coach/FaqSection";
+import JsonLd from "@/components/JsonLd";
+
+const BASE = "https://playfloodlight.com";
+const PUBLISHED = "2026-11-13";
+
+type Params = Promise<{ slug: string }>;
+
+export function generateStaticParams() {
+  return GUIDES.map((g) => ({ slug: g.slug }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const g = getGuide((await params).slug);
+  if (!g) return {};
+  return {
+    title: { absolute: g.title },
+    description: g.description,
+    alternates: { canonical: `/guides/${g.slug}` },
+    openGraph: { type: "article", title: g.title, description: g.description },
+  };
+}
+
+const H2 = "font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight sm:text-4xl";
+
+export default async function GuidePage({ params }: { params: Params }) {
+  const g = getGuide((await params).slug);
+  if (!g) notFound();
+
+  const age = getAgeGroup(g.age);
+  const input: PlanInput = { age: g.age, players: 10, length: g.practiceLength, focus: g.focus };
+  const sampleDrills = pickDrills(input, 7);
+  const plan = buildPlan(input, sampleDrills);
+  const planLink = `/practice-plan?${planToSearch(input, sampleDrills)}`;
+  const builderLink = `/practice-plan?age=${g.age}&length=${g.practiceLength}`;
+  const bestDrills = DRILLS.filter((d) => d.ages.includes(g.age))
+    .sort((a, b) => b.fun - a.fun || a.ages.length - b.ages.length || a.slug.localeCompare(b.slug))
+    .slice(0, 6);
+  const others = GUIDES.filter((o) => o.slug !== g.slug);
+  const url = `${BASE}/guides/${g.slug}`;
+
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: g.title,
+    description: g.description,
+    datePublished: PUBLISHED,
+    dateModified: PUBLISHED,
+    mainEntityOfPage: url,
+    author: { "@type": "Organization", name: "Floodlight", url: BASE },
+    publisher: { "@id": `${BASE}/#organization` },
+    about: `Coaching ${age.label} youth soccer (${age.years.toLowerCase()})`,
+  };
+  const breadcrumbs = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: BASE },
+      { "@type": "ListItem", position: 2, name: "Coaching guides", item: `${BASE}/guides` },
+      { "@type": "ListItem", position: 3, name: `How to coach ${age.label} soccer`, item: url },
+    ],
+  };
+
+  return (
+    <div className="paper-grain">
+      <JsonLd data={article} />
+      <JsonLd data={breadcrumbs} />
+      <JsonLd data={faqJsonLd(g.faqs)} />
+
+      {/* ── Header ── */}
+      <header className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
+        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-[var(--muted)]">
+          <a href="/guides" className="hover:text-[var(--foreground)]">Coaching guides</a>
+          <span className="mx-2">/</span>
+          <span className="text-[var(--foreground)]">{age.label}</span>
+        </nav>
+        <div className="mt-6 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <div>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">
+              {age.label} guide · {age.years}
+            </p>
+            <h1 className="mt-2 font-[family-name:var(--font-display)] text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl">
+              How to coach {age.label} soccer
+            </h1>
+            <p className="mt-5 max-w-2xl text-lg leading-relaxed">{g.quickAnswer}</p>
+          </div>
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--line)]">
+            {g.facts.map((f) => (
+              <div key={f.label} className="bg-[var(--surface)] px-4 py-3">
+                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{f.label}</dt>
+                <dd className="mt-1 font-bold leading-snug">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </header>
+
+      {/* ── What they're like ── */}
+      <section className="border-y border-[var(--line)] bg-[var(--surface)]">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 md:grid-cols-[0.8fr_1.2fr]">
+          <h2 className={H2}>What {age.label} players are like</h2>
+          <ul className="space-y-3">
+            {g.whatTheyreLike.map((t) => (
+              <li key={t} className="flex gap-3 text-lg leading-snug">
+                <span aria-hidden className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[var(--cone)]" />
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── What to work on ── */}
+      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <h2 className={H2}>What to work on with {age.label} players</h2>
+        <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">The big idea at this age: {age.bigIdea.toLowerCase()}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+          {g.workOn.map((w, i) => (
+            <div key={w.title} className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6">
+              <span className="font-[family-name:var(--font-display)] text-4xl font-extrabold text-[var(--cone)]">{i + 1}</span>
+              <h3 className="mt-2 text-xl font-bold">{w.title}</h3>
+              <p className="mt-1 text-[var(--muted)]">{w.body}</p>
+            </div>
+          ))}
+        </div>
+        <div className="mt-6 rounded-3xl bg-[var(--surface-2)] p-6">
+          <h3 className="font-bold">Skip these for now</h3>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {g.skip.map((s) => (
+              <li key={s} className="rounded-full border border-[var(--line-strong)] px-3 py-1 text-sm font-bold text-[var(--muted)] line-through decoration-[var(--cone)] decoration-2">
+                {s}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ── A practice, minute by minute ── */}
+      <section className="mown-stripes bg-[var(--pitch-deep)] text-white">
+        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[0.9fr_1.1fr]">
+          <div>
+            <h2 className={H2}>A {g.practiceLength}-minute {age.label} practice</h2>
+            <p className="mt-3 text-lg text-white/80">
+              Every practice can follow the same shape: warm up with a ball, two short activities on one skill, a real game, and a huddle.
+              Here&apos;s an example for a team of 10.
+            </p>
+            <p className="mt-3 text-white/80">{age.attention}</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href={planLink} className="rounded-full bg-[var(--cone)] px-5 py-3 font-bold text-white shadow-[0_3px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5">
+                Open this plan →
+              </a>
+              <a href={builderLink} className="rounded-full border border-white/40 px-5 py-3 font-bold text-white hover:bg-white/10">
+                Build your own {age.label} practice
+              </a>
+            </div>
+          </div>
+          <ol className="space-y-2">
+            {plan.blocks.map((b, i) => (
+              <li key={i} className="flex items-center gap-4 rounded-2xl bg-white/[0.07] px-4 py-3">
+                <span className={`h-3 w-3 shrink-0 rounded-full ring-1 ring-white/50 ${blockColor(b.label)}`} aria-hidden />
+                <span className="w-20 shrink-0 text-sm font-bold text-white/70">{b.start}–{b.start + b.minutes} min</span>
+                <span className="flex-1">
+                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/60">{b.label}</span>
+                  {b.type === "drill" ? (
+                    <a href={`/drills/${b.drill.slug}`} className="font-bold underline decoration-[var(--cone)] decoration-2 underline-offset-4">
+                      {b.drill.name}
+                    </a>
+                  ) : (
+                    <span className="font-bold">{b.label === "Huddle" ? "Team talk and cheer" : "Drinks"}</span>
+                  )}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ── Game day + mistakes ── */}
+      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-2">
+        <div>
+          <h2 className={H2}>{age.label} game day</h2>
+          <ul className="mt-6 space-y-3">
+            {g.gameDay.map((t) => (
+              <li key={t} className="flex gap-3 leading-snug">
+                <span aria-hidden className="mt-0.5 font-extrabold text-[var(--pitch)]">✓</span>
+                <span>{t}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h2 className={H2}>Mistakes new {age.label} coaches make</h2>
+          <div className="mt-6 space-y-3">
+            {g.mistakes.map((m) => (
+              <div key={m.title} className="rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5">
+                <h3 className="font-bold">{m.title}</h3>
+                <p className="mt-1 text-[var(--muted)]">{m.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Best drills ── */}
+      <section className="border-t border-[var(--line)] bg-[var(--surface-2)]">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className={H2}>Favourite {age.label} drills</h2>
+            <a href="/drills" className="font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-4">
+              See all {DRILLS.length} drills
+            </a>
+          </div>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {bestDrills.map((d) => <DrillCard key={d.slug} drill={d} />)}
+          </div>
+        </div>
+      </section>
+
+      <FaqSection faqs={g.faqs} title={`${age.label} soccer: common questions.`} eyebrow="Questions" />
+
+      {/* ── Other ages ── */}
+      <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Other age groups</h2>
+        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+          {others.map((o) => {
+            const oa = getAgeGroup(o.age);
+            return (
+              <a key={o.slug} href={`/guides/${o.slug}`} className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-transform hover:-translate-y-1">
+                <span className="font-[family-name:var(--font-display)] text-3xl font-extrabold text-[var(--pitch)]">{oa.label}</span>
+                <span className="ml-2 text-sm font-bold text-[var(--muted)]">{oa.years}</span>
+                <span className="mt-2 block font-bold group-hover:underline">How to coach {oa.label} soccer →</span>
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    </div>
+  );
+}

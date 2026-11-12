@@ -1,0 +1,61 @@
+import type { Metadata } from "next";
+import { GUIDES } from "@/lib/coaching/guides";
+import { getAgeGroup } from "@/lib/coaching/ages";
+import JsonLd from "@/components/JsonLd";
+
+const BASE = "https://playfloodlight.com";
+
+export const metadata: Metadata = {
+  title: "Youth Soccer Coaching Guides: U6, U8, U10 & U12",
+  description:
+    "New to coaching youth soccer? Plain-English guides for U6, U8, U10 and U12: what kids are like, what to teach, how games work, practice length and common mistakes.",
+  alternates: { canonical: "/guides" },
+};
+
+export default function GuidesPage() {
+  const itemList = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Youth soccer coaching guides by age",
+    itemListElement: GUIDES.map((g, i) => ({ "@type": "ListItem", position: i + 1, name: g.title, url: `${BASE}/guides/${g.slug}` })),
+  };
+
+  return (
+    <div className="paper-grain">
+      <JsonLd data={itemList} />
+      <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Coaching guides</p>
+        <h1 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+          Just said yes to coaching? Start with your age group.
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">
+          Each guide covers what kids that age are like, what to teach, how their games work, how long practice should be, and the mistakes new
+          coaches make. Ten minutes to read, and written for parents, not pro coaches.
+        </p>
+
+        <div className="mt-10 grid gap-4 md:grid-cols-2">
+          {GUIDES.map((g) => {
+            const a = getAgeGroup(g.age);
+            return (
+              <a
+                key={g.slug}
+                href={`/guides/${g.slug}`}
+                className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 transition-transform hover:-translate-y-1 sm:p-8"
+              >
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="font-[family-name:var(--font-display)] text-5xl font-extrabold text-[var(--pitch)]">{a.label}</span>
+                  <span className="text-sm font-bold text-[var(--muted)]">{a.years} · plays {a.gameFormat}</span>
+                </div>
+                <h2 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight group-hover:underline">
+                  How to coach {a.label} soccer
+                </h2>
+                <p className="mt-2 flex-1 text-[var(--muted)]">{g.quickAnswer.split(". ").slice(0, 2).join(". ")}.</p>
+                <span className="mt-5 font-bold text-[var(--pitch)]">Read the {a.label} guide →</span>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </div>
+  );
+}
