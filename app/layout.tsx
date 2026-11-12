@@ -1,42 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
 import Link from "next/link";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
+import Wordmark from "@/components/coach/Wordmark";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
 
-const spaceGrotesk = Space_Grotesk({
+// Bricolage Grotesque: bold, friendly headlines. Atkinson Hyperlegible: built to stay readable
+// in poor conditions, like a phone screen in full sun at the side of a field.
+const display = Bricolage_Grotesque({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const body = Atkinson_Hyperlegible({
   subsets: ["latin"],
+  weight: ["400", "700"],
   variable: "--font-body",
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://playfloodlight.com"),
   title: {
-    default: "Floodlight — Football Scores, Fixtures & Standings",
-    template: "%s",
+    default: "Floodlight: Free Youth Soccer Practice Plans for Volunteer Coaches",
+    template: "%s | Floodlight",
   },
-  description: "Live scores, fixtures, and standings for top football leagues. Fast, mobile-friendly, always current.",
+  description:
+    "Tell us your team's age, size and what to work on. Get a timed, ready-to-run soccer practice plan for U6, U8, U10 or U12. Free, no sign-up.",
   icons: {
     icon: "/favicon.png",
     apple: "/favicon.png",
   },
   openGraph: {
-    title: "Floodlight — Football Scores, Fixtures & Standings",
-    description: "Live scores, fixtures, and standings for top football leagues. Fast, mobile-friendly, always current.",
+    title: "Floodlight: Free Youth Soccer Practice Plans",
+    description: "A ready-to-run practice for your team in under a minute. Built for first-time volunteer coaches.",
     type: "website",
+    siteName: "Floodlight",
   },
 };
 
@@ -46,7 +53,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${dmSans.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="font-[family-name:var(--font-body)] antialiased">
         <Script src="https://cmp.osano.com/seU4GyHYxk/967c303e-0bd1-45c8-9428-7da9109b697e/osano.js" strategy="afterInteractive" />
         <Script id="gtm" strategy="afterInteractive" dangerouslySetInnerHTML={{
@@ -56,16 +63,20 @@ export default function RootLayout({
         <Analytics />
         <Nav />
         <main>{children}</main>
-        <footer className="border-t border-[var(--line)] py-8 text-center text-xs text-stone-400">
-          <div className="mx-auto max-w-4xl px-4">
-            <div className="mb-2 flex items-center justify-center">
-              <img src="/floodlight-logo.png" alt="Floodlight" className="h-5 w-auto object-contain opacity-90" />
+        <footer className="border-t border-[var(--line)] bg-[var(--surface-2)] print:hidden">
+          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-6">
+            <div className="max-w-sm">
+              <Wordmark />
+              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                Free practice plans for the parents who said yes to coaching. Made for U6 to U12 teams.
+              </p>
             </div>
-            <p>Live scores, fixtures &amp; standings</p>
-            <p className="mt-1">
-              &copy; {new Date().getFullYear()} Floodlight &middot;{" "}
-              <Link href="/policy" className="text-stone-400 hover:text-stone-200 transition-colors">Privacy Policy</Link>
-            </p>
+            <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
+              <Link href="/practice-plan" className="hover:text-[var(--foreground)]">Practice Plan Builder</Link>
+              <Link href="/articles" className="hover:text-[var(--foreground)]">World Cup 2026 archive</Link>
+              <Link href="/policy" className="hover:text-[var(--foreground)]">Privacy</Link>
+              <span>&copy; {new Date().getFullYear()} Floodlight</span>
+            </nav>
           </div>
         </footer>
       </body>

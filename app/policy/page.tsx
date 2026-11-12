@@ -1,100 +1,96 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy — Floodlight",
-  description: "Floodlight privacy policy. Learn how we collect, use, and protect your data.",
+  title: "Privacy Policy",
+  description: "Floodlight privacy policy. What we collect, why, and how to get it deleted.",
   alternates: { canonical: "https://playfloodlight.com/policy" },
 };
 
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-tight">{title}</h2>
+      <div className="mt-2 space-y-2">{children}</div>
+    </section>
+  );
+}
+
 export default function PolicyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-stone-100">Privacy Policy</h1>
-      <p className="mt-1 text-sm text-stone-400">Last updated: June 21, 2026</p>
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <h1 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">Privacy Policy</h1>
+      <p className="mt-1 text-sm text-[var(--muted)]">Last updated: November 12, 2026</p>
 
-      <div className="mt-8 space-y-6 text-sm leading-relaxed text-stone-300">
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Information We Collect</h2>
-          <p className="mt-2">
-            Floodlight is a live scores website for the FIFA World Cup 2026. We collect minimal data and do not require user accounts.
+      <div className="mt-8 space-y-8 leading-relaxed text-[var(--foreground)]">
+        <Section title="What we collect">
+          <p>
+            Floodlight is a free practice-planning tool for volunteer youth soccer coaches. You don&apos;t need an account to use it.
           </p>
-          <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li><strong>Usage Data:</strong> Anonymous page views and interactions via Google Tag Manager (which loads Google Analytics and Microsoft Clarity) to understand how visitors use the site.</li>
-            <li><strong>Device Information:</strong> Browser type, operating system, and screen size for analytics and responsive design improvements.</li>
-            <li><strong>Location (optional):</strong> Your timezone is detected client-side to display match times in your local time. This data never leaves your browser.</li>
-            <li><strong>Poll Votes:</strong> When you participate in match prediction polls, we store your vote (which team you predict will win) and an anonymous identifier stored in your browser to prevent duplicate voting. This cannot be traced back to you personally.</li>
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              <strong>Your email address, only if you give it to us.</strong> If you ask us to email you a practice plan, we use your
+              address to send that one email. If you also tick &ldquo;send me a fresh plan each week&rdquo; or join the weekly list,
+              we store your address so we can send those emails.
+            </li>
+            <li>
+              <strong>Your practice settings.</strong> The age group, number of players, session length and drills you pick are kept in
+              the page link so you can share or bookmark it. We don&apos;t store them against your name.
+            </li>
+            <li>
+              <strong>Usage data.</strong> Anonymous page views and interactions through Google Tag Manager (which loads Google Analytics
+              and Microsoft Clarity), so we can see which pages help coaches.
+            </li>
+            <li>
+              <strong>Basic technical data.</strong> Browser type, device and IP address, used briefly to keep the site running and to stop
+              our email form being used for spam.
+            </li>
           </ul>
-        </section>
+        </Section>
 
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">How We Use Your Information</h2>
-          <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li>To display live scores, fixtures, and standings</li>
-            <li>To convert match times to your local timezone</li>
-            <li>To improve site performance and user experience</li>
-            <li>To monitor for errors and technical issues</li>
-            <li>To display match prediction poll results</li>
+        <Section title="We don't collect information about children">
+          <p>
+            Floodlight is for adults who coach. We never ask for players&apos; names, ages, photos or any other details about the
+            children on your team. Please don&apos;t send us any.
+          </p>
+        </Section>
+
+        <Section title="Services we use">
+          <ul className="list-disc space-y-1 pl-5">
+            <li><strong>Resend</strong>: sends our emails.</li>
+            <li><strong>Supabase</strong>: stores the email addresses of people on the weekly list.</li>
+            <li><strong>Google Tag Manager, Google Analytics, Microsoft Clarity</strong>: anonymous site analytics.</li>
+            <li><strong>Our hosting provider</strong>: serves the website.</li>
           </ul>
-        </section>
+          <p>These services handle data under their own privacy policies.</p>
+        </Section>
 
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Third-Party Services</h2>
-          <p className="mt-2">We use the following third-party services:</p>
-          <ul className="mt-2 list-disc pl-5 space-y-1">
-            <li><strong>Google Tag Manager</strong> — Used to load Google Analytics and Microsoft Clarity for site analytics and visitor behavior insights</li>
-            <li><strong>football-data.org</strong> — To fetch live match data, standings, and statistics</li>
-            <li><strong>Vercel</strong> — To host and serve the website</li>
-            <li><strong>Supabase</strong> — To store match prediction poll votes. We use Supabase&rsquo;s managed PostgreSQL database. Only anonymous poll data is stored (match ID, vote choice, anonymous voter ID).</li>
-          </ul>
-          <p className="mt-2">
-            These services may collect anonymized usage data in accordance with their own privacy policies.
+        <Section title="Cookies">
+          <p>
+            We don&apos;t use advertising cookies. Analytics tools may set cookies, and you can control them through the cookie banner or your
+            browser settings.
           </p>
-        </section>
+        </Section>
 
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Cookies</h2>
-          <p className="mt-2">
-            Floodlight uses minimal cookies. Google Tag Manager, Google Analytics, and Microsoft Clarity may set cookies for analytics purposes. We do not use advertising cookies or any form of cross-site tracking.
-          </p>
-          <p className="mt-2">
-            You can disable cookies in your browser settings at any time.
-          </p>
-        </section>
+        <Section title="Sharing and selling">
+          <p>We never sell your email address or share it for anyone else&apos;s marketing.</p>
+        </Section>
 
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Data Sharing</h2>
-          <p className="mt-2">
-            We do not sell, trade, or share your personal data with third parties except as necessary to operate the website (hosting, analytics, data feeds). We never share data for advertising or marketing purposes.
+        <Section title="Unsubscribing and deleting your data">
+          <p>
+            Every weekly email has a one-click unsubscribe link. To have your email address deleted completely, email us and we&apos;ll remove it.
           </p>
-        </section>
+        </Section>
 
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Data Retention</h2>
-          <p className="mt-2">
-            Anonymous analytics data is retained for a maximum of 26 months. No personal data is stored on our servers beyond what is temporarily cached for site performance.
+        <Section title="Contact">
+          <p>
+            Questions about this policy? Email{" "}
+            <a href="mailto:ahmed@jaryah.com" className="font-bold text-[var(--pitch)] underline">ahmed@jaryah.com</a>.
           </p>
-        </section>
+        </Section>
 
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Children&apos;s Privacy</h2>
-          <p className="mt-2">
-            Floodlight does not knowingly collect data from children under 13. The site is a general audience sports information service.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Contact</h2>
-          <p className="mt-2">
-            If you have questions about this privacy policy, contact us at <a href="mailto:ahmed@jaryah.com" className="text-stone-300 hover:underline">ahmed@jaryah.com</a>.
-          </p>
-        </section>
-
-        <section>
-          <h2 className="text-base font-semibold text-stone-100">Changes to This Policy</h2>
-          <p className="mt-2">
-            We may update this privacy policy from time to time. Changes will be posted on this page with an updated date.
-          </p>
-        </section>
+        <Section title="Changes to this policy">
+          <p>If we change this policy, we&apos;ll post the new version here with an updated date.</p>
+        </Section>
       </div>
     </div>
   );

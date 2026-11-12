@@ -1,23 +1,52 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* ── Floodlight Coach theme: paper, pitch green, training-cone orange ── */
 :root {
-  /* 60% — Dominant (dark, neutral cool) */
+  /* 60% — paper */
+  --background: #f6f3ea;
+  --foreground: #16241b;
+  --muted: #56645a;
+
+  /* 30% — pitch greens + card surfaces */
+  --surface: #ffffff;
+  --surface-2: #efeadc;
+  --line: #ddd5c2;
+  --line-strong: #c4baa2;
+  --pitch: #1d5a34;
+  --pitch-deep: #123a22;
+  --pitch-tint: #e1ecd9;
+  --grass: #cfe2c3;
+
+  /* 10% — cone orange (fills and highlights, not body text) */
+  --cone: #f26a21;
+  --cone-deep: #b9460c;
+  --cone-tint: #fde4d3;
+  --chalk: #ffffff;
+
+  /* kept for the archived World Cup pages */
+  --accent: #b9460c;
+  --accent-bright: #f26a21;
+  --live: #1d5a34;
+  --live-bright: #2f8a52;
+}
+
+/* Archived World Cup articles + stadium guides keep their original dark look */
+.legacy-dark {
   --background: #09090b;
   --foreground: #f5f5f4;
   --muted: #a8a29e;
-
-  /* 30% — Secondary (surfaces + lines) */
   --surface: #18181b;
   --surface-2: #1f1f23;
   --line: #27272a;
   --line-strong: #3f3f46;
-
-  /* 10% — Accent + status (deep, muted — easy on the eyes on dark) */
   --accent: #9b1c1c;
   --accent-bright: #b91c1c;
   --live: #22c55e;
   --live-bright: #4ade80;
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100%;
 }
 
 @theme inline {
@@ -31,6 +60,15 @@
   --color-line-strong: var(--line-strong);
   --color-live: var(--live);
   --color-live-bright: var(--live-bright);
+  --color-pitch: var(--pitch);
+  --color-pitch-deep: var(--pitch-deep);
+  --color-pitch-tint: var(--pitch-tint);
+  --color-grass: var(--grass);
+  --color-cone: var(--cone);
+  --color-cone-deep: var(--cone-deep);
+  --color-cone-tint: var(--cone-tint);
+  --color-ink: var(--foreground);
+  --color-paper: var(--background);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
 }
@@ -136,4 +174,21 @@ main { flex: 1; }
     transition-duration: 0.001ms !important;
   }
   .live-dot::after { display: none; }
+}
+
+/* Faint paper grain for warmth */
+.paper-grain {
+  background-image: radial-gradient(rgba(22, 36, 27, 0.05) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Mown-grass stripes used behind diagrams and the hero */
+.mown-stripes {
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0 28px, rgba(0,0,0,0.04) 28px 56px);
+}
+
+@media print {
+  @page { margin: 12mm; }
+  body { background: #fff !important; }
+  .print-break-avoid { break-inside: avoid; }
 }

@@ -74,7 +74,7 @@ export async function generateMetadata({
 
   const article = getArticleBySlug(slug);
   if (article) {
-    const title = `${article.title} — Floodlight`;
+    const title = `${article.title}`;
     const description = article.description;
     const ogSlug = article.category || "Guide";
     const ogUrl = `/api/og?type=article&title=${encodeURIComponent(article.title)}&date=${encodeURIComponent(article.publishedAt)}&category=${encodeURIComponent(ogSlug)}`;
@@ -102,7 +102,7 @@ export async function generateMetadata({
 
   const digest = await getDailyDigestBySlug(slug);
   if (digest) {
-    const title = `${digest.title} — Floodlight`;
+    const title = `${digest.title}`;
     const description = digest.excerpt || "FIFA World Cup 2026 daily recap.";
     const ogUrl = `/api/og?type=article&title=${encodeURIComponent(digest.title)}&date=${encodeURIComponent(digest.date)}&category=Daily+Recap`;
     return {
@@ -127,7 +127,7 @@ export async function generateMetadata({
     };
   }
 
-  return { title: "Article Not Found — Floodlight" };
+  return { title: "Article Not Found" };
 }
 
 function articleJsonLd(article: Article): object {

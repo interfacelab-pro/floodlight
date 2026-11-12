@@ -1,70 +1,211 @@
 import type { Metadata } from "next";
-import { getFixtures } from "@/lib/api";
-import { LEAGUES, isLeagueActive, formatStartDate } from "@/lib/constants";
-import type { LeagueConfig } from "@/lib/constants";
-import type { Match } from "@/lib/types";
-import AllFixtures from "@/components/AllFixtures";
-import NewsletterSignup from "@/components/NewsletterSignup";
-
-export const revalidate = 30;
-
-const BASE_URL = "https://playfloodlight.com";
+import Link from "next/link";
+import { AGE_GROUPS } from "@/lib/coaching/ages";
+import { buildPlan, planToSearch, type PlanInput } from "@/lib/coaching/plan";
+import { getDrill } from "@/lib/coaching/drills";
+import { DRILLS } from "@/lib/coaching/drills";
+import DrillDiagram from "@/components/coach/DrillDiagram";
+import PlanTimeline, { blockColor } from "@/components/coach/PlanTimeline";
+import WeeklySignup from "@/components/coach/WeeklySignup";
 
 export const metadata: Metadata = {
-  alternates: { canonical: BASE_URL },
+  alternates: { canonical: "/" },
 };
 
-interface LeagueMatches {
-  league: LeagueConfig;
-  matches: Match[];
-}
+const SAMPLE_INPUT: PlanInput = { age: "u8", players: 10, length: 60, focus: "dribbling" };
+const SAMPLE_DRILLS = ["body-part-dribble", "sharks-and-minnows", "gates-dribbling", "dribble-in-to-score"];
 
-const CLUB_LEAGUES = LEAGUES.filter((l) => l.type === "LEAGUE");
-const ACTIVE_LEAGUES = CLUB_LEAGUES.filter((l) => isLeagueActive(l));
-const UPCOMING_LEAGUES = CLUB_LEAGUES.filter((l) => !isLeagueActive(l));
+const PROMISES = [
+  {
+    title: "Nobody waits in a line",
+    body: "Every drill has kids touching the ball within seconds. Lines of eight kids waiting for one turn are where practices fall apart.",
+  },
+  {
+    title: "The words, not just the drill",
+    body: "Each activity comes with three short things to shout. You don't need to know soccer. You need to know what to say next.",
+  },
+  {
+    title: "A fix for every face",
+    body: "Bored kids? Make it harder. Frustrated kids? Make it easier. Both options are written under every drill.",
+  },
+  {
+    title: "Right for their age",
+    body: "Game sizes follow US Soccer's small-sided formats, from 3v3 at U6 to 9v9 at U12, so what you practise matches what they play.",
+  },
+];
 
-export default async function Home() {
-  const leagueData: LeagueMatches[] = [];
-
-  for (const league of ACTIVE_LEAGUES) {
-    if (leagueData.length > 0) {
-      await new Promise((r) => setTimeout(r, 200));
-    }
-    try {
-      const matches = await getFixtures(false, league.id);
-      if (matches.length > 0) {
-        leagueData.push({ league, matches });
-      }
-    } catch {
-      // skip league on failure
-    }
-  }
-
-  const upcomingInfo = UPCOMING_LEAGUES.map((l) => ({
-    slug: l.slug,
-    startDateLabel: formatStartDate(l),
-  }));
+export default function Home() {
+  const sample = buildPlan(SAMPLE_INPUT, SAMPLE_DRILLS);
+  const sampleLink = `/practice-plan?${planToSearch(SAMPLE_INPUT, SAMPLE_DRILLS)}`;
+  const hero = getDrill("sharks-and-minnows")!;
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-6 sm:py-8">
-      <div className="mb-8 animate-fade-up">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--foreground)] sm:text-4xl">
-          Matches
-        </h1>
-        <p className="mt-1 text-sm text-stone-400">
-          All leagues &middot; Sorted by kickoff time
+    <div className="overflow-x-clip">
+      {/* ── Hero ── */}
+      <section className="paper-grain relative">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-20">
+          <div className="animate-fade-up">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-sm font-bold">
+              <span className="h-2 w-2 rounded-full bg-[var(--cone)]" /> For U6 to U12 volunteer coaches
+            </p>
+            <h1 className="mt-5 font-[family-name:var(--font-display)] text-[2.75rem] font-extrabold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
+              You said yes to coaching.
+              <span className="mt-2 block text-[var(--pitch)]">We&apos;ve got Tuesday&apos;s practice.</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
+              Pick your team&apos;s age, how many kids, and what to work on. Get a timed practice with field pictures,
+              what to say, and how to make each drill easier or harder. Free, and no account needed.
+            </p>
+
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/practice-plan"
+                className="inline-flex items-center justify-center rounded-full bg-[var(--cone)] px-7 py-4 text-lg font-extrabold text-[var(--foreground)] shadow-[0_4px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5"
+              >
+                Build my practice →
+              </Link>
+              <Link href={sampleLink} className="inline-flex items-center justify-center rounded-full px-5 py-4 font-bold underline decoration-[var(--cone)] decoration-2 underline-offset-4">
+                See an example plan
+              </Link>
+            </div>
+
+            <div className="mt-8">
+              <p className="text-sm font-bold text-[var(--muted)]">Or jump straight to your age group:</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {AGE_GROUPS.map((a) => (
+                  <Link
+                    key={a.id}
+                    href={`/practice-plan?age=${a.id}`}
+                    className="rounded-xl border-2 border-[var(--foreground)] bg-[var(--surface)] px-4 py-2 font-[family-name:var(--font-display)] text-lg font-extrabold transition-colors hover:bg-[var(--foreground)] hover:text-white"
+                  >
+                    {a.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Clipboard preview of a real plan */}
+          <div className="relative animate-fade-up [animation-delay:120ms]">
+            <div className="absolute -right-6 -top-6 hidden h-24 w-24 rotate-12 md:block" aria-hidden="true">
+              <svg viewBox="0 0 26 26" className="h-full w-full drop-shadow-md">
+                <path d="M13 2 L21.5 21 H4.5 Z" fill="var(--cone)" />
+                <path d="M9.6 12.5 h6.8 l1.3 3 H8.3 Z" fill="#fff" opacity="0.9" />
+                <rect x="2" y="21" width="22" height="3" rx="1.5" fill="var(--cone-deep)" />
+              </svg>
+            </div>
+            <div className="relative -rotate-1 rounded-[28px] bg-[#8a6a43] p-3 shadow-[0_24px_50px_-20px_rgba(22,36,27,0.45)]">
+              <div className="absolute left-1/2 top-0 h-7 w-28 -translate-x-1/2 -translate-y-1/2 rounded-lg bg-[#b8bcc0] shadow-inner" aria-hidden="true" />
+              <div className="rounded-[20px] bg-[var(--surface)] p-5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">U8 · 10 players · 60 min · Dribbling</p>
+                <div className="mt-3"><PlanTimeline blocks={sample.blocks} total={60} /></div>
+                <ol className="mt-3 space-y-1.5 text-sm">
+                  {sample.blocks.filter((b) => b.type === "drill").map((b, i) => (
+                    <li key={i} className="flex items-center gap-2">
+                      <span className={`h-2.5 w-2.5 rounded-full ${blockColor(b.label)}`} />
+                      <span className="w-12 tabular-nums text-[var(--muted)]">{b.start}–{b.start + b.minutes}</span>
+                      <span className="font-bold">{b.type === "drill" ? b.drill.name : ""}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-4 overflow-hidden rounded-xl">
+                  <DrillDiagram kind={hero.diagram} title={hero.name} />
+                </div>
+                <p className="mt-3 rounded-lg border-2 border-dashed border-[var(--cone)] bg-[var(--cone-tint)]/60 px-3 py-2 text-sm font-bold">
+                  &ldquo;{hero.coachSays[0]}&rdquo;
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── How it works ── */}
+      <section id="how-it-works" className="scroll-mt-20 border-y border-[var(--line)] bg-[var(--surface)]">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <div className="grid gap-10 md:grid-cols-[0.8fr_1.2fr]">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">How it works</p>
+              <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-tight">
+                From the car park to kick-off in about a minute.
+              </h2>
+            </div>
+            <ol className="space-y-4">
+              {[
+                ["Tell us about your team", "Age group, how many kids usually show up, how long you have, and one thing to work on."],
+                ["Get a full, timed practice", "Warm-up, two activities, water breaks, a real game and a closing huddle. It adds up to exactly your session length."],
+                ["Swap anything you don't like", "Don't have enough cones for one drill? Tap swap. Print it, share it with your assistant, or email it to yourself."],
+              ].map(([t, b], i) => (
+                <li key={t} className="flex gap-5 rounded-2xl border border-[var(--line)] bg-[var(--background)] p-5">
+                  <span className="font-[family-name:var(--font-display)] text-5xl font-extrabold leading-none text-[var(--cone)]">{i + 1}</span>
+                  <div>
+                    <h3 className="text-lg font-bold">{t}</h3>
+                    <p className="mt-1 text-[var(--muted)]">{b}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Promises ── */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+        <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-tight">
+          Written for the parent holding the bag of balls.
+        </h2>
+        <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">
+          Not for pro academies. Every one of our {DRILLS.length} drills was picked because it works with a mixed group of kids, a few cones and one nervous adult.
         </p>
-      </div>
+        <div className="mt-10 grid gap-4 sm:grid-cols-2">
+          {PROMISES.map((p, i) => (
+            <div
+              key={p.title}
+              className={`rounded-3xl p-6 ${i === 0 ? "bg-[var(--pitch)] text-white sm:row-span-2 sm:flex sm:flex-col sm:justify-end sm:p-8" : "border border-[var(--line)] bg-[var(--surface)]"}`}
+            >
+              <h3 className={`font-[family-name:var(--font-display)] font-extrabold tracking-tight ${i === 0 ? "text-3xl sm:text-4xl" : "text-xl"}`}>{p.title}</h3>
+              <p className={`mt-2 ${i === 0 ? "text-lg text-white/85" : "text-[var(--muted)]"}`}>{p.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
-      <AllFixtures
-        leagueData={leagueData}
-        allLeagues={CLUB_LEAGUES}
-        upcomingInfo={upcomingInfo}
-      />
+      {/* ── Age groups ── */}
+      <section className="border-t border-[var(--line)] bg-[var(--surface-2)]">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+          <h2 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">What to expect at each age</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {AGE_GROUPS.map((a) => (
+              <Link
+                key={a.id}
+                href={`/practice-plan?age=${a.id}`}
+                className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-transform hover:-translate-y-1"
+              >
+                <div className="flex items-baseline justify-between">
+                  <span className="font-[family-name:var(--font-display)] text-4xl font-extrabold text-[var(--pitch)]">{a.label}</span>
+                  <span className="text-sm font-bold text-[var(--muted)]">{a.years}</span>
+                </div>
+                <p className="mt-3 text-sm font-bold">Plays {a.gameFormat}</p>
+                <p className="mt-2 flex-1 text-sm text-[var(--muted)]">{a.bigIdea}</p>
+                <span className="mt-4 text-sm font-bold text-[var(--pitch)] group-hover:underline">Build a {a.label} practice →</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
-      <div className="mt-12 animate-fade-up">
-        <NewsletterSignup />
-      </div>
+      {/* ── Weekly email ── */}
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+        <div className="mown-stripes grid gap-6 rounded-[32px] bg-[var(--pitch-deep)] p-8 text-white md:grid-cols-[1.2fr_1fr] md:items-center md:p-12">
+          <div>
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
+              A fresh practice in your inbox every week of the season.
+            </h2>
+            <p className="mt-3 text-white/80">One email a week, one ready-to-run plan. Unsubscribe with one click.</p>
+          </div>
+          <WeeklySignup />
+        </div>
+      </section>
     </div>
   );
 }
