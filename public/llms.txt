@@ -1,75 +1,30 @@
-# Floodlight — Live Football Scores, Standings & Stats
+# Floodlight
 
-> Live scores, fixtures, standings, and top scorers across top club football leagues.
+> Free youth soccer practice plans for volunteer coaches of U6, U8, U10 and U12 teams. Pick your team's age, how many kids, how long practice is and one skill to work on, and get a timed, ready-to-run practice with field diagrams, the words to say, and easier or harder versions of every drill. No account needed.
 
-## Site URL
+Floodlight is built for first-time coaches, usually a parent, with no coaching background. Game formats follow US Soccer's small-sided standards. The site used to show live football scores; that section was retired in November 2026.
 
-[playfloodlight.com](https://playfloodlight.com)
+## Main pages
 
-## Pages
+- [Practice Plan Builder](https://playfloodlight.com/practice-plan): The main tool. Choose age group (U6, U8, U10, U12), number of players (2 to 24), session length (45, 60 or 75 minutes) and focus (dribbling, passing, shooting, defending, or just have fun). Returns a plan of warm-up, two activities, water breaks, a game and a closing huddle that adds up to exactly the session length, plus a packing list. Coaches can swap any drill, print, share a link or email the plan.
+- [Homepage](https://playfloodlight.com/): What Floodlight is, an example plan, what to expect at each age, and answers to common first-time coach questions.
+- [Privacy policy](https://playfloodlight.com/policy): Floodlight never collects information about children.
 
-### Main Pages
+## Link straight to a plan
 
-- [**Matches**](https://playfloodlight.com/) — All matches from active leagues grouped into Live Now, Upcoming, and Recent Results. Each card shows the league name, team crests, score, and match status. Load More paging with 5 cards initially.
+The builder reads its settings from the address, so you can link to a starting point:
 
-- [**Standings**](https://playfloodlight.com/standings) — League tables with team crests, points, goal difference, and qualification/relegation zone highlighting. League switcher shows all 9 club leagues. Defaults to the currently active league.
+- `https://playfloodlight.com/practice-plan?age=u6` (also `u8`, `u10`, `u12`)
+- `https://playfloodlight.com/practice-plan?age=u10&players=12&length=75&focus=passing`
 
-- [**Top Scorers**](https://playfloodlight.com/stats) — Goalscorer leaderboard with goals, assists, penalties, and matches played. Shows player name and team crest. League switcher for all club leagues.
+## Quick facts for coaches
 
-- [**Teams**](https://playfloodlight.com/teams) — Browse all teams in each league. Each team has a detail page at `/{league}/teams/{team-name}` with full squad roster, match results, and JSON-LD SportsTeam structured data.
+- Practice length: about 45 minutes for U6; 60 to 75 minutes for U8 to U12.
+- Game format: U6 3v3 or 4v4, U8 4v4 (no goalkeepers); U10 7v7, U12 9v9 (with goalkeepers).
+- Ball size: size 3 for U6 and U8, size 4 for U10 and U12.
+- A good practice shape at every age: warm-up with a ball, two short activities on one skill, a real game, a huddle. Keep explanations under 30 seconds and avoid drills where kids wait in lines.
 
-- [**Stadium Guides**](https://playfloodlight.com/stadiums) — Iconic football venues across the Americas with bars, restaurants, transport tips, and map links. Covers 10 stadiums including MetLife Stadium, SoFi Stadium, Estadio Azteca, AT&T Stadium, and more.
+## Archive
 
-- [**Articles**](https://playfloodlight.com/articles) — Daily digest recaps, stadium fan guides, and football culture features. Filtered by All, Daily Recaps, or Guides & Analysis.
-
-### League-Specific Pages
-
-Each league has its own section at `/{league}` (e.g. `/premier-league`):
-
-- `/{league}` — League fixtures with live polling
-- `/{league}/standings` — League table
-- `/{league}/stats` — Top scorers for that league
-- `/{league}/teams` — Team list with squad detail pages
-- `/{league}/teams/{slug}` — Individual team page with roster and match history
-- `/{league}/match/{slug}` — Match detail page with scores, venue, and referee info
-
-### Available Leagues
-
-| League | Slug | Status |
-|--------|------|--------|
-| Premier League | `premier-league` | Starts Aug 22, 2026 |
-| La Liga | `la-liga` | Starts Aug 16, 2026 |
-| Serie A | `serie-a` | Starts Aug 23, 2026 |
-| Bundesliga | `bundesliga` | Starts Aug 22, 2026 |
-| Ligue 1 | `ligue-1` | Starts Aug 16, 2026 |
-| Eredivisie | `eredivisie` | Starts Aug 9, 2026 |
-| Primeira Liga | `primeira-liga` | Starts Aug 9, 2026 |
-| Championship | `championship` | Starts Aug 1, 2026 |
-| Campeonato Brasileiro Série A | `brasileirao` | Active (in progress) |
-
-Leagues that haven't started yet display "Season hasn't started yet" with their start date. Active leagues auto-fetch match data. Each league activates 3 days before its start date to load upcoming fixtures.
-
-### Notable Articles
-
-- [**Ronaldo's 975 Career Goals: Complete Breakdown**](https://playfloodlight.com/articles/ronaldo-900-career-goals-complete-breakdown) — Every goal Cristiano Ronaldo has scored in his career by club, competition, season, milestone, and records held.
-- [**World Cup 2026 Daily Recap — June 28**](https://playfloodlight.com/articles/world-cup-2026-june-28-recap) — Argentina finish group stage perfect, Algeria vs Austria 3-3 thriller, Canada win first knockout match.
-- [**World Cup 2026 Daily Recap — June 29**](https://playfloodlight.com/articles/world-cup-2026-june-29-recap) — Paraguay beat Germany on penalties; Brazil come from behind to beat Japan 2-1.
-- [**Morocco at the World Cup 2026**](https://playfloodlight.com/articles/morocco-world-cup-2026-campaign-and-history) — Morocco's unbeaten campaign, key players, and football culture.
-
-## Data Source
-
-- Primary API: football-data.org (v4)
-- Leagues: Premier League (2021), La Liga (2014), Serie A (2019), Bundesliga (2002), Ligue 1 (2015), Eredivisie (2003), Primeira Liga (2017), Championship (2016), Brasileirão (2013)
-- Archive: FIFA World Cup 2026 (competition ID 2000) — match pages preserved at `/worldcup/{slug}`
-- Cache: Vercel KV with TTLs of 30s (fixtures), 5min (standings), 10min (scorers), 24hr (teams)
-- Stadium data stored in Supabase
-- API rate limit rules enforced: `.claude/rules/api-rate-limits.md`
-
-## Tech Stack
-
-- Framework: Next.js 14+ with App Router
-- Styling: Tailwind CSS
-- Fonts: Space Grotesk (headings), DM Sans (body)
-- Hosting: Vercel
-- Domain: playfloodlight.com
-- Analytics: Vercel Analytics
+- [World Cup 2026 articles](https://playfloodlight.com/articles): Match recaps and player stories from the 2026 FIFA World Cup.
+- [World Cup 2026 stadium guides](https://playfloodlight.com/stadiums): Fan guides to tournament stadiums in the US, Canada and Mexico.

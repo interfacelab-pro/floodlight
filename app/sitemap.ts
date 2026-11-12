@@ -5,17 +5,19 @@ import type { MetadataRoute } from "next";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://playfloodlight.com";
-  const now = new Date();
+  // Bump this when the coaching pages change, so search engines know to re-read them.
+  const coachingUpdated = new Date("2026-11-13");
 
   const corePages: MetadataRoute.Sitemap = [
-    { url: baseUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },
-    { url: `${baseUrl}/practice-plan`, lastModified: now, changeFrequency: "weekly", priority: 0.9 },
+    { url: baseUrl, lastModified: coachingUpdated, changeFrequency: "weekly", priority: 1 },
+    { url: `${baseUrl}/practice-plan`, lastModified: coachingUpdated, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/policy`, lastModified: coachingUpdated, changeFrequency: "yearly", priority: 0.2 },
   ];
 
   // Archived World Cup 2026 content
   const archive: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/articles`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
-    { url: `${baseUrl}/stadiums`, lastModified: now, changeFrequency: "monthly", priority: 0.3 },
+    { url: `${baseUrl}/articles`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${baseUrl}/stadiums`, changeFrequency: "yearly", priority: 0.3 },
     ...articles.map((a) => ({
       url: `${baseUrl}/articles/${a.slug}`,
       changeFrequency: "yearly" as const,
