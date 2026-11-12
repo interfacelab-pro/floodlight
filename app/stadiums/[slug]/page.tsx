@@ -36,21 +36,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const stadium = await getStadiumBySlug(slug);
-  if (!stadium) return { title: "Stadium Not Found — Floodlight" };
+  if (!stadium) return { title: "Stadium Not Found" };
 
   const ogUrl = `/api/og?type=article&title=${encodeURIComponent(stadium.name + " Fan Guide")}&date=${encodeURIComponent(stadium.city + ", " + stadium.country)}&category=Stadium+Guide`;
   return {
-    title: `${stadium.name} Fan Guide — Floodlight`,
+    title: `${stadium.name} Fan Guide`,
     description: `${stadium.description.slice(0, 155)}`,
     alternates: { canonical: `https://playfloodlight.com/stadiums/${slug}` },
     openGraph: {
-      title: `${stadium.name} Fan Guide — Floodlight`,
+      title: `${stadium.name} Fan Guide`,
       description: `${stadium.description.slice(0, 155)}`,
       images: [{ url: ogUrl, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${stadium.name} Fan Guide — Floodlight`,
+      title: `${stadium.name} Fan Guide`,
       images: [ogUrl],
     },
   };

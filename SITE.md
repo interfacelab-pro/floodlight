@@ -1,95 +1,90 @@
 # Floodlight
 
-> Live scores, fixtures, and standings for top football leagues.
+> Free practice plans for the parents who said yes to coaching youth soccer (U6 to U12).
+
+## Who it's for
+First-time volunteer coaches in the US, usually a parent, with no coaching background and 20 minutes before practice. The site gives them a ready-to-run practice: timed, with field pictures, what to say out loud, and how to make each drill easier or harder.
+
+Why this direction (decided November 2026): the old live-scores site got 14 clicks from Google in 5 months and couldn't compete with Google's own score boxes. Practice planning is a tool, not a news article, so Google's AI answers can't replace it. US youth soccer sign-ups rose after the 2026 World Cup.
 
 ## Brand Identity
-- **Personality:** Fast, focused, reliable — like a stadium floodlight cutting through the dark
-- **Theme:** "Stadium Night" — a dark, broadcast-app look with a warm red floodlight glow radiating from the top of every page and a faint grain texture for warmth
-- **Colors:** Dark background (`#0c0a09`), light text (`#f5f5f4`), red accent (`#dc2626`), green for live matches (`#22c55e`), card surfaces one shade lighter than the background (`#1c1917`)
-- **Fonts:** Space Grotesk (headlines) + DM Sans (body)
+- **Personality:** Friendly, practical, calm. Like an experienced coach handing you their clipboard.
+- **Look:** Light "paper and pitch" style. Off-white paper background, deep pitch-green panels, training-cone orange for buttons and highlights. A clipboard illustration and cone logo.
+- **Colors:**
+  - Paper background `#f6f3ea`, ink text `#16241b`, muted text `#56645a`
+  - Pitch green `#1d5a34` (buttons, headings), deep green `#123a22` (dark panels)
+  - Cone orange `#f26a21` (main call-to-action buttons, "say this" boxes). Never used for small text.
+- **Fonts:** Bricolage Grotesque (headlines) + Atkinson Hyperlegible (body text, chosen because it stays readable on a phone in bright sun)
+- **Why light, not dark:** coaches read plans on phones outside in daylight and print them on paper.
 
 ## Pages
+- **Homepage** (`/`): Big headline ("You said yes to coaching. We've got Tuesday's practice."), a clipboard showing a real example plan, quick buttons for each age group, How it works, four promises, what to expect at each age, and a weekly-email signup.
+- **Practice Plan Builder** (`/practice-plan`): The main tool. Coaches pick:
+  1. Age group (U6, U8, U10, U12)
+  2. Number of kids (2 to 24)
+  3. Practice length (45, 60 or 75 minutes)
+  4. Focus (dribbling, passing, shooting, defending, or just have fun)
 
-### League Pages (dynamic `/{league}`)
-The site now supports multiple leagues via dynamic routing. The primary league is Premier League, accessible at `/premier-league`.
+  They get a full plan: warm-up, two activities, water breaks, a game and a closing huddle, adding up to exactly their session length. Each drill shows a field diagram, numbered steps, three things to say out loud, easier/harder options, space and equipment. Buttons: **Swap drill**, **New mix**, **Print**, **Share**, and **Email this plan to yourself** (with an optional "send me a plan every week" tick box).
+  - The whole plan is saved in the page link, so coaches can bookmark or share it. Example: `/practice-plan?age=u8&players=10&length=60&focus=dribbling&drills=...`
+  - Linking to `/practice-plan?age=u10` opens the builder with that age already picked.
+- **Privacy Policy** (`/policy`): Rewritten Nov 2026 for the coaching site. Covers plan emails, the weekly list, and the fact that we never collect information about children.
 
-- **Fixtures** (`/{league}`) — All matches for the selected league, grouped into Live Now, Today's Matches, Full Time, Upcoming. Auto-refreshes every 60 seconds. Shows date, team crests, score, and status.
-- **Standings** (`/{league}/standings`) — Single league table with points, goal difference, and qualification/relegation zones.
-- **Stats** (`/{league}/stats`) — Top scorers leaderboard with goals, assists, penalties, and matches played.
-- **Teams** (`/{league}/teams`) — Browse all teams in the league. Each team has a detail page at `/{league}/teams/{team-name}` with full squad roster, match results, and JSON-LD structured data.
-- **Match Detail** (`/{league}/match/[slug]`) — Individual match view with team crests, score, time, venue, referee info, and LIVE/Full Time/Upcoming status.
+### Archived World Cup 2026 section (kept online, not in the main menu)
+- **Articles** (`/articles`) and **Stadium guides** (`/stadiums`) still work and keep their original dark look. They're linked from the footer as "World Cup 2026 archive".
 
-### Archived World Cup (`/worldcup/[slug]`)
-World Cup match detail pages are preserved at their original URLs (accessible directly but not featured in the main navigation or league switchers).
+### Retired (Nov 2026)
+The live scores, standings, stats, teams and World Cup match pages were removed. Their old links now redirect:
+- League pages (`/premier-league`, `/la-liga`, etc.), `/standings`, `/stats`, `/teams` → homepage
+- `/worldcup/...` match pages → `/articles`
+- `www.playfloodlight.com` → `playfloodlight.com` (so Google sees one address, not two)
 
-### Global Pages (in the top navigation)
-- **Matches** (`/`) — All club league matches, grouped by Live Now, Upcoming, and Recent Results with league filter.
-- **Standings** (`/standings`) — League standings with switcher for all club leagues.
-- **Stats** (`/stats`) — Top scorers with switcher for all club leagues.
-- **Teams** (`/teams`) — Team rosters with switcher for all club leagues.
-- **Stadiums** (`/stadiums`) — Fan guide for iconic stadiums across the Americas. Updated with historical context, past-tense World Cup references, and FIFA Fan Festival spots removed.
-- **Articles** (`/articles`) — Blog posts with filter bar (All / Daily Recaps / Guides & Analysis).
-- **Privacy Policy** (`/policy`) — Site policy (in the footer).
+The site no longer calls the football-data.org scores service at all.
 
-### Available Leagues
-| League | Slug | Status |
-|--------|------|--------|
-| Premier League | `premier-league` | Active (season starts Aug 21) |
-| La Liga | `la-liga` | Configured (season starts Aug 16) |
-| Serie A | `serie-a` | Configured |
-| Bundesliga | `bundesliga` | Configured |
-| Ligue 1 | `ligue-1` | Configured |
-| Eredivisie | `eredivisie` | Configured |
-| Primeira Liga | `primeira-liga` | Configured |
-| Championship | `championship` | Configured |
-| Campeonato Brasileiro Série A | `brasileirao` | Configured (in progress, matchday 19) |
-| FIFA World Cup 2026 | `worldcup-2026` | Archived (ended July 19) |
+## The drill library
+- 40 drills in `lib/coaching/drills.ts`: 11 warm-ups, 21 activities, 8 games.
+- Each drill lists which ages it suits, what it works on, how fun it is (1–3), minimum players, setup, steps, things to say, easier/harder, equipment, and which field picture to draw.
+- Game formats follow US Soccer's small-sided recommendations (U6 3v3/4v4, U8 4v4, U10 7v7, U12 9v9). Age group details are in `lib/coaching/ages.ts`.
 
-## API Routes
-- `/api/fixtures?league={slug}` — Returns fixtures for a league (defaults to World Cup)
-- `/api/standings` — Returns World Cup standings
-- `/api/scorers` — Returns World Cup top scorers
-- `/api/match/[id]` — Returns a single match's data
-- `/api/daily-digest` — Daily recap management
-- `/api/stadiums` — Stadium data
-- `/api/subscribe` — Newsletter subscription
-- `/api/unsubscribe` — Unsubscribe
-- `/api/send-digest` — Send digest email
+## Components (in `components/coach/`)
+- **Wordmark**: the cone logo + "Floodlight" name
+- **PlanBuilder**: the four-question form and the finished plan with all its buttons
+- **DrillBlock**: one drill inside a plan
+- **DrillDiagram**: draws the top-down field pictures (players, cones, goals, pass and run arrows)
+- **PlanTimeline**: the coloured bar showing how the minutes are split
+- **EmailPlanForm**: "Email this plan to yourself" box
+- **WeeklySignup**: weekly email signup on the homepage
+- **Nav** (`components/Nav.tsx`): logo, "How it works" and a green "Build a practice" button
 
-## Data Sources
-- **football-data.org** (v4) — Single data source for all leagues and competitions
-- **Caching:** Vercel KV with TTL per data type (30s fixtures, 5min standings, 10min scorers). Keys are namespaced per league (`fixtures:2021`, `standings:2021`, etc.)
-- **API Keys:** Set via `FOOTBALL_DATA_KEY` in `.env.local`
-
-## Components
-- **Nav** — Sticky dark top bar with Floodlight logo (links to homepage) and six nav links: Matches, Standings, Stats, Teams, Stadiums, Articles
-- **LiveFixtures** — Client component that fetches fixtures and polls for live updates. Accepts `leagueSlug` and `competitionId` for league-specific data
-- **MatchCard** — Single match row on a dark surface. Links to match detail with league-aware URLs
-- **LeagueTable** — Single-table standings view for league competitions (with UCL/relegation zone highlighting)
-- **GroupTable** — Multi-group standings view for World Cup-style competitions
-- **LiveBadge** — Status badge for match detail pages
-- **Countdown** — Live countdown timer for upcoming matches
-- **LocalTimeDisplay** — UTC to local timezone conversion
-- **MatchPoll** — Match prediction polls
-- **BackLink** — Client back-link component
-- **ClientLink** — Client-side navigation wrapper
-- **NewsletterSignup** — Email signup form
+## Email
+- **Email a plan** (`/api/email-plan`): rebuilds the plan on the server and sends it through Resend. Protected against spam with a hidden bot trap and limits (8 emails per hour per visitor, 4 per hour per address).
+- **Weekly list** (`/api/subscribe`): adds the email to the `subscribers` table in Supabase and sends a welcome email. The same list the World Cup newsletter used.
+- Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
-- July 20, 2026: **Multi-league architecture implemented** — added dynamic `/{league}` routing for Premier League (and 9 other leagues configurable in `lib/constants.ts`). API layer generalized with `competitionId` parameter and namespaced KV cache keys. Nav now has a league selector dropdown. Homepage (`/`) redirects to `/premier-league`. World Cup content preserved at original URLs. New `LeagueTable` component for single-table standings. Newsletter and layout metadata made league-agnostic.
-- July 24, 2026: **World Cup removed from main pages** — Matches, Standings, Stats, and Teams now all show club league content only. League switchers exclude World Cup. World Cup match detail URLs (`/worldcup/[slug]`) still work if visited directly.
-- July 24, 2026: **API rate limit audit & hardening** — Removed all `force=true` from API routes (fixtures, teams) so KV cache protects football-data.org. Added `revalidate` to all 8 league-specific dynamic pages. Changed `Promise.all` to sequential in team detail pages. LiveFixtures polling capped at 4 hours max. Created `.claude/rules/api-rate-limits.md` as the permanent reference for all future development.
-- July 24, 2026: **Smart default league** — Standings, Stats, and Teams pages now default to the first active league (currently Brasileirão) instead of Premier League, so users see data immediately when the page loads. When Premier League's season starts (Aug 22), it will automatically become the default.
-- July 24, 2026: **"Load more" for upcoming matches** — The Upcoming section now shows 5 matches initially with a "Load more" text link (matching the original World Cup style). Increases by 10 per click. Resets when switching leagues. Same treatment added to Recent Results.
+- November 13, 2026: Corrected the hosting notes: the live site runs on Vercel, not Cloudflare.
+- November 12, 2026: **Rebuilt Floodlight as a youth soccer coaching tool.** New light theme, new homepage, Practice Plan Builder with 40 drills and field diagrams, print/share/email, weekly email signup, new privacy policy. Retired all live score pages with redirects. Old World Cup articles and stadium guides kept as an archive.
+- November 12, 2026: Moved the Google Search Console report into a new `private-reports/` folder (outside `public/`, so it never gets published) and told git to ignore that folder. Put any future analytics exports there.
+- July 2026: Multi-league live scores (now retired).
 
 ## How to Customize
-- **To change colors:** Edit `app/globals.css` — the `:root` variables control the whole theme.
-- **To add a new league:** Add an entry to the `LEAGUES` array in `lib/constants.ts` — the dynamic routes handle it automatically.
-- **To change the default league:** Update `DEFAULT_LEAGUE` in `lib/constants.ts`.
-- **To swap API key:** Update `FOOTBALL_DATA_KEY` in `.env.local`
+- **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
+- **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`.
+- **To change session timings:** Edit `TIMINGS` in `lib/coaching/plan.ts`.
 - **To add a new page:** Create a folder in `app/` with a `page.tsx` file.
+
+## What's next (the plan)
+1. ~~Practice Plan Builder~~ ✅
+2. A page for every drill (`/drills/sharks-and-minnows`) so each one can be found on Google
+3. Age-group guides ("Coaching U8 soccer: what to expect")
+4. "First Season" survival kit, including a fair playing-time rotation tool
+5. Automatic weekly plan emails
+6. Earning money: equipment affiliate links, then an optional paid plan
 
 ## Deployment
 - **Domain:** playfloodlight.com
-- **Hosting:** Vercel
-- **Analytics:** Vercel Analytics
+- **Hosting:** Vercel (team "interfacelabpro-4696s-projects", project "floodlight"). Connected to GitHub: every change merged into `main` goes live automatically, and every pull request gets a private preview link (you need to be signed in to Vercel to open it).
+- **Domains:** `playfloodlight.com` and `www.playfloodlight.com` are both on Vercel. The site itself sends `www` visitors to `playfloodlight.com`.
+- **Settings (API keys):** in Vercel → floodlight → Environment Variables. Email needs `RESEND_API_KEY` and `RESEND_FROM_EMAIL`; the email list needs the three `SUPABASE` keys.
+- The project also contains Cloudflare files (`wrangler.jsonc`, `npm run deploy`) from an earlier experiment. They're not used for the live site.
+- **Analytics:** Google Tag Manager (Google Analytics + Microsoft Clarity), Vercel Analytics component

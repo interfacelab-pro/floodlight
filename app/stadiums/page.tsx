@@ -3,7 +3,7 @@ import { getStadiums } from "@/lib/stadiums";
 import { Building2, Users, Trophy } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Stadium Guides — Floodlight",
+  title: "Stadium Guides",
   description:
     "Your complete guide to iconic football stadiums across the Americas. Find the best bars, restaurants, and transport tips for match day.",
   alternates: { canonical: "https://playfloodlight.com/stadiums" },

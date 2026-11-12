@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import PlanBuilder from "@/components/coach/PlanBuilder";
+import { normaliseDrills, parsePlanParams } from "@/lib/coaching/plan";
+
+export const metadata: Metadata = {
+  title: "Soccer Practice Plan Builder for U6, U8, U10 & U12",
+  description:
+    "Build a free, timed youth soccer practice plan in under a minute. Pick age, number of kids, length and focus. Get drills with diagrams, what to say, and easier or harder options.",
+  alternates: { canonical: "/practice-plan" },
+};
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
+
+export default async function PracticePlanPage({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const { input, drills, hasPlan } = parsePlanParams(params);
+  const initialDrills = hasPlan ? normaliseDrills(input, drills) : null;
+
+  return (
+    <div className="paper-grain">
+      <div className="mx-auto max-w-6xl px-4 pb-6 pt-10 sm:px-6 sm:pt-14 print:hidden">
+        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Practice Plan Builder</p>
+        <h1 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">
+          {initialDrills ? "Your practice is ready." : "A full practice in under a minute."}
+        </h1>
+        {!initialDrills && (
+          <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">
+            Timed, with field pictures and the exact words to use. Every kid keeps moving, nobody waits in a line.
+          </p>
+        )}
+      </div>
+      <PlanBuilder key={initialDrills?.join(",") ?? "new"} initialInput={input} initialDrills={initialDrills} />
+    </div>
+  );
+}
