@@ -10,6 +10,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, lastModified: coachingUpdated, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/practice-plan`, lastModified: coachingUpdated, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/first-season`, lastModified: coachingUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/playing-time`, lastModified: coachingUpdated, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/guides`, lastModified: coachingUpdated, changeFrequency: "monthly", priority: 0.8 },
     ...GUIDES.map((g) => ({
       url: `${baseUrl}/guides/${g.slug}`,
