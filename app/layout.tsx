@@ -5,6 +5,30 @@ import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
 import Wordmark from "@/components/coach/Wordmark";
+import JsonLd from "@/components/JsonLd";
+
+// Who we are, for search engines and AI assistants. Shown on every page.
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://playfloodlight.com/#organization",
+      name: "Floodlight",
+      url: "https://playfloodlight.com",
+      logo: "https://playfloodlight.com/apple-icon",
+      description: "Free soccer practice plans for volunteer youth coaches (U6 to U12).",
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://playfloodlight.com/#website",
+      name: "Floodlight",
+      url: "https://playfloodlight.com",
+      inLanguage: "en-US",
+      publisher: { "@id": "https://playfloodlight.com/#organization" },
+    },
+  ],
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -36,13 +60,18 @@ export const metadata: Metadata = {
     "Tell us your team's age, size and what to work on. Get a timed, ready-to-run soccer practice plan for U6, U8, U10 or U12. Free, no sign-up.",
   icons: {
     icon: "/favicon.png",
-    apple: "/favicon.png",
   },
   openGraph: {
     title: "Floodlight: Free Youth Soccer Practice Plans",
     description: "A ready-to-run practice for your team in under a minute. Built for first-time volunteer coaches.",
     type: "website",
     siteName: "Floodlight",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Floodlight: Free Youth Soccer Practice Plans",
+    description: "A ready-to-run practice for your team in under a minute. Built for first-time volunteer coaches.",
   },
 };
 
@@ -54,6 +83,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="font-[family-name:var(--font-body)] antialiased">
+        <JsonLd data={SITE_JSON_LD} />
         <Script src="https://cmp.osano.com/seU4GyHYxk/967c303e-0bd1-45c8-9428-7da9109b697e/osano.js" strategy="afterInteractive" />
         <Script id="gtm" strategy="afterInteractive" dangerouslySetInnerHTML={{
           __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6KJSGTN');`,

@@ -62,6 +62,7 @@ The site no longer calls the football-data.org scores service at all.
 - Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
+- November 13, 2026: **Search engine and AI assistant (SEO/AEO) improvements.** Added "Coach questions" answer sections to the homepage (8 questions) and builder page (4 questions), with matching question-and-answer data for Google. Added business and website details for search engines on every page, app details on the builder page, a branded share image for links sent on WhatsApp, Facebook, X and so on, a square logo icon, and a rewritten `llms.txt` (the summary AI assistants read). robots.txt now keeps search engines out of `/api/`, and the sitemap stops claiming archive pages change every day.
 - November 13, 2026: **Fixed buttons and links that did nothing when clicked.** The Osano cookie banner blocks the code Next.js loads when moving between pages, so links now do a normal full page load. Also gave the World Cup archive page its own Google title.
 - November 13, 2026: Corrected the hosting notes: the live site runs on Vercel, not Cloudflare.
 - November 12, 2026: **Rebuilt Floodlight as a youth soccer coaching tool.** New light theme, new homepage, Practice Plan Builder with 40 drills and field diagrams, print/share/email, weekly email signup, new privacy policy. Retired all live score pages with redirects. Old World Cup articles and stadium guides kept as an archive.
@@ -73,6 +74,10 @@ The site no longer calls the football-data.org scores service at all.
 - **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`.
 - **To change session timings:** Edit `TIMINGS` in `lib/coaching/plan.ts`.
 - **To add a new page:** Create a folder in `app/` with a `page.tsx` file.
+- **To edit the coach questions and answers:** Edit `lib/coaching/faq.ts`. `HOME_FAQ` is on the homepage, `BUILDER_FAQ` is on the builder page. Start each answer with the direct answer in one sentence, because Google and AI assistants often quote just that sentence.
+- **To change the share image** (the picture shown when someone shares a link): edit `app/opengraph-image.tsx`.
+- **To update what AI assistants read about the site:** edit `public/llms.txt`.
+- **When you change the coaching pages,** update the `coachingUpdated` date in `app/sitemap.ts` so search engines re-read them.
 - **Links between pages:** use a plain `<a href="...">`, not Next.js `<Link>`. The Osano cookie banner blocks the code `<Link>` needs, so `<Link>` clicks silently do nothing on the live site.
 
 ## What's next (the plan)

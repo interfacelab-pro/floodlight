@@ -6,6 +6,9 @@ import { DRILLS } from "@/lib/coaching/drills";
 import DrillDiagram from "@/components/coach/DrillDiagram";
 import PlanTimeline, { blockColor } from "@/components/coach/PlanTimeline";
 import WeeklySignup from "@/components/coach/WeeklySignup";
+import FaqSection from "@/components/coach/FaqSection";
+import JsonLd from "@/components/JsonLd";
+import { HOME_FAQ, faqJsonLd } from "@/lib/coaching/faq";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -40,6 +43,7 @@ export default function Home() {
 
   return (
     <div className="overflow-x-clip">
+      <JsonLd data={faqJsonLd(HOME_FAQ)} />
       {/* ── Hero ── */}
       <section className="paper-grain relative">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-20">
@@ -192,6 +196,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── Questions coaches ask (also used for Google and AI answers) ── */}
+      <FaqSection faqs={HOME_FAQ} title="Answers for first-time youth soccer coaches." />
 
       {/* ── Weekly email ── */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
