@@ -62,6 +62,7 @@ The site no longer calls the football-data.org scores service at all.
 - Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
+- November 13, 2026: Corrected the hosting notes: the live site runs on Vercel, not Cloudflare.
 - November 12, 2026: **Rebuilt Floodlight as a youth soccer coaching tool.** New light theme, new homepage, Practice Plan Builder with 40 drills and field diagrams, print/share/email, weekly email signup, new privacy policy. Retired all live score pages with redirects. Old World Cup articles and stadium guides kept as an archive.
 - November 12, 2026: Moved the Google Search Console report into a new `private-reports/` folder (outside `public/`, so it never gets published) and told git to ignore that folder. Put any future analytics exports there.
 - July 2026: Multi-league live scores (now retired).
@@ -82,5 +83,8 @@ The site no longer calls the football-data.org scores service at all.
 
 ## Deployment
 - **Domain:** playfloodlight.com
-- **Hosting:** Cloudflare via OpenNext (`npm run deploy`)
+- **Hosting:** Vercel (team "interfacelabpro-4696s-projects", project "floodlight"). Connected to GitHub: every change merged into `main` goes live automatically, and every pull request gets a private preview link (you need to be signed in to Vercel to open it).
+- **Domains:** `playfloodlight.com` and `www.playfloodlight.com` are both on Vercel. The site itself sends `www` visitors to `playfloodlight.com`.
+- **Settings (API keys):** in Vercel → floodlight → Environment Variables. Email needs `RESEND_API_KEY` and `RESEND_FROM_EMAIL`; the email list needs the three `SUPABASE` keys.
+- The project also contains Cloudflare files (`wrangler.jsonc`, `npm run deploy`) from an earlier experiment. They're not used for the live site.
 - **Analytics:** Google Tag Manager (Google Analytics + Microsoft Clarity), Vercel Analytics component
