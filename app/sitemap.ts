@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { DRILLS } from "@/lib/coaching/drills";
+import { GUIDES } from "@/lib/coaching/guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://playfloodlight.com";
@@ -9,6 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: baseUrl, lastModified: coachingUpdated, changeFrequency: "weekly", priority: 1 },
     { url: `${baseUrl}/practice-plan`, lastModified: coachingUpdated, changeFrequency: "weekly", priority: 0.9 },
+    { url: `${baseUrl}/guides`, lastModified: coachingUpdated, changeFrequency: "monthly", priority: 0.8 },
+    ...GUIDES.map((g) => ({
+      url: `${baseUrl}/guides/${g.slug}`,
+      lastModified: coachingUpdated,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     { url: `${baseUrl}/drills`, lastModified: coachingUpdated, changeFrequency: "weekly", priority: 0.8 },
     ...DRILLS.map((d) => ({
       url: `${baseUrl}/drills/${d.slug}`,

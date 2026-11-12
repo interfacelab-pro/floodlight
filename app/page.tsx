@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AGE_GROUPS } from "@/lib/coaching/ages";
+import { guideForAge } from "@/lib/coaching/guides";
 import { buildPlan, planToSearch, type PlanInput } from "@/lib/coaching/plan";
 import { getDrill } from "@/lib/coaching/drills";
 import { DRILLS } from "@/lib/coaching/drills";
@@ -183,19 +184,20 @@ export default function Home() {
           <h2 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">What to expect at each age</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AGE_GROUPS.map((a) => (
-              <a
-                key={a.id}
-                href={`/practice-plan?age=${a.id}`}
-                className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-transform hover:-translate-y-1"
-              >
+              <div key={a.id} className="flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5">
                 <div className="flex items-baseline justify-between">
                   <span className="font-[family-name:var(--font-display)] text-4xl font-extrabold text-[var(--pitch)]">{a.label}</span>
                   <span className="text-sm font-bold text-[var(--muted)]">{a.years}</span>
                 </div>
                 <p className="mt-3 text-sm font-bold">Plays {a.gameFormat}</p>
                 <p className="mt-2 flex-1 text-sm text-[var(--muted)]">{a.bigIdea}</p>
-                <span className="mt-4 text-sm font-bold text-[var(--pitch)] group-hover:underline">Build a {a.label} practice →</span>
-              </a>
+                <a href={`/practice-plan?age=${a.id}`} className="mt-4 text-sm font-bold text-[var(--pitch)] hover:underline">
+                  Build a {a.label} practice →
+                </a>
+                <a href={`/guides/${guideForAge(a.id).slug}`} className="mt-1 text-sm font-bold text-[var(--muted)] hover:text-[var(--foreground)] hover:underline">
+                  Read the {a.label} coaching guide
+                </a>
+              </div>
             ))}
           </div>
         </div>

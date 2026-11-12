@@ -13,6 +13,7 @@ import {
   relatedDrills,
 } from "@/lib/coaching/drill-pages";
 import { faqJsonLd } from "@/lib/coaching/faq";
+import { guideForAge } from "@/lib/coaching/guides";
 import DrillDiagram, { DiagramLegend } from "@/components/coach/DrillDiagram";
 import DrillCard from "@/components/coach/DrillCard";
 import FaqSection from "@/components/coach/FaqSection";
@@ -117,6 +118,17 @@ export default async function DrillPage({ params }: { params: Params }) {
                 </div>
               ))}
             </dl>
+            <p className="mt-3 text-sm text-[var(--muted)]">
+              New to coaching?{" "}
+              {d.ages.map((a, i) => (
+                <span key={a}>
+                  {i > 0 && " · "}
+                  <a href={`/guides/${guideForAge(a).slug}`} className="font-bold text-[var(--pitch)] hover:underline">
+                    {a.toUpperCase()} guide
+                  </a>
+                </span>
+              ))}
+            </p>
 
             <section className="mt-10">
               <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight">How to set it up</h2>
