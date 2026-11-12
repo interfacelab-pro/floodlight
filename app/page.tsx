@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { AGE_GROUPS } from "@/lib/coaching/ages";
 import { buildPlan, planToSearch, type PlanInput } from "@/lib/coaching/plan";
 import { getDrill } from "@/lib/coaching/drills";
@@ -58,28 +57,28 @@ export default function Home() {
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <Link
+              <a
                 href="/practice-plan"
                 className="inline-flex items-center justify-center rounded-full bg-[var(--cone)] px-7 py-4 text-lg font-extrabold text-[var(--foreground)] shadow-[0_4px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5"
               >
                 Build my practice →
-              </Link>
-              <Link href={sampleLink} className="inline-flex items-center justify-center rounded-full px-5 py-4 font-bold underline decoration-[var(--cone)] decoration-2 underline-offset-4">
+              </a>
+              <a href={sampleLink} className="inline-flex items-center justify-center rounded-full px-5 py-4 font-bold underline decoration-[var(--cone)] decoration-2 underline-offset-4">
                 See an example plan
-              </Link>
+              </a>
             </div>
 
             <div className="mt-8">
               <p className="text-sm font-bold text-[var(--muted)]">Or jump straight to your age group:</p>
               <div className="mt-2 flex flex-wrap gap-2">
                 {AGE_GROUPS.map((a) => (
-                  <Link
+                  <a
                     key={a.id}
                     href={`/practice-plan?age=${a.id}`}
                     className="rounded-xl border-2 border-[var(--foreground)] bg-[var(--surface)] px-4 py-2 font-[family-name:var(--font-display)] text-lg font-extrabold transition-colors hover:bg-[var(--foreground)] hover:text-white"
                   >
                     {a.label}
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
@@ -176,7 +175,7 @@ export default function Home() {
           <h2 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">What to expect at each age</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AGE_GROUPS.map((a) => (
-              <Link
+              <a
                 key={a.id}
                 href={`/practice-plan?age=${a.id}`}
                 className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-transform hover:-translate-y-1"
@@ -188,7 +187,7 @@ export default function Home() {
                 <p className="mt-3 text-sm font-bold">Plays {a.gameFormat}</p>
                 <p className="mt-2 flex-1 text-sm text-[var(--muted)]">{a.bigIdea}</p>
                 <span className="mt-4 text-sm font-bold text-[var(--pitch)] group-hover:underline">Build a {a.label} practice →</span>
-              </Link>
+              </a>
             ))}
           </div>
         </div>

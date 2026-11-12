@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Atkinson_Hyperlegible } from "next/font/google";
 import "./globals.css";
-import Link from "next/link";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
@@ -72,9 +71,9 @@ export default function RootLayout({
               </p>
             </div>
             <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
-              <Link href="/practice-plan" className="hover:text-[var(--foreground)]">Practice Plan Builder</Link>
-              <Link href="/articles" className="hover:text-[var(--foreground)]">World Cup 2026 archive</Link>
-              <Link href="/policy" className="hover:text-[var(--foreground)]">Privacy</Link>
+              <a href="/practice-plan" className="hover:text-[var(--foreground)]">Practice Plan Builder</a>
+              <a href="/articles" className="hover:text-[var(--foreground)]">World Cup 2026 archive</a>
+              <a href="/policy" className="hover:text-[var(--foreground)]">Privacy</a>
               <span>&copy; {new Date().getFullYear()} Floodlight</span>
             </nav>
           </div>

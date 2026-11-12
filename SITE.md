@@ -62,6 +62,7 @@ The site no longer calls the football-data.org scores service at all.
 - Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
+- November 13, 2026: **Fixed buttons and links that did nothing when clicked.** The Osano cookie banner blocks the code Next.js loads when moving between pages, so links now do a normal full page load. Also gave the World Cup archive page its own Google title.
 - November 13, 2026: Corrected the hosting notes: the live site runs on Vercel, not Cloudflare.
 - November 12, 2026: **Rebuilt Floodlight as a youth soccer coaching tool.** New light theme, new homepage, Practice Plan Builder with 40 drills and field diagrams, print/share/email, weekly email signup, new privacy policy. Retired all live score pages with redirects. Old World Cup articles and stadium guides kept as an archive.
 - November 12, 2026: Moved the Google Search Console report into a new `private-reports/` folder (outside `public/`, so it never gets published) and told git to ignore that folder. Put any future analytics exports there.
@@ -72,6 +73,7 @@ The site no longer calls the football-data.org scores service at all.
 - **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`.
 - **To change session timings:** Edit `TIMINGS` in `lib/coaching/plan.ts`.
 - **To add a new page:** Create a folder in `app/` with a `page.tsx` file.
+- **Links between pages:** use a plain `<a href="...">`, not Next.js `<Link>`. The Osano cookie banner blocks the code `<Link>` needs, so `<Link>` clicks silently do nothing on the live site.
 
 ## What's next (the plan)
 1. ~~Practice Plan Builder~~ ✅
