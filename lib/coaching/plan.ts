@@ -30,7 +30,7 @@ export interface Plan {
 }
 
 // Minutes per block: warm-up, activity, water, activity, water, game, huddle
-const TIMINGS: Record<SessionLength, number[]> = {
+export const TIMINGS: Record<SessionLength, number[]> = {
   45: [8, 10, 2, 10, 0, 12, 3],
   60: [10, 12, 2, 12, 2, 18, 4],
   75: [10, 15, 2, 15, 2, 26, 5],

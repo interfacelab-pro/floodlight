@@ -74,6 +74,9 @@ export default function DrillBlock({ drill, label, start, minutes, note, action 
             <ul className="mt-0.5 list-disc pl-5 text-[var(--muted)]">
               {drill.equipment.map((e) => <li key={e}>{e}</li>)}
             </ul>
+            <a href={`/drills/${drill.slug}`} className="mt-3 inline-block font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-4 print:hidden">
+              Full drill guide →
+            </a>
           </div>
         </aside>
       </div>
