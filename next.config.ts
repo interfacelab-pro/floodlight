@@ -30,7 +30,12 @@ const nextConfig: NextConfig = {
       { source: "/stats", destination: "/", permanent: true },
       { source: "/teams", destination: "/", permanent: true },
       { source: "/teams/:slug*", destination: "/", permanent: true },
-      { source: "/worldcup/:slug*", destination: "/articles", permanent: true },
+      { source: "/worldcup/:slug*", destination: "/", permanent: true },
+      // World Cup articles, daily recaps and stadium guides were removed in Nov 2026
+      { source: "/articles", destination: "/", permanent: true },
+      { source: "/articles/:slug*", destination: "/", permanent: true },
+      { source: "/stadiums", destination: "/", permanent: true },
+      { source: "/stadiums/:slug*", destination: "/", permanent: true },
     ];
   },
 };

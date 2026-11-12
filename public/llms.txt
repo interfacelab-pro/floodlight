@@ -2,7 +2,7 @@
 
 > Free youth soccer practice plans for volunteer coaches of U6, U8, U10 and U12 teams. Pick your team's age, how many kids, how long practice is and one skill to work on, and get a timed, ready-to-run practice with field diagrams, the words to say, and easier or harder versions of every drill. No account needed.
 
-Floodlight is built for first-time coaches, usually a parent, with no coaching background. Game formats follow US Soccer's small-sided standards. The site used to show live football scores; that section was retired in November 2026.
+Floodlight is built for first-time coaches, usually a parent, with no coaching background. Game formats follow US Soccer's small-sided standards.
 
 ## Main pages
 
@@ -23,8 +23,3 @@ The builder reads its settings from the address, so you can link to a starting p
 - Game format: U6 3v3 or 4v4, U8 4v4 (no goalkeepers); U10 7v7, U12 9v9 (with goalkeepers).
 - Ball size: size 3 for U6 and U8, size 4 for U10 and U12.
 - A good practice shape at every age: warm-up with a ball, two short activities on one skill, a real game, a huddle. Keep explanations under 30 seconds and avoid drills where kids wait in lines.
-
-## Archive
-
-- [World Cup 2026 articles](https://playfloodlight.com/articles): Match recaps and player stories from the 2026 FIFA World Cup.
-- [World Cup 2026 stadium guides](https://playfloodlight.com/stadiums): Fan guides to tournament stadiums in the US, Canada and Mexico.
