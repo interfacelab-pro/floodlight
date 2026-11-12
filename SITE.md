@@ -28,6 +28,8 @@ Why this direction (decided November 2026): the old live-scores site got 14 clic
   They get a full plan: warm-up, two activities, water breaks, a game and a closing huddle, adding up to exactly their session length. Each drill shows a field diagram, numbered steps, three things to say out loud, easier/harder options, space and equipment. Buttons: **Swap drill**, **New mix**, **Print**, **Share**, and **Email this plan to yourself** (with an optional "send me a plan every week" tick box).
   - The whole plan is saved in the page link, so coaches can bookmark or share it. Example: `/practice-plan?age=u8&players=10&length=60&focus=dribbling&drills=...`
   - Linking to `/practice-plan?age=u10` opens the builder with that age already picked.
+- **Drill library** (`/drills`): All 40 drills, grouped into warm-ups, skill activities and games, with filter buttons for age and skill.
+- **Drill pages** (`/drills/sharks-and-minnows`, etc.): One page per drill, built for Google searches like "sharks and minnows soccer drill". Each has: a one-sentence answer saying what the drill is and who it's for, quick facts (ages, players, time, space), setup and equipment, numbered steps, what to say out loud, easier/harder versions, a field diagram, a "Build a practice with this drill" button, 5 common questions, and 3 similar drills.
 - **Privacy Policy** (`/policy`): Rewritten Nov 2026 for the coaching site. Covers plan emails, the weekly list, and the fact that we never collect information about children.
 
 - **Unsubscribe** (`/unsubscribe`): Where the "Unsubscribe" link in every email goes. Hidden from Google.
@@ -52,7 +54,9 @@ The site no longer calls the football-data.org scores service at all.
 - **PlanTimeline**: the coloured bar showing how the minutes are split
 - **EmailPlanForm**: "Email this plan to yourself" box
 - **WeeklySignup**: weekly email signup on the homepage
-- **Nav** (`components/Nav.tsx`): logo, "How it works" and a green "Build a practice" button
+- **Nav** (`components/Nav.tsx`): logo, "Drills", "How it works" (big screens only) and a green "Build a practice" button ("Build a plan" on phones)
+- **DrillCard**: a drill preview (diagram, name, ages, skill) that links to the drill's page
+- **DrillLibrary**: the age and skill filters plus the drill cards on `/drills`
 
 ## Email
 - **Email a plan** (`/api/email-plan`): rebuilds the plan on the server and sends it through Resend. Protected against spam with a hidden bot trap and limits (8 emails per hour per visitor, 4 per hour per address).
@@ -60,6 +64,7 @@ The site no longer calls the football-data.org scores service at all.
 - Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
+- November 13, 2026: **Added a page for every drill (step 2).** New drill library at `/drills` with age and skill filters, and 40 drill pages at `/drills/[name]`. Every drill in a practice plan now has a "Full drill guide" link. Added "Drills" to the top bar and "Drill library" to the footer, and listed all drill pages in the sitemap and `llms.txt`.
 - November 13, 2026: **Removed everything from the old football site,** including the World Cup articles, daily recaps, stadium guides and their photos, old setup scripts and notes, the old dark styling, and add-on packages only the old site used. Old addresses redirect to the homepage. The footer no longer links to an archive. The unsubscribe page now matches the new look.
 - November 13, 2026: **Search engine and AI assistant (SEO/AEO) improvements.** Added "Coach questions" answer sections to the homepage (8 questions) and builder page (4 questions), with matching question-and-answer data for Google. Added business and website details for search engines on every page, app details on the builder page, a branded share image for links sent on WhatsApp, Facebook, X and so on, a square logo icon, and a rewritten `llms.txt` (the summary AI assistants read). robots.txt now keeps search engines out of `/api/`, and the sitemap stops claiming archive pages change every day.
 - November 13, 2026: **Fixed buttons and links that did nothing when clicked.** The Osano cookie banner blocks the code Next.js loads when moving between pages, so links now do a normal full page load. Also gave the World Cup archive page its own Google title.
@@ -70,7 +75,8 @@ The site no longer calls the football-data.org scores service at all.
 
 ## How to Customize
 - **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
-- **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`.
+- **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`. The drill automatically gets its own page, a place in the library, the sitemap entry and its questions. Also add it to the "All drills" list in `public/llms.txt`.
+- **To change the wording on drill pages** (the opening sentence, the 5 questions, the similar-drills picks): edit `lib/coaching/drill-pages.ts`.
 - **To change session timings:** Edit `TIMINGS` in `lib/coaching/plan.ts`.
 - **To add a new page:** Create a folder in `app/` with a `page.tsx` file.
 - **To edit the coach questions and answers:** Edit `lib/coaching/faq.ts`. `HOME_FAQ` is on the homepage, `BUILDER_FAQ` is on the builder page. Start each answer with the direct answer in one sentence, because Google and AI assistants often quote just that sentence.
@@ -81,7 +87,7 @@ The site no longer calls the football-data.org scores service at all.
 
 ## What's next (the plan)
 1. ~~Practice Plan Builder~~ ✅
-2. A page for every drill (`/drills/sharks-and-minnows`) so each one can be found on Google
+2. ~~A page for every drill~~ ✅
 3. Age-group guides ("Coaching U8 soccer: what to expect")
 4. "First Season" survival kit, including a fair playing-time rotation tool
 5. Automatic weekly plan emails

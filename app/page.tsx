@@ -158,7 +158,11 @@ export default function Home() {
           Written for the parent holding the bag of balls.
         </h2>
         <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">
-          Not for pro academies. Every one of our {DRILLS.length} drills was picked because it works with a mixed group of kids, a few cones and one nervous adult.
+          Not for pro academies. Every one of our{" "}
+          <a href="/drills" className="font-bold text-[var(--foreground)] underline decoration-[var(--cone)] decoration-2 underline-offset-4">
+            {DRILLS.length} drills
+          </a>{" "}
+          was picked because it works with a mixed group of kids, a few cones and one nervous adult.
         </p>
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
           {PROMISES.map((p, i) => (

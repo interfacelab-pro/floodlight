@@ -9,16 +9,23 @@ export default function Nav() {
         </a>
         <nav className="flex items-center gap-1 sm:gap-2">
           <a
+            href="/drills"
+            className="inline-flex items-center rounded-full px-2 py-2 sm:px-3 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--foreground)]"
+          >
+            Drills
+          </a>
+          <a
             href="/#how-it-works"
-            className="hidden rounded-full px-3 py-2 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--foreground)] sm:inline-flex"
+            className="hidden items-center rounded-full px-3 py-2 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--foreground)] md:inline-flex"
           >
             How it works
           </a>
           <a
             href="/practice-plan"
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--pitch)] px-4 py-2 text-sm font-bold text-white shadow-[0_2px_0_var(--pitch-deep)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[var(--pitch)] px-4 py-2 text-sm font-bold text-white shadow-[0_2px_0_var(--pitch-deep)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
           >
-            Build a practice
+            <span className="sm:hidden">Build a plan</span>
+            <span className="hidden sm:inline">Build a practice</span>
           </a>
         </nav>
       </div>

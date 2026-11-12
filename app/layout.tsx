@@ -102,6 +102,7 @@ export default function RootLayout({
             </div>
             <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
               <a href="/practice-plan" className="hover:text-[var(--foreground)]">Practice Plan Builder</a>
+              <a href="/drills" className="hover:text-[var(--foreground)]">Drill library</a>
               <a href="/policy" className="hover:text-[var(--foreground)]">Privacy</a>
               <span>&copy; {new Date().getFullYear()} Floodlight</span>
             </nav>
