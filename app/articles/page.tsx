@@ -6,6 +6,8 @@ import ClientLink from "@/components/ClientLink";
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
+    title: "World Cup 2026 Archive: Articles & Daily Recaps",
+    description: "Floodlight's World Cup 2026 coverage: match recaps, player stories and daily digests from the tournament.",
     alternates: { canonical: "https://playfloodlight.com/articles" },
   };
 }
