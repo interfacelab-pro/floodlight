@@ -21,10 +21,10 @@ export default function Nav() {
             Age guides
           </a>
           <a
-            href="/#how-it-works"
+            href="/playing-time"
             className="hidden items-center rounded-full px-3 py-2 text-sm font-semibold text-[var(--muted)] transition-colors hover:text-[var(--foreground)] md:inline-flex"
           >
-            How it works
+            Playing time
           </a>
           <a
             href="/practice-plan"

@@ -203,6 +203,26 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── First season + playing time ── */}
+      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-24">
+        <div className="grid gap-4 md:grid-cols-2">
+          <a href="/first-season" className="group rounded-[32px] border border-[var(--line)] bg-[var(--surface)] p-8 transition-transform hover:-translate-y-1">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">First season kit</p>
+            <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight group-hover:underline">
+              Just volunteered? Start here.
+            </h2>
+            <p className="mt-2 text-[var(--muted)]">A checklist, a ready-to-send welcome email for parents, the gear list and an 8-week season plan.</p>
+          </a>
+          <a href="/playing-time" className="group rounded-[32px] bg-[var(--pitch)] p-8 text-white transition-transform hover:-translate-y-1">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Playing time planner</p>
+            <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight group-hover:underline">
+              Fair minutes for every kid, sorted before kick-off.
+            </h2>
+            <p className="mt-2 text-white/80">Type your players&apos; names. Get a sub card for game day. Keepers rotate too.</p>
+          </a>
+        </div>
+      </section>
+
       {/* ── Questions coaches ask (also used for Google and AI answers) ── */}
       <FaqSection faqs={HOME_FAQ} title="Answers for first-time youth soccer coaches." />
 

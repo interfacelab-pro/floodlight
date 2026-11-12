@@ -28,6 +28,10 @@ Why this direction (decided November 2026): the old live-scores site got 14 clic
   They get a full plan: warm-up, two activities, water breaks, a game and a closing huddle, adding up to exactly their session length. Each drill shows a field diagram, numbered steps, three things to say out loud, easier/harder options, space and equipment. Buttons: **Swap drill**, **New mix**, **Print**, **Share**, and **Email this plan to yourself** (with an optional "send me a plan every week" tick box).
   - The whole plan is saved in the page link, so coaches can bookmark or share it. Example: `/practice-plan?age=u8&players=10&length=60&focus=dribbling&drills=...`
   - Linking to `/practice-plan?age=u10` opens the builder with that age already picked.
+- **Playing time planner** (`/playing-time`): The game-day tool. Pick an age (U6/U8 4v4 in quarters, U10 7v7 and U12 9v9 in halves) or set your own players on the field, halves/quarters, minutes and how often you sub. Type player names (one per line), tap anyone who's missing, and get: a summary ("everyone plays about 32 of 50 minutes"), a **sub card** (who starts, who comes on and off at each sub) and a **who-plays-when grid** with minutes per child. Keepers rotate automatically, or pick one per half. Buttons: Shuffle (changes who starts), Copy (as text for a team chat) and Print.
+  - **Privacy:** names are saved only in the coach's own browser and never sent anywhere. The tool is hidden from Microsoft Clarity's session recordings (`data-clarity-mask`).
+  - **Fairness:** every child ends up within 5 minutes of each other (10 minutes for U12, which subs every 10). Keepers may rest longer in the half they're not in goal, so their total stays fair.
+- **First season kit** (`/first-season`): For brand-new coaches. A tick-off checklist in three stages (saved on the coach's device), a copy-and-paste welcome email for parents, a coach's gear list, an 8-week season plan (each week links to the builder with that week's focus), a game-day routine and 5 questions.
 - **Coaching guides** (`/guides`): A page listing the four age-group guides.
 - **Age-group guides** (`/guides/how-to-coach-u6-soccer`, `-u8-`, `-u10-`, `-u12-`): One guide per age for a parent who has just volunteered. Each has: a direct answer at the top, quick facts (format, goalkeepers, ball, field or heading rule, practice length), what kids that age are like, 4 things to work on and what to skip, a sample practice minute by minute (with links to each drill), game-day tips, common mistakes, 6 favourite drills for that age, 5 questions, and links to the other ages. Facts follow US Soccer guidance; anything leagues decide says "check your league".
 - **Drill library** (`/drills`): All 40 drills, grouped into warm-ups, skill activities and games, with filter buttons for age and skill.
@@ -56,9 +60,12 @@ The site no longer calls the football-data.org scores service at all.
 - **PlanTimeline**: the coloured bar showing how the minutes are split
 - **EmailPlanForm**: "Email this plan to yourself" box
 - **WeeklySignup**: weekly email signup on the homepage
-- **Nav** (`components/Nav.tsx`): logo, "Drills", "Age guides" and "How it works" (big screens only) and a green "Build a practice" button ("Build a plan" on phones)
+- **Nav** (`components/Nav.tsx`): logo, "Drills", "Age guides" and "Playing time" (big screens only) and a green "Build a practice" button ("Build a plan" on phones)
 - **DrillCard**: a drill preview (diagram, name, ages, skill) that links to the drill's page
 - **DrillLibrary**: the age and skill filters plus the drill cards on `/drills`
+- **RotationTool**: the playing-time planner (logic in `lib/coaching/rotation.ts`)
+- **SeasonChecklist**: the first-season checklist with ticks saved on the device
+- **CopyBox**: a text box with a Copy button (the parent welcome email)
 
 ## Email
 - **Email a plan** (`/api/email-plan`): rebuilds the plan on the server and sends it through Resend. Protected against spam with a hidden bot trap and limits (8 emails per hour per visitor, 4 per hour per address).
@@ -66,6 +73,7 @@ The site no longer calls the football-data.org scores service at all.
 - Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
+- November 13, 2026: **Added the First Season kit and Playing time planner (step 4).** New pages `/first-season` and `/playing-time`. Homepage has two new cards for them; the nav swaps "How it works" for "Playing time"; the footer links both; each age guide's game-day section links to the planner. Privacy policy now explains that player names and checklist ticks stay on the coach's device.
 - November 13, 2026: **Added age-group coaching guides (step 3).** Four guides at `/guides/how-to-coach-u6-soccer` (and u8, u10, u12) plus a `/guides` page. Linked from the homepage age cards ("Read the U8 coaching guide"), every drill page ("New to coaching? U8 guide"), the top bar on bigger screens and the footer. Also corrected the field sizes shown in plans to match US Soccer's small-sided figures (U8 about 30 × 20, U10 about 55 × 35, U12 about 75 × 47 yards).
 - November 13, 2026: **Added a page for every drill (step 2).** New drill library at `/drills` with age and skill filters, and 40 drill pages at `/drills/[name]`. Every drill in a practice plan now has a "Full drill guide" link. Added "Drills" to the top bar and "Drill library" to the footer, and listed all drill pages in the sitemap and `llms.txt`.
 - November 13, 2026: **Removed everything from the old football site,** including the World Cup articles, daily recaps, stadium guides and their photos, old setup scripts and notes, the old dark styling, and add-on packages only the old site used. Old addresses redirect to the homepage. The footer no longer links to an archive. The unsubscribe page now matches the new look.
@@ -79,6 +87,8 @@ The site no longer calls the football-data.org scores service at all.
 ## How to Customize
 - **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
 - **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`. The drill automatically gets its own page, a place in the library, the sitemap entry and its questions. Also add it to the "All drills" list in `public/llms.txt`.
+- **To change the playing-time presets** (players on the field, quarters or halves, sub timing per age): edit `FORMAT_PRESETS` in `lib/coaching/rotation.ts`.
+- **To edit the First Season kit** (checklist, parent email, gear list, 8-week plan): everything is at the top of `app/first-season/page.tsx`.
 - **To edit an age-group guide:** everything on the guide pages comes from `lib/coaching/guides.ts`. Change the text there. If you change a fact (like ball size or game format), also check `lib/coaching/ages.ts` and the homepage questions in `lib/coaching/faq.ts` so they still agree.
 - **To change the wording on drill pages** (the opening sentence, the 5 questions, the similar-drills picks): edit `lib/coaching/drill-pages.ts`.
 - **To change session timings:** Edit `TIMINGS` in `lib/coaching/plan.ts`.
@@ -93,7 +103,7 @@ The site no longer calls the football-data.org scores service at all.
 1. ~~Practice Plan Builder~~ ✅
 2. ~~A page for every drill~~ ✅
 3. ~~Age-group guides~~ ✅
-4. "First Season" survival kit, including a fair playing-time rotation tool
+4. ~~First Season kit and playing-time planner~~ ✅
 5. Automatic weekly plan emails
 6. Earning money: equipment affiliate links, then an optional paid plan
 

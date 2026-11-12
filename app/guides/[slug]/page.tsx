@@ -198,6 +198,12 @@ export default async function GuidePage({ params }: { params: Params }) {
               </li>
             ))}
           </ul>
+          <a
+            href="/playing-time"
+            className="mt-6 inline-flex rounded-full bg-[var(--pitch)] px-5 py-3 font-bold text-white hover:bg-[var(--pitch-deep)]"
+          >
+            Plan fair {age.label} playing time →
+          </a>
         </div>
         <div>
           <h2 className={H2}>Mistakes new {age.label} coaches make</h2>
