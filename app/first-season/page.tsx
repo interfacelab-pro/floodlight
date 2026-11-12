@@ -6,6 +6,7 @@ import JsonLd from "@/components/JsonLd";
 import { faqJsonLd, type Faq } from "@/lib/coaching/faq";
 import { FOCUS_OPTIONS } from "@/lib/coaching/ages";
 import type { Focus } from "@/lib/coaching/types";
+import { SEASON } from "@/lib/coaching/season";
 
 const BASE = "https://playfloodlight.com";
 
@@ -87,16 +88,6 @@ const GEAR: { item: string; note: string }[] = [
   { item: "Your plan", note: "On your phone or printed. A clipboard helps." },
 ];
 
-const SEASON: { week: number; focus: Focus; idea: string }[] = [
-  { week: 1, focus: "fun", idea: "Learn names, set the tone, everyone touches the ball a lot." },
-  { week: 2, focus: "dribbling", idea: "Keep the ball close and go." },
-  { week: 3, focus: "dribbling", idea: "Turns and changes of direction." },
-  { week: 4, focus: "shooting", idea: "Look at the goal, then shoot." },
-  { week: 5, focus: "passing", idea: "First passes and getting open." },
-  { week: 6, focus: "defending", idea: "Win the ball back as a team." },
-  { week: 7, focus: "passing", idea: "Pass or dribble? Making the choice." },
-  { week: 8, focus: "fun", idea: "Favourite games and a big end-of-season match." },
-];
 
 const FAQS: Faq[] = [
   {
