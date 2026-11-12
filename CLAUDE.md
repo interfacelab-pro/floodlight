@@ -45,7 +45,6 @@ You have specialized skills in `.claude/skills/`. **Use them constantly:**
 | **frontend-design** | Creating any visual component | Auto |
 | **animations** | Adding micro-interactions and motion | Auto |
 | **react-best-practices** | Performance optimization | Auto |
-| **daily-recap** | Writing/publishing a World Cup 2026 daily recap article | Auto |
 
 ### Workflow for Every Build Task
 

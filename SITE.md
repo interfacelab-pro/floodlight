@@ -30,13 +30,11 @@ Why this direction (decided November 2026): the old live-scores site got 14 clic
   - Linking to `/practice-plan?age=u10` opens the builder with that age already picked.
 - **Privacy Policy** (`/policy`): Rewritten Nov 2026 for the coaching site. Covers plan emails, the weekly list, and the fact that we never collect information about children.
 
-### Archived World Cup 2026 section (kept online, not in the main menu)
-- **Articles** (`/articles`) and **Stadium guides** (`/stadiums`) still work and keep their original dark look. They're linked from the footer as "World Cup 2026 archive".
+- **Unsubscribe** (`/unsubscribe`): Where the "Unsubscribe" link in every email goes. Hidden from Google.
 
-### Retired (Nov 2026)
-The live scores, standings, stats, teams and World Cup match pages were removed. Their old links now redirect:
-- League pages (`/premier-league`, `/la-liga`, etc.), `/standings`, `/stats`, `/teams` → homepage
-- `/worldcup/...` match pages → `/articles`
+### Removed (Nov 2026)
+Everything from the old football site is gone: live scores, standings, stats, teams, World Cup match pages, the World Cup articles and daily recaps, and the stadium guides. Their old links now send visitors to the homepage:
+- League pages (`/premier-league`, `/la-liga`, etc.), `/standings`, `/stats`, `/teams`, `/worldcup/...`, `/articles/...`, `/stadiums/...` → homepage
 - `www.playfloodlight.com` → `playfloodlight.com` (so Google sees one address, not two)
 
 The site no longer calls the football-data.org scores service at all.
@@ -58,10 +56,11 @@ The site no longer calls the football-data.org scores service at all.
 
 ## Email
 - **Email a plan** (`/api/email-plan`): rebuilds the plan on the server and sends it through Resend. Protected against spam with a hidden bot trap and limits (8 emails per hour per visitor, 4 per hour per address).
-- **Weekly list** (`/api/subscribe`): adds the email to the `subscribers` table in Supabase and sends a welcome email. The same list the World Cup newsletter used.
+- **Weekly list** (`/api/subscribe`): adds the email to the `subscribers` table in Supabase and sends a welcome email. It's the same list the old World Cup newsletter used, so older subscribers are on it too.
 - Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
+- November 13, 2026: **Removed everything from the old football site,** including the World Cup articles, daily recaps, stadium guides and their photos, old setup scripts and notes, the old dark styling, and add-on packages only the old site used. Old addresses redirect to the homepage. The footer no longer links to an archive. The unsubscribe page now matches the new look.
 - November 13, 2026: **Search engine and AI assistant (SEO/AEO) improvements.** Added "Coach questions" answer sections to the homepage (8 questions) and builder page (4 questions), with matching question-and-answer data for Google. Added business and website details for search engines on every page, app details on the builder page, a branded share image for links sent on WhatsApp, Facebook, X and so on, a square logo icon, and a rewritten `llms.txt` (the summary AI assistants read). robots.txt now keeps search engines out of `/api/`, and the sitemap stops claiming archive pages change every day.
 - November 13, 2026: **Fixed buttons and links that did nothing when clicked.** The Osano cookie banner blocks the code Next.js loads when moving between pages, so links now do a normal full page load. Also gave the World Cup archive page its own Google title.
 - November 13, 2026: Corrected the hosting notes: the live site runs on Vercel, not Cloudflare.

@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function UnsubscribeLayout({ children }: { children: React.ReactNode }) {
-  return <div className="legacy-dark">{children}</div>;
+  return children;
 }
