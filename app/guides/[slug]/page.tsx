@@ -156,7 +156,10 @@ export default async function GuidePage({ params }: { params: Params }) {
         </div>
         <div className="mt-4 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6">
           <h3 className="font-bold">Gear for a {age.label} team</h3>
-          <p className="mt-1 text-sm text-[var(--muted)]">Check what your league provides first. Many hand coaches a bag of balls and cones.</p>
+          <p className="mt-1 text-sm text-[var(--muted)]">
+            Check what your league provides first. Many hand coaches a bag of balls and cones.{" "}
+            <a href="/soccer-gear-guide" className="font-bold text-[var(--pitch)] hover:underline">Full gear guide →</a>
+          </p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {guideGear.map((k) => (
               <li key={k}>

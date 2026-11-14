@@ -191,7 +191,13 @@ export default function FirstSeasonPage() {
 
       <section id="gear" className="mx-auto max-w-6xl scroll-mt-24 px-4 py-14 sm:px-6">
         <h2 className={H2}>What&apos;s in a coach&apos;s bag</h2>
-        <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">Many leagues hand coaches a bag of balls and cones, so check before you buy anything.</p>
+        <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">
+          Many leagues hand coaches a bag of balls and cones, so check before you buy anything. For what players need, see the{" "}
+          <a href="/soccer-gear-guide" className="font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-4">
+            full gear guide
+          </a>
+          .
+        </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2">
           {GEAR.map((g) => (
             <li key={g.item} className="flex gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4">
