@@ -20,6 +20,8 @@ const SITE_JSON_LD = {
       url: "https://playfloodlight.com",
       logo: "https://playfloodlight.com/apple-icon",
       description: "Free soccer practice plans for volunteer youth coaches (U6 to U12).",
+      email: "hello@playfloodlight.com",
+      contactPoint: { "@type": "ContactPoint", email: "hello@playfloodlight.com", contactType: "customer support", availableLanguage: "English" },
     },
     {
       "@type": "WebSite",
@@ -91,18 +93,9 @@ export const metadata: Metadata = {
   icons: {
     icon: "/favicon.png",
   },
-  openGraph: {
-    title: "Floodlight: Free Youth Soccer Practice Plans",
-    description: "A ready-to-run practice for your team in under a minute. Built for first-time volunteer coaches.",
-    type: "website",
-    siteName: "Floodlight",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Floodlight: Free Youth Soccer Practice Plans",
-    description: "A ready-to-run practice for your team in under a minute. Built for first-time volunteer coaches.",
-  },
+  // Pages set their own share title and description through pageMeta() in lib/seo.ts.
+  openGraph: { type: "website", siteName: "Floodlight", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

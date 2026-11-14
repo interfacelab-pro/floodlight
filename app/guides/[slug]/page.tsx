@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { GUIDES, getGuide } from "@/lib/coaching/guides";
 import { getAgeGroup } from "@/lib/coaching/ages";
@@ -14,6 +15,7 @@ import { AFFILIATE_REL, GEAR, gearLink, type GearKey } from "@/lib/affiliate";
 
 const BASE = "https://playfloodlight.com";
 const PUBLISHED = "2026-11-13";
+const UPDATED = "2026-11-15";
 
 type Params = Promise<{ slug: string }>;
 
@@ -26,12 +28,7 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const g = getGuide((await params).slug);
   if (!g) return {};
-  return {
-    title: { absolute: g.title },
-    description: g.description,
-    alternates: { canonical: `/guides/${g.slug}` },
-    openGraph: { type: "article", title: g.title, description: g.description },
-  };
+  return pageMeta({ title: g.title, absoluteTitle: true, description: g.description, path: `/guides/${g.slug}`, type: "article" });
 }
 
 const H2 = "font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight sm:text-4xl";
@@ -66,7 +63,9 @@ export default async function GuidePage({ params }: { params: Params }) {
     headline: g.title,
     description: g.description,
     datePublished: PUBLISHED,
-    dateModified: PUBLISHED,
+    dateModified: UPDATED,
+    image: `${BASE}/opengraph-image`,
+    inLanguage: "en-US",
     mainEntityOfPage: url,
     author: { "@type": "Organization", name: "Floodlight", url: BASE },
     publisher: { "@id": `${BASE}/#organization` },

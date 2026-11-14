@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import RotationTool from "@/components/coach/RotationTool";
 import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import { faqJsonLd, type Faq } from "@/lib/coaching/faq";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Youth Soccer Playing Time Calculator & Sub Rotation",
   description:
-    "Free substitution planner for youth soccer. Enter your players and get a fair rotation: who starts, who comes on and off at each sub, and minutes for every child. Keepers rotate too.",
-  alternates: { canonical: "/playing-time" },
-};
+    "Free youth soccer substitution planner. Enter your players and get a fair rotation, a sub card for game day and minutes for every child. Keepers rotate too.",
+  path: "/playing-time",
+});
 
 const FAQS: Faq[] = [
   {

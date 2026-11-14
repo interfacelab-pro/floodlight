@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import QRCode from "qrcode";
 import Wordmark from "@/components/coach/Wordmark";
 import PrintButton from "@/components/PrintButton";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Printable Flyer for New Coaches",
   description: "A one-page flyer for league coach meetings: free practice plans and playing-time tools for volunteer youth soccer coaches.",
-  alternates: { canonical: "/leagues/flyer" },
-};
+  path: "/leagues/flyer",
+  // A print version of /leagues: keep it out of search so it doesn't compete with that page.
+  noindex: true,
+});
 
 // The QR code adds ?ref=flyer so we can see how many coaches arrive from printed flyers.
 const TARGET = "https://playfloodlight.com/first-season?ref=flyer";

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import CopyBox from "@/components/coach/CopyBox";
 
-export const metadata: Metadata = {
-  title: "Free Coaching Tools for Youth Soccer Leagues and Clubs",
+export const metadata: Metadata = pageMeta({
+  title: "Free Coaching Tools for Youth Soccer Leagues",
   description:
-    "Give every new volunteer coach in your league free practice plans, a fair playing-time planner, 40 drills and age guides. No sign-up, nothing to sell. Copy our blurb or print the flyer.",
-  alternates: { canonical: "/leagues" },
-};
+    "Give every new volunteer coach in your league free practice plans, a playing-time planner, 40 drills and age guides. No sign-up. Copy our blurb or print a flyer.",
+  path: "/leagues",
+});
 
 const CONTACT = "hello@playfloodlight.com";
 

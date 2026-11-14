@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Floodlight privacy policy. What we collect, why, and how to get it deleted.",
-  alternates: { canonical: "https://playfloodlight.com/policy" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Privacy Policy: Nothing Collected About Children",
+  description:
+    "How Floodlight handles data: no accounts, nothing collected about children, player names stay on your device, and how to get your email deleted.",
+  path: "/policy",
+});
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (

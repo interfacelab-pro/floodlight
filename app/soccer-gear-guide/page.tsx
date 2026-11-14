@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import AffiliateNote from "@/components/AffiliateNote";
 import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
@@ -7,12 +8,13 @@ import { faqJsonLd, type Faq } from "@/lib/coaching/faq";
 
 const BASE = "https://playfloodlight.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Youth Soccer Gear Guide: What Kids and Coaches Need",
   description:
-    "What a youth soccer player actually needs by age (ball size, shin guards, cleats), what goes in a coach's bag, and gift ideas for soccer-mad kids. Plain advice, no hype.",
-  alternates: { canonical: "/soccer-gear-guide" },
-};
+    "What a youth soccer player needs by age (ball size, shin guards, cleats), what goes in a coach's bag, and gift ideas for soccer-mad kids. Plain advice, no hype.",
+  path: "/soccer-gear-guide",
+  type: "article",
+});
 
 type Item = { key: GearKey; why: string };
 
@@ -124,6 +126,9 @@ export default function GearGuidePage() {
     headline: "Youth Soccer Gear Guide: What Kids and Coaches Need",
     description: metadata.description,
     datePublished: "2026-11-14",
+    dateModified: "2026-11-15",
+    image: `${BASE}/opengraph-image`,
+    inLanguage: "en-US",
     mainEntityOfPage: `${BASE}/soccer-gear-guide`,
     author: { "@type": "Organization", name: "Floodlight", url: BASE },
     publisher: { "@id": `${BASE}/#organization` },

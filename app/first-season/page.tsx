@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import SeasonChecklist, { type ChecklistGroup } from "@/components/coach/SeasonChecklist";
 import CopyBox from "@/components/coach/CopyBox";
 import SeasonPlan from "@/components/coach/SeasonPlan";
@@ -10,12 +11,13 @@ import { faqJsonLd, type Faq } from "@/lib/coaching/faq";
 
 const BASE = "https://playfloodlight.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "First Season Coaching Kit: Youth Soccer Checklist",
   description:
-    "Just volunteered to coach youth soccer? A free first-season kit: checklist, parent welcome email template, gear list, an 8-week practice plan and a game-day routine.",
-  alternates: { canonical: "/first-season" },
-};
+    "Just volunteered to coach youth soccer? A free kit: first-season checklist, parent welcome email, gear list, an 8-week practice plan and a game-day routine.",
+  path: "/first-season",
+  type: "article",
+});
 
 const CHECKLIST: ChecklistGroup[] = [
   {
@@ -129,6 +131,9 @@ export default function FirstSeasonPage() {
     headline: "First Season Coaching Kit for Youth Soccer",
     description: metadata.description,
     datePublished: "2026-11-13",
+    dateModified: "2026-11-15",
+    image: `${BASE}/opengraph-image`,
+    inLanguage: "en-US",
     mainEntityOfPage: `${BASE}/first-season`,
     author: { "@type": "Organization", name: "Floodlight", url: BASE },
     publisher: { "@id": `${BASE}/#organization` },
