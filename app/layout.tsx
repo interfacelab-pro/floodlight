@@ -53,6 +53,7 @@ const FOOTER_LINKS: { title: string; links: [string, string][] }[] = [
     title: "Floodlight",
     links: [
       ["/#how-it-works", "How it works"],
+      ["/leagues", "For leagues and clubs"],
       ["/policy", "Privacy"],
     ],
   },

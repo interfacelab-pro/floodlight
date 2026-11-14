@@ -32,6 +32,8 @@ Why this direction (decided November 2026): the old live-scores site got 14 clic
   - **Privacy:** names are saved only in the coach's own browser and never sent anywhere. The tool is hidden from Microsoft Clarity's session recordings (`data-clarity-mask`).
   - **Fairness:** every child ends up within 5 minutes of each other (10 minutes for U12, which subs every 10). Keepers may rest longer in the half they're not in goal, so their total stays fair.
 - **First season kit** (`/first-season`): For brand-new coaches. A tick-off checklist in three stages (saved on the coach's device), a copy-and-paste welcome email for parents, a coach's gear list, an 8-week season plan (each week links to the builder with that week's focus), a game-day routine and 5 questions.
+- **For leagues and clubs** (`/leagues`): For league coach coordinators. What coaches get, a copy-and-paste blurb for their coach welcome email, privacy promises, and the contact email hello@playfloodlight.com. Linked in the footer.
+- **Printable flyer** (`/leagues/flyer`): One-page flyer for coach meetings ("New to coaching? Your practices are sorted.") with a QR code to the First Season Kit (`?ref=flyer`, so flyer visits show up in analytics). Print button on the page.
 - **Gear guide** (`/soccer-gear-guide`): What players need (shin guards, cleats, socks, ball size by age, water bottle), the coach's bag, practice-at-home gear, gift ideas, what to skip, and 5 parent questions. Every item has a "See options on Amazon" link. Linked from the footer (Learn), the First Season kit and each age guide.
 - **Coaching guides** (`/guides`): A page listing the four age-group guides.
 - **Age-group guides** (`/guides/how-to-coach-u6-soccer`, `-u8-`, `-u10-`, `-u12-`): One guide per age for a parent who has just volunteered. Each has: a direct answer at the top, quick facts (format, goalkeepers, ball, field or heading rule, practice length), what kids that age are like, 4 things to work on and what to skip, a sample practice minute by minute (with links to each drill), game-day tips, common mistakes, 6 favourite drills for that age, 5 questions, and links to the other ages. Facts follow US Soccer guidance; anything leagues decide says "check your league".
@@ -80,6 +82,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 14, 2026: **Added the league share kit.** A "For leagues and clubs" page with an email blurb for coach coordinators, a printable one-page flyer with a QR code, and a "Send them this plan" link under every plan so coaches can email it to their assistant. **Set up the hello@playfloodlight.com mailbox (or forwarding to your inbox), because these pages show it.**
 - November 14, 2026: **Added usage tracking.** Key actions (plans built, drills swapped, prints, shares, emails, sign-ups, Amazon clicks, playing-time prints) are now sent to Google Tag Manager and Microsoft Clarity. See "Usage tracking" below.
 - November 14, 2026: **Added the gear guide** (`/soccer-gear-guide`), timed for Black Friday (Nov 19–30) and useful every August and March when parents shop for the new season. Honest advice ("check what your league provides first", "skip expensive cleats for growing feet"), with Amazon links. Added 10 new items to the gear list in `lib/affiliate.ts`.
 - November 14, 2026: **New footer layout.** The logo, a one-line description and a "Build a practice" button on the left, then three labelled columns of links: **Tools** (Practice plan builder, Playing time planner), **Learn** (Drill library, Coaching guides, First season kit) and **Floodlight** (How it works, Privacy). The copyright and Amazon's required sentence sit in a thin strip at the bottom. Also centred the text inside six rounded buttons that sat slightly high on phones.
@@ -138,6 +141,8 @@ The site records these actions in Google Tag Manager (to be forwarded to Google 
 | `template_copied` | Parent welcome email copied | label |
 | `checklist_ticked` | First Season checklist item ticked | item |
 | `season_week_clicked` | "Build week N" on the 8-week plan | label |
+| `plan_sent_to_assistant` | "Send them this plan" email link under a plan | – |
+| `flyer_printed` | Print button on the flyer | – |
 | `drill_plan_clicked` | "Build a practice with this drill" | label (drill) |
 
 The code is in `lib/track.ts` (sending) and `components/TrackClicks.tsx` (Amazon links and anything with a `data-track` label).
