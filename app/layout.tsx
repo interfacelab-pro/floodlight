@@ -38,6 +38,7 @@ const FOOTER_LINKS: { title: string; links: [string, string][] }[] = [
     links: [
       ["/practice-plan", "Practice plan builder"],
       ["/playing-time", "Playing time planner"],
+      ["/my-team", "My team"],
     ],
   },
   {

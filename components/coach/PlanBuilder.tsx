@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AGE_GROUPS, FOCUS_OPTIONS, getAgeGroup } from "@/lib/coaching/ages";
 import {
   buildPlan,
@@ -17,12 +17,15 @@ import PlanTimeline, { blockColor } from "./PlanTimeline";
 import { DiagramLegend } from "./DrillDiagram";
 import EmailPlanForm from "./EmailPlanForm";
 import { track } from "@/lib/track";
+import { useTeam, teamLabel } from "@/lib/team";
 import AffiliateNote from "@/components/AffiliateNote";
 import { AFFILIATE_REL, GEAR, gearForPackingList, gearLink } from "@/lib/affiliate";
 
 interface Props {
   initialInput: PlanInput;
   initialDrills: string[] | null;
+  /** True when the link already set age, players or length, so the saved team shouldn't override it. */
+  fromUrl?: boolean;
 }
 
 const LENGTHS: SessionLength[] = [45, 60, 75];
@@ -47,8 +50,25 @@ function Chip({ active, onClick, children, sub }: { active: boolean; onClick: ()
 
 const SITE = "https://playfloodlight.com";
 
-export default function PlanBuilder({ initialInput, initialDrills }: Props) {
+export default function PlanBuilder({ initialInput, initialDrills, fromUrl = false }: Props) {
   const [input, setInput] = useState<PlanInput>(initialInput);
+  const { team, loaded: teamLoaded, setTeam } = useTeam();
+  const [teamSaved, setTeamSaved] = useState(false);
+
+  // Start from the coach's saved team, unless the link already chose the settings.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    if (!teamLoaded || !team || fromUrl || initialDrills) return;
+    setInput((i) => ({ ...i, age: team.age, players: team.players, length: team.length }));
+  }, [teamLoaded]); // eslint-disable-line react-hooks/exhaustive-deps
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  const saveAsTeam = () => {
+    setTeam({ name: team?.name ?? "", names: team?.names ?? [], weeksDone: team?.weeksDone ?? [], age: input.age, players: input.players, length: input.length });
+    track("team_saved", { age: input.age, players: input.players, length: input.length, has_names: Boolean(team?.names.length), source: "builder" });
+    setTeamSaved(true);
+    setTimeout(() => setTeamSaved(false), 2500);
+  };
   const [drills, setDrills] = useState<string[] | null>(initialDrills);
   const [editing, setEditing] = useState(!initialDrills);
   const [copied, setCopied] = useState(false);
@@ -110,6 +130,12 @@ export default function PlanBuilder({ initialInput, initialDrills }: Props) {
             Tell us about your team
           </h2>
           <p className="mt-1 text-[var(--muted)]">Four quick choices. You can swap any drill afterwards.</p>
+          {team && (
+            <p className="mt-3 inline-flex flex-wrap items-center gap-x-2 rounded-xl bg-[var(--pitch-tint)] px-3 py-2 text-sm text-[var(--pitch-deep)]">
+              <span className="font-bold">Your team: {teamLabel(team)}</span>
+              <a href="/my-team" className="font-bold underline">Edit</a>
+            </p>
+          )}
 
           <div className="mt-6 space-y-7">
             <fieldset>
@@ -173,9 +199,19 @@ export default function PlanBuilder({ initialInput, initialDrills }: Props) {
           </div>
 
           <div className="mt-8 flex flex-col gap-3 border-t border-[var(--line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-sm text-[var(--muted)]">
-              <span className="font-bold text-[var(--foreground)]">{age.label} tip:</span> {age.bigIdea}
-            </p>
+            <div className="text-sm text-[var(--muted)]">
+              <p>
+                <span className="font-bold text-[var(--foreground)]">{age.label} tip:</span> {age.bigIdea}
+              </p>
+              {teamLoaded && (!team || team.age !== input.age || team.players !== input.players || team.length !== input.length) && (
+                <button type="button" onClick={saveAsTeam} className="mt-1 font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-2">
+                  {teamSaved ? "Saved as your team ✓" : team ? "Update my team with these settings" : "Save these as my team"}
+                </button>
+              )}
+              {teamSaved && team && team.age === input.age && team.players === input.players && team.length === input.length && (
+                <p className="mt-1 font-bold text-[var(--pitch)]">Saved as your team ✓</p>
+              )}
+            </div>
             <button
               type="button"
               onClick={build}

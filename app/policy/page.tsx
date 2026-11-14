@@ -37,9 +37,10 @@ export default function PolicyPage() {
               the page link so you can share or bookmark it. We don&apos;t store them against your name.
             </li>
             <li>
-              <strong>Player names in the playing-time planner.</strong> Names you type are saved only in your own browser so they&apos;re
-              there next time. They&apos;re never sent to us, and the planner is hidden from our analytics recordings. Your first-season
-              checklist ticks are saved the same way.
+              <strong>Your team and player names.</strong> &ldquo;My team&rdquo; (team name, age group, team size, practice length and player
+              names) and the names you type into the playing-time planner are saved only in your own browser so they&apos;re there next time.
+              They&apos;re never sent to us, and these tools are hidden from our analytics recordings. Your first-season checklist ticks and
+              season-plan progress are saved the same way.
             </li>
             <li>
               <strong>Usage data.</strong> Anonymous page views and interactions through Google Tag Manager (which loads Google Analytics

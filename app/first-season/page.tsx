@@ -1,14 +1,12 @@
 import type { Metadata } from "next";
 import SeasonChecklist, { type ChecklistGroup } from "@/components/coach/SeasonChecklist";
 import CopyBox from "@/components/coach/CopyBox";
+import SeasonPlan from "@/components/coach/SeasonPlan";
 import AffiliateNote from "@/components/AffiliateNote";
 import { AFFILIATE_REL, gearLink } from "@/lib/affiliate";
 import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import { faqJsonLd, type Faq } from "@/lib/coaching/faq";
-import { FOCUS_OPTIONS } from "@/lib/coaching/ages";
-import type { Focus } from "@/lib/coaching/types";
-import { SEASON } from "@/lib/coaching/season";
 
 const BASE = "https://playfloodlight.com";
 
@@ -123,9 +121,6 @@ const FAQS: Faq[] = [
 
 const H2 = "font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight sm:text-4xl";
 
-function focusLabel(f: Focus) {
-  return FOCUS_OPTIONS.find((o) => o.id === f)?.label ?? f;
-}
 
 export default function FirstSeasonPage() {
   const article = {
@@ -231,31 +226,7 @@ export default function FirstSeasonPage() {
             One theme a week, simple to harder. Tap a week to build that practice for your team. Repeat favourite games: kids get better at
             games they already know.
           </p>
-          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {SEASON.map((w) => (
-              <li key={w.week}>
-                <a
-                  href={`/practice-plan?focus=${w.focus}`}
-                  data-track="season_week_clicked"
-                  data-track-label={`week ${w.week}`}
-                  className="group flex h-full flex-col rounded-2xl bg-[var(--surface)] p-5 text-[var(--foreground)] shadow-[0_4px_0_rgba(0,0,0,0.25)] transition-transform hover:-translate-y-1"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--cone-deep)]">Week {w.week}</span>
-                    <span className="rounded-full bg-[var(--pitch-tint)] px-2.5 py-0.5 text-xs font-bold text-[var(--pitch-deep)]">
-                      {focusLabel(w.focus)}
-                    </span>
-                  </div>
-                  <span className="mt-4 font-[family-name:var(--font-display)] text-xl font-extrabold leading-tight">{w.theme}</span>
-                  <span className="mt-1 flex-1 text-[15px] leading-snug text-[var(--muted)]">{w.idea}</span>
-                  <span className="mt-5 flex items-center justify-between rounded-full border border-[var(--line)] px-4 py-2 text-sm font-bold text-[var(--pitch)] transition-colors group-hover:border-[var(--pitch)] group-hover:bg-[var(--pitch)] group-hover:text-white">
-                    Build week {w.week}
-                    <span aria-hidden>→</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
+          <SeasonPlan />
         </div>
       </section>
 
