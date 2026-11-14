@@ -31,7 +31,17 @@ export type GearKey =
   | "tacticsBoard"
   | "shinGuards"
   | "cleats"
-  | "ladder";
+  | "ladder"
+  | "ball3"
+  | "ball4"
+  | "skillsBall"
+  | "waterBottle"
+  | "socks"
+  | "rebounder"
+  | "miniGoal"
+  | "goalieGloves"
+  | "medals"
+  | "playerBag";
 
 export const GEAR: Record<GearKey, { label: string; query: string }> = {
   balls3: { label: "Size 3 soccer balls", query: "size 3 soccer balls bulk pack with bag" },
@@ -47,6 +57,16 @@ export const GEAR: Record<GearKey, { label: string; query: string }> = {
   shinGuards: { label: "Youth shin guards", query: "youth soccer shin guards" },
   cleats: { label: "Youth soccer cleats", query: "youth soccer cleats" },
   ladder: { label: "Agility ladder", query: "agility ladder soccer training kids" },
+  ball3: { label: "Size 3 ball", query: "size 3 soccer ball kids" },
+  ball4: { label: "Size 4 ball", query: "size 4 soccer ball youth" },
+  skillsBall: { label: "Mini skills ball (size 1)", query: "size 1 mini soccer skills ball" },
+  waterBottle: { label: "Kids' water bottle", query: "kids sports water bottle 20 oz" },
+  socks: { label: "Soccer socks", query: "youth soccer socks" },
+  rebounder: { label: "Rebounder net", query: "soccer rebounder net kids backyard" },
+  miniGoal: { label: "Backyard goal", query: "backyard soccer goal kids portable" },
+  goalieGloves: { label: "Youth goalkeeper gloves", query: "youth goalkeeper gloves" },
+  medals: { label: "End-of-season medals", query: "soccer participation medals kids bulk" },
+  playerBag: { label: "Player backpack with ball pocket", query: "youth soccer backpack with ball compartment" },
 };
 
 export function gearLink(key: GearKey): string {

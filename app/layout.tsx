@@ -45,6 +45,7 @@ const FOOTER_LINKS: { title: string; links: [string, string][] }[] = [
       ["/drills", "Drill library"],
       ["/guides", "Coaching guides"],
       ["/first-season", "First season kit"],
+      ["/soccer-gear-guide", "Gear guide"],
     ],
   },
   {
