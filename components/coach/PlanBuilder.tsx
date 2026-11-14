@@ -45,6 +45,8 @@ function Chip({ active, onClick, children, sub }: { active: boolean; onClick: ()
   );
 }
 
+const SITE = "https://playfloodlight.com";
+
 export default function PlanBuilder({ initialInput, initialDrills }: Props) {
   const [input, setInput] = useState<PlanInput>(initialInput);
   const [drills, setDrills] = useState<string[] | null>(initialDrills);
@@ -295,6 +297,18 @@ export default function PlanBuilder({ initialInput, initialDrills }: Props) {
 
           <div className="mt-10 print:hidden">
             <EmailPlanForm input={input} drills={plan.drillSlugs} />
+            <p className="mt-3 text-sm text-[var(--muted)]">
+              Got an assistant coach?{" "}
+              <a
+                href={`mailto:?subject=${encodeURIComponent(`${age.label} practice plan`)}&body=${encodeURIComponent(
+                  `Here's the plan for our next practice (${input.length} minutes, ${focusLabel.toLowerCase()}):\n\n${SITE}/practice-plan?${planToSearch(input, plan.drillSlugs)}\n\nMade with Floodlight, free practice plans for volunteer coaches.`,
+                )}`}
+                data-track="plan_sent_to_assistant"
+                className="font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-2"
+              >
+                Send them this plan
+              </a>
+            </p>
           </div>
 
           <p className="mt-8 hidden text-center text-xs text-black print:block">Made free at playfloodlight.com</p>
