@@ -160,7 +160,7 @@ export default async function GuidePage({ params }: { params: Params }) {
           <ul className="mt-3 flex flex-wrap gap-2">
             {guideGear.map((k) => (
               <li key={k}>
-                <a href={gearLink(k)} target="_blank" rel={AFFILIATE_REL} className="inline-flex rounded-full bg-[var(--pitch-tint)] px-3 py-1.5 text-sm font-bold text-[var(--pitch-deep)] hover:bg-[var(--grass)]">
+                <a href={gearLink(k)} target="_blank" rel={AFFILIATE_REL} className="inline-flex items-center rounded-full bg-[var(--pitch-tint)] px-3 py-1.5 text-sm font-bold text-[var(--pitch-deep)] hover:bg-[var(--grass)]">
                   {GEAR[k].label} →
                 </a>
               </li>
@@ -224,7 +224,7 @@ export default async function GuidePage({ params }: { params: Params }) {
           </ul>
           <a
             href="/playing-time"
-            className="mt-6 inline-flex rounded-full bg-[var(--pitch)] px-5 py-3 font-bold text-white hover:bg-[var(--pitch-deep)]"
+            className="mt-6 inline-flex items-center rounded-full bg-[var(--pitch)] px-5 py-3 font-bold text-white hover:bg-[var(--pitch-deep)]"
           >
             Plan fair {age.label} playing time →
           </a>
