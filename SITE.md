@@ -80,6 +80,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 14, 2026: **Added usage tracking.** Key actions (plans built, drills swapped, prints, shares, emails, sign-ups, Amazon clicks, playing-time prints) are now sent to Google Tag Manager and Microsoft Clarity. See "Usage tracking" below.
 - November 14, 2026: **Added the gear guide** (`/soccer-gear-guide`), timed for Black Friday (Nov 19–30) and useful every August and March when parents shop for the new season. Honest advice ("check what your league provides first", "skip expensive cleats for growing feet"), with Amazon links. Added 10 new items to the gear list in `lib/affiliate.ts`.
 - November 14, 2026: **New footer layout.** The logo, a one-line description and a "Build a practice" button on the left, then three labelled columns of links: **Tools** (Practice plan builder, Playing time planner), **Learn** (Drill library, Coaching guides, First season kit) and **Floodlight** (How it works, Privacy). The copyright and Amazon's required sentence sit in a thin strip at the bottom. Also centred the text inside six rounded buttons that sat slightly high on phones.
 - November 14, 2026: **Cleaned up the 8-week season plan on the First Season kit.** Solid white cards instead of see-through ones, each week's own theme as the title ("Keep it close", "Turn and go"…) with the skill as a small tag, a clearer description for each week, and a "Build week 3 →" button that's easy to read. The new descriptions also appear in the weekly email. Every button and link on the site now shows the pointing-hand cursor on hover.
@@ -121,6 +122,25 @@ The site no longer calls the football-data.org scores service at all.
 4. ~~First Season kit and playing-time planner~~ ✅
 5. ~~Automatic weekly plan emails~~ ✅
 6. Earning money: ~~Amazon affiliate links~~ ✅, then TeamSnap/CJ and ProSoccer/Awin, then an optional paid plan. Research and plan in `docs/growth-plan-affiliates-and-outreach.md`, covering which programs to join, which products go on which pages, and how to reach coaches through their leagues.
+
+## Usage tracking (what coaches do)
+The site records these actions in Google Tag Manager (to be forwarded to Google Analytics 4) and Microsoft Clarity. Nothing personal is sent: no names, no emails.
+
+| Event | When it fires | Extra details |
+|---|---|---|
+| `plan_built` | Build my practice or New mix | source (form or new_mix), age, players, length, focus |
+| `drill_swapped` | Swap drill | slot, age |
+| `plan_printed` / `plan_shared` | Print / Share buttons on a plan | age |
+| `plan_emailed` | Plan emailed to self | weekly_opt_in |
+| `weekly_signup` | Weekly list signup | page |
+| `affiliate_click` | Any Amazon shop link | item, page |
+| `rotation_printed` / `rotation_copied` | Playing time planner Print / Copy | players, on_field |
+| `template_copied` | Parent welcome email copied | label |
+| `checklist_ticked` | First Season checklist item ticked | item |
+| `season_week_clicked` | "Build week N" on the 8-week plan | label |
+| `drill_plan_clicked` | "Build a practice with this drill" | label (drill) |
+
+The code is in `lib/track.ts` (sending) and `components/TrackClicks.tsx` (Amazon links and anything with a `data-track` label).
 
 ## Deployment
 - **Domain:** playfloodlight.com

@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/track";
+
 import { useState } from "react";
 import type { PlanInput } from "@/lib/coaching/plan";
 
@@ -22,6 +24,7 @@ export default function EmailPlanForm({ input, drills }: { input: PlanInput; dri
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setState("sent");
+      track("plan_emailed", { weekly_opt_in: weekly });
       setMessage(data.message || "Sent! Check your inbox.");
     } catch (err) {
       setState("error");

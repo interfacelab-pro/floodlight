@@ -16,6 +16,7 @@ import DrillBlock from "./DrillBlock";
 import PlanTimeline, { blockColor } from "./PlanTimeline";
 import { DiagramLegend } from "./DrillDiagram";
 import EmailPlanForm from "./EmailPlanForm";
+import { track } from "@/lib/track";
 import AffiliateNote from "@/components/AffiliateNote";
 import { AFFILIATE_REL, GEAR, gearForPackingList, gearLink } from "@/lib/affiliate";
 
@@ -59,6 +60,7 @@ export default function PlanBuilder({ initialInput, initialDrills }: Props) {
   };
 
   const build = () => {
+    track("plan_built", { source: editing ? "form" : "new_mix", age: input.age, players: input.players, length: input.length, focus: input.focus });
     const d = pickDrills(input, Math.floor(Math.random() * 1e9));
     setDrills(d);
     setEditing(false);
@@ -69,11 +71,13 @@ export default function PlanBuilder({ initialInput, initialDrills }: Props) {
   const swap = (slot: number) => {
     if (!drills) return;
     const d = swapDrill(input, drills, slot);
+    track("drill_swapped", { slot, age: input.age });
     setDrills(d);
     syncUrl(input, d);
   };
 
   const share = async () => {
+    track("plan_shared", { age: input.age });
     const url = window.location.href;
     const nav = navigator as Navigator & { share?: (d: ShareData) => Promise<void> };
     if (nav.share && window.matchMedia("(pointer: coarse)").matches) {
@@ -192,7 +196,7 @@ export default function PlanBuilder({ initialInput, initialDrills }: Props) {
               <button type="button" onClick={build} className="rounded-full border-2 border-[var(--line)] bg-[var(--surface)] px-4 py-2 text-sm font-bold hover:border-[var(--line-strong)]">
                 <span className="hidden sm:inline">↻ </span>New mix
               </button>
-              <button type="button" onClick={() => window.print()} className="rounded-full bg-[var(--foreground)] px-4 py-2 text-sm font-bold text-white">
+              <button type="button" onClick={() => { track("plan_printed", { age: input.age }); window.print(); }} className="rounded-full bg-[var(--foreground)] px-4 py-2 text-sm font-bold text-white">
                 Print
               </button>
               <button type="button" onClick={share} className="rounded-full bg-[var(--pitch)] px-4 py-2 text-sm font-bold text-white">

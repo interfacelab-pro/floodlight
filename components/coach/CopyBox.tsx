@@ -1,12 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { track } from "@/lib/track";
 
 /** A block of text with a "Copy" button, for templates coaches paste into email or a team chat. */
 export default function CopyBox({ text, label = "Copy" }: { text: string; label?: string }) {
   const [copied, setCopied] = useState(false);
   const copy = async () => {
     try {
+      track("template_copied", { label });
       await navigator.clipboard.writeText(text);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
