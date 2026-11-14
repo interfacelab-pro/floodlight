@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { DRILLS, getDrill } from "@/lib/coaching/drills";
 import {
@@ -41,11 +42,15 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const d = getDrill((await params).slug);
   if (!d) return {};
-  return {
+  // Lead with the drill's own one-line summary; add what the page offers only when it fits (~155 characters).
+  const base = `${d.name}: a ${PHASE_LABEL[d.phase].one} for ${agesText(d)}. ${d.summary}`;
+  const tail = " With a diagram, steps and what to say.";
+  return pageMeta({
     title: `${d.name} Soccer Drill for ${ageRange(d)}`,
-    description: `How to run ${d.name}, a youth soccer ${PHASE_LABEL[d.phase].one} for ${agesText(d)}. ${d.summary} Diagram, steps, what to say, and easier or harder versions.`,
-    alternates: { canonical: `/drills/${d.slug}` },
-  };
+    description: base.length + tail.length <= 155 ? base + tail : base,
+    path: `/drills/${d.slug}`,
+    type: "article",
+  });
 }
 
 export default async function DrillPage({ params }: { params: Params }) {

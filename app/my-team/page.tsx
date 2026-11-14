@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import TeamForm from "@/components/coach/TeamForm";
 
-export const metadata: Metadata = {
-  title: "My Team",
+export const metadata: Metadata = pageMeta({
+  title: "My Team: Save Your Team Settings",
   description: "Save your team's age, size, practice length and player names on this device, so Floodlight's tools open ready to go.",
-  alternates: { canonical: "/my-team" },
-  robots: { index: false, follow: true },
-};
+  path: "/my-team",
+  noindex: true,
+});
 
 export default function MyTeamPage() {
   return (

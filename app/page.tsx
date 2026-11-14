@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import coachHuddle from "@/public/photos/coach-huddle.webp";
 import firstKick from "@/public/photos/first-kick.webp";
@@ -16,9 +17,13 @@ import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import { HOME_FAQ, faqJsonLd } from "@/lib/coaching/faq";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMeta({
+  title: "Free Youth Soccer Practice Plans for Coaches | Floodlight",
+  absoluteTitle: true,
+  description:
+    "Tell us your team's age, size and what to work on. Get a timed, ready-to-run soccer practice plan for U6, U8, U10 or U12. Free, no sign-up.",
+  path: "/",
+});
 
 const SAMPLE_INPUT: PlanInput = { age: "u8", players: 10, length: 60, focus: "dribbling" };
 const SAMPLE_DRILLS = ["body-part-dribble", "sharks-and-minnows", "gates-dribbling", "dribble-in-to-score"];

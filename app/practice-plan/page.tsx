@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import PlanBuilder from "@/components/coach/PlanBuilder";
 import { normaliseDrills, parsePlanParams } from "@/lib/coaching/plan";
 import { DRILLS } from "@/lib/coaching/drills";
@@ -20,12 +21,12 @@ const APP_JSON_LD = {
   publisher: { "@type": "Organization", name: "Floodlight", url: "https://playfloodlight.com" },
 };
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Soccer Practice Plan Builder for U6, U8, U10 & U12",
   description:
-    "Build a free, timed youth soccer practice plan in under a minute. Pick age, number of kids, length and focus. Get drills with diagrams, what to say, and easier or harder options.",
-  alternates: { canonical: "/practice-plan" },
-};
+    "Build a free, timed youth soccer practice plan in a minute. Pick age, team size, length and focus. Every drill has a diagram, what to say, and easier or harder versions.",
+  path: "/practice-plan",
+});
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 

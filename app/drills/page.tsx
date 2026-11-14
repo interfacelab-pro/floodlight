@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import drillCircle from "@/public/photos/drill-circle.webp";
 import { DRILLS } from "@/lib/coaching/drills";
@@ -8,11 +9,12 @@ import JsonLd from "@/components/JsonLd";
 
 const BASE = "https://playfloodlight.com";
 
-export const metadata: Metadata = {
-  title: `${DRILLS.length} Youth Soccer Drills for U6 to U12 (Free, With Diagrams)`,
-  description: `Free youth soccer drills for U6, U8, U10 and U12: warm-ups, skill activities and small-sided games for dribbling, passing, shooting and defending. Each has a diagram, steps and what to say.`,
-  alternates: { canonical: "/drills" },
-};
+export const metadata: Metadata = pageMeta({
+  title: `${DRILLS.length} Youth Soccer Drills for U6–U12, With Diagrams`,
+  description:
+    "Free youth soccer drills for U6 to U12: warm-ups, skill activities and games for dribbling, passing, shooting and defending, each with a diagram and what to say.",
+  path: "/drills",
+});
 
 export default function DrillsPage() {
   const counts = PHASES.map((p) => `${DRILLS.filter((d) => d.phase === p).length} ${PHASE_LABEL[p].many.toLowerCase()}`);

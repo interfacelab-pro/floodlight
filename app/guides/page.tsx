@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { GUIDES } from "@/lib/coaching/guides";
 import { getAgeGroup } from "@/lib/coaching/ages";
 import JsonLd from "@/components/JsonLd";
 
 const BASE = "https://playfloodlight.com";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: "Youth Soccer Coaching Guides: U6, U8, U10 & U12",
   description:
-    "New to coaching youth soccer? Plain-English guides for U6, U8, U10 and U12: what kids are like, what to teach, how games work, practice length and common mistakes.",
-  alternates: { canonical: "/guides" },
-};
+    "New to coaching youth soccer? Plain-English guides for U6, U8, U10 and U12: what kids are like, what to teach, how games work and common mistakes.",
+  path: "/guides",
+});
 
 export default function GuidesPage() {
   const itemList = {
