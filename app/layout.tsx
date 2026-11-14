@@ -148,7 +148,7 @@ export default function RootLayout({
               ))}
             </div>
             <div className="mt-10 flex flex-col gap-2 border-t border-[var(--line)] pt-6 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
-              <span>&copy; {new Date().getFullYear()} Floodlight. Free for every volunteer coach.</span>
+              <span>&copy; {new Date().getFullYear()} Floodlight. Free for every volunteer coach. Photos from Unsplash.</span>
               <span>{AMAZON_DISCLOSURE}</span>
             </div>
           </div>
