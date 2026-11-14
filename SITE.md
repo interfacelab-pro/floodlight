@@ -85,6 +85,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 15, 2026: **Gave all five photos one shared look** (same brightness, one grass green, muted colour, green-and-cream tint, matte finish, fine grain) using `scripts/grade-photos.js`.
 - November 15, 2026: **Added photos to make the site less text-heavy.** Five free photos from Unsplash, cropped and given a warm colour grade to match the site: a coach in a team huddle in the homepage hero (with a small card of an example plan over it), a young player kicking next to "Written for the parent holding the bag of balls", a young team on the First Season card, a sunny park game behind the weekly-email box, and an overhead circle drill as a banner on the drill library. The full example-plan clipboard moved into "How it works". See "Photos" below.
 - November 15, 2026: **Tag Manager now forwards `field_view_opened` to Google Analytics** (published as Tag Manager version 4, "Track Run it at the field"). Checked on the live site: the event reaches Analytics with the age group.
 - November 15, 2026: **Added "Run it at the field".** Every practice plan has a new orange button that opens the plan full screen for use during practice: one drill, water break or huddle per screen, big text, a timer for each part, Next/Back at the bottom, swipe to move, and the screen stays on.
@@ -112,7 +113,7 @@ The site no longer calls the football-data.org scores service at all.
 - July 2026: Multi-league live scores (now retired).
 
 ## Photos
-All photos are free under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed; credit is appreciated but not required). They live in `public/photos/` as compressed `.webp` files, cropped and warmed to match the site's colours.
+All photos are free under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed; credit is appreciated but not required). They live in `public/photos/` as compressed `.webp` files, cropped and colour-graded to one shared look.
 
 | File | Used on | Photographer |
 |---|---|---|
@@ -121,6 +122,8 @@ All photos are free under the [Unsplash License](https://unsplash.com/license) (
 | `young-team.webp` | Homepage, First Season card | Matthew Osborn ([photo](https://unsplash.com/photos/a-group-of-young-children-playing-a-game-of-soccer-kD5u9TkMCUs)) |
 | `sunny-park.webp` | Homepage, weekly email box | Simone Franchina ([photo](https://unsplash.com/photos/children-playing-soccer-in-a-sunny-park-y_sf8j3K2ZY)) |
 | `drill-circle.webp` | Drill library banner | Kyle Hinkson ([photo](https://unsplash.com/photos/soccer-training-on-green-field-qKOwIJc7LgU)) |
+
+**One shared look:** every photo goes through `scripts/grade-photos.js`, which gives them the same brightness, pulls all grass to one muted green, mutes the colour, tints shadows toward the site's dark green and highlights toward its cream, adds a soft matte finish and the same fine grain. Run new photos through it so they match.
 
 **To swap a photo:** replace the file in `public/photos/` with one of the same name (landscape for the banner and email box, roughly 4:3 or portrait for the others). Pick photos that show kids having fun rather than posed pros. The footer says "Photos from Unsplash."
 
