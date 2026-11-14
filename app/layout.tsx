@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
 import Wordmark from "@/components/coach/Wordmark";
 import JsonLd from "@/components/JsonLd";
+import TrackClicks from "@/components/TrackClicks";
 import { AMAZON_DISCLOSURE } from "@/lib/affiliate";
 
 // Who we are, for search engines and AI assistants. Shown on every page.
@@ -111,6 +112,7 @@ export default function RootLayout({
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="font-[family-name:var(--font-body)] antialiased">
         <JsonLd data={SITE_JSON_LD} />
+        <TrackClicks />
         <Script src="https://cmp.osano.com/seU4GyHYxk/967c303e-0bd1-45c8-9428-7da9109b697e/osano.js" strategy="afterInteractive" />
         <Script id="gtm" strategy="afterInteractive" dangerouslySetInnerHTML={{
           __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-K6KJSGTN');`,

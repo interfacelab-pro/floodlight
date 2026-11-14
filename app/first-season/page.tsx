@@ -236,6 +236,8 @@ export default function FirstSeasonPage() {
               <li key={w.week}>
                 <a
                   href={`/practice-plan?focus=${w.focus}`}
+                  data-track="season_week_clicked"
+                  data-track-label={`week ${w.week}`}
                   className="group flex h-full flex-col rounded-2xl bg-[var(--surface)] p-5 text-[var(--foreground)] shadow-[0_4px_0_rgba(0,0,0,0.25)] transition-transform hover:-translate-y-1"
                 >
                   <div className="flex items-center justify-between gap-3">

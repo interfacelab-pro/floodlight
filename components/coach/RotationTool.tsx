@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { Age } from "@/lib/coaching/types";
+import { track } from "@/lib/track";
 import { FORMAT_PRESETS, buildRotation, periodName, subChanges, type RotationSettings } from "@/lib/coaching/rotation";
 
 const STORE_KEY = "floodlight-rotation-v1";
@@ -115,6 +116,7 @@ export default function RotationTool() {
     return lines.join("\n");
   };
   const copy = async () => {
+    track("rotation_copied", { players: order.length, on_field: settings.onField });
     try {
       await navigator.clipboard.writeText(asText());
       setCopied(true);
@@ -250,7 +252,7 @@ export default function RotationTool() {
                 <div className="flex gap-2 print:hidden">
                   <button type="button" onClick={() => setShuffle((s) => s + 1)} className="rounded-full border border-white/40 px-4 py-2 text-sm font-bold hover:bg-white/10">↻ Shuffle</button>
                   <button type="button" onClick={copy} className="rounded-full border border-white/40 px-4 py-2 text-sm font-bold hover:bg-white/10">{copied ? "Copied!" : "Copy"}</button>
-                  <button type="button" onClick={() => window.print()} className="rounded-full bg-[var(--cone)] px-4 py-2 text-sm font-bold text-white">Print</button>
+                  <button type="button" onClick={() => { track("rotation_printed", { players: order.length, on_field: settings.onField }); window.print(); }} className="rounded-full bg-[var(--cone)] px-4 py-2 text-sm font-bold text-white">Print</button>
                 </div>
               </div>
             </div>

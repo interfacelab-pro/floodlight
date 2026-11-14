@@ -1,5 +1,7 @@
 "use client";
 
+import { track } from "@/lib/track";
+
 import { useState } from "react";
 
 export default function WeeklySignup() {
@@ -19,6 +21,7 @@ export default function WeeklySignup() {
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error || "Something went wrong.");
       setState("done");
+      track("weekly_signup", { page: window.location.pathname });
       setMessage(data.message);
     } catch (err) {
       setState("error");

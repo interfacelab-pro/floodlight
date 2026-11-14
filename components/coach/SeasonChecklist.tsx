@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { track } from "@/lib/track";
 
 export interface ChecklistGroup {
   title: string;
@@ -32,7 +33,10 @@ export default function SeasonChecklist({ groups }: { groups: ChecklistGroup[] }
   }, [done, loaded]);
 
   const total = groups.reduce((t, g) => t + g.items.length, 0);
-  const toggle = (id: string) => setDone((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
+  const toggle = (id: string) => {
+    if (!done.includes(id)) track("checklist_ticked", { item: id });
+    setDone((d) => (d.includes(id) ? d.filter((x) => x !== id) : [...d, id]));
+  };
 
   return (
     <div>

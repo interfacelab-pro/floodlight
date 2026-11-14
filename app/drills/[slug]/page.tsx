@@ -210,6 +210,8 @@ export default async function DrillPage({ params }: { params: Params }) {
               </p>
               <a
                 href={planLink}
+                data-track="drill_plan_clicked"
+                data-track-label={d.slug}
                 className="mt-5 inline-flex items-center rounded-full bg-[var(--cone)] px-5 py-3 font-bold text-white shadow-[0_3px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5"
               >
                 Build a practice with this drill →
