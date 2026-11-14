@@ -31,6 +31,31 @@ const SITE_JSON_LD = {
   ],
 };
 
+const FOOTER_LINKS: { title: string; links: [string, string][] }[] = [
+  {
+    title: "Tools",
+    links: [
+      ["/practice-plan", "Practice plan builder"],
+      ["/playing-time", "Playing time planner"],
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      ["/drills", "Drill library"],
+      ["/guides", "Coaching guides"],
+      ["/first-season", "First season kit"],
+    ],
+  },
+  {
+    title: "Floodlight",
+    links: [
+      ["/#how-it-works", "How it works"],
+      ["/policy", "Privacy"],
+    ],
+  },
+];
+
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -94,23 +119,39 @@ export default function RootLayout({
         <Nav />
         <main>{children}</main>
         <footer className="border-t border-[var(--line)] bg-[var(--surface-2)] print:hidden">
-          <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-10 sm:flex-row sm:items-end sm:justify-between sm:px-6">
-            <div className="max-w-sm">
-              <Wordmark />
-              <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
-                Free practice plans for the parents who said yes to coaching. Made for U6 to U12 teams.
-              </p>
-              <p className="mt-2 text-xs text-[var(--muted)]">{AMAZON_DISCLOSURE}</p>
+          <div className="mx-auto max-w-6xl px-4 pb-8 pt-12 sm:px-6">
+            <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
+              <div className="col-span-2 max-w-sm md:col-span-1">
+                <Wordmark />
+                <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
+                  Free practice plans for the parents who said yes to coaching. Made for U6 to U12 teams.
+                </p>
+                <a
+                  href="/practice-plan"
+                  className="mt-5 inline-flex items-center rounded-full bg-[var(--pitch)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--pitch-deep)]"
+                >
+                  Build a practice
+                </a>
+              </div>
+              {FOOTER_LINKS.map((col) => (
+                <nav key={col.title} aria-label={col.title}>
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--cone-deep)]">{col.title}</p>
+                  <ul className="mt-3 space-y-2 text-sm font-semibold">
+                    {col.links.map(([href, label]) => (
+                      <li key={href}>
+                        <a href={href} className="text-[var(--foreground)] hover:text-[var(--pitch)] hover:underline">
+                          {label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              ))}
             </div>
-            <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
-              <a href="/practice-plan" className="hover:text-[var(--foreground)]">Practice Plan Builder</a>
-              <a href="/drills" className="hover:text-[var(--foreground)]">Drill library</a>
-              <a href="/guides" className="hover:text-[var(--foreground)]">Coaching guides</a>
-              <a href="/first-season" className="hover:text-[var(--foreground)]">First season kit</a>
-              <a href="/playing-time" className="hover:text-[var(--foreground)]">Playing time planner</a>
-              <a href="/policy" className="hover:text-[var(--foreground)]">Privacy</a>
-              <span>&copy; {new Date().getFullYear()} Floodlight</span>
-            </nav>
+            <div className="mt-10 flex flex-col gap-2 border-t border-[var(--line)] pt-6 text-xs text-[var(--muted)] sm:flex-row sm:items-center sm:justify-between">
+              <span>&copy; {new Date().getFullYear()} Floodlight. Free for every volunteer coach.</span>
+              <span>{AMAZON_DISCLOSURE}</span>
+            </div>
           </div>
         </footer>
       </body>

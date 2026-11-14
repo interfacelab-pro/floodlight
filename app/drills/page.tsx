@@ -36,7 +36,7 @@ export default function DrillsPage() {
         </p>
         <a
           href="/practice-plan"
-          className="mt-6 inline-flex rounded-full bg-[var(--cone)] px-5 py-3 font-bold text-white shadow-[0_3px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5"
+          className="mt-6 inline-flex items-center rounded-full bg-[var(--cone)] px-5 py-3 font-bold text-white shadow-[0_3px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5"
         >
           Or get a full practice plan →
         </a>

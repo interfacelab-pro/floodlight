@@ -60,6 +60,7 @@ The site no longer calls the football-data.org scores service at all.
 - **PlanTimeline**: the coloured bar showing how the minutes are split
 - **EmailPlanForm**: "Email this plan to yourself" box
 - **WeeklySignup**: weekly email signup on the homepage
+- **Footer** (in `app/layout.tsx`): logo, description, "Build a practice" button, and three link columns. To add or move a footer link, edit the `FOOTER_LINKS` list near the top of `app/layout.tsx`.
 - **Nav** (`components/Nav.tsx`): logo, "Drills", "Age guides" and "Playing time" (big screens only) and a green "Build a practice" button ("Build a plan" on phones)
 - **DrillCard**: a drill preview (diagram, name, ages, skill) that links to the drill's page
 - **DrillLibrary**: the age and skill filters plus the drill cards on `/drills`
@@ -78,6 +79,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 14, 2026: **New footer layout.** The logo, a one-line description and a "Build a practice" button on the left, then three labelled columns of links: **Tools** (Practice plan builder, Playing time planner), **Learn** (Drill library, Coaching guides, First season kit) and **Floodlight** (How it works, Privacy). The copyright and Amazon's required sentence sit in a thin strip at the bottom. Also centred the text inside six rounded buttons that sat slightly high on phones.
 - November 14, 2026: **Cleaned up the 8-week season plan on the First Season kit.** Solid white cards instead of see-through ones, each week's own theme as the title ("Keep it close", "Turn and go"…) with the skill as a small tag, a clearer description for each week, and a "Build week 3 →" button that's easy to read. The new descriptions also appear in the weekly email. Every button and link on the site now shows the pointing-hand cursor on hover.
 - November 14, 2026: **Added Amazon affiliate links (Associate ID `floodlight0d-20`).** "Shop on Amazon" links on the First Season gear list, a "Missing something?" row under every plan's packing list, a "Gear for a U8 team" box in each age guide, and a "Need gear?" line on each drill page. Links go to Amazon search results (so they never break when a product sells out), open in a new tab and are marked as sponsored for Google. A disclosure note sits next to every set of links, the footer carries Amazon's required sentence, and the privacy policy has a new "Affiliate links" section. Affiliate links are never put in emails (Amazon doesn't allow it).
 - November 13, 2026: Added `docs/growth-plan-affiliates-and-outreach.md`: affiliate program research, product placement ideas, and a plan for reaching coaches through league coordinators.
