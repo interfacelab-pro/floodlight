@@ -36,13 +36,13 @@ export default async function FlyerPage() {
         />
       </div>
 
-      <article className="mx-auto flex max-w-[8.5in] flex-col rounded-2xl bg-white p-10 shadow-[0_2px_0_var(--line)] print:max-w-none print:rounded-none print:p-0 print:shadow-none sm:p-14">
+      <article className="mx-auto flex max-w-[8.5in] flex-col rounded-2xl bg-white p-6 shadow-[0_2px_0_var(--line)] print:max-w-none print:rounded-none print:p-0 print:shadow-none sm:p-14">
         <Wordmark />
-        <p className="mt-8 text-sm font-bold uppercase tracking-[0.2em] text-[var(--cone-deep)]">For volunteer coaches · U6 to U12</p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl">
+        <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)] sm:mt-8 sm:text-sm sm:tracking-[0.2em]">For volunteer coaches · U6 to U12</p>
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-[2.1rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl sm:leading-[0.98]">
           New to coaching? Your practices are sorted.
         </h1>
-        <p className="mt-4 max-w-xl text-xl text-[var(--muted)]">Free, ready-to-run soccer practice plans. No account, nothing to buy.</p>
+        <p className="mt-4 max-w-xl text-lg text-[var(--muted)] sm:text-xl">Free, ready-to-run soccer practice plans. No account, nothing to buy.</p>
 
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 print:grid-cols-2">
           {POINTS.map(([t, b]) => (
@@ -59,12 +59,12 @@ export default async function FlyerPage() {
           ))}
         </ul>
 
-        <div className="mt-10 flex flex-col items-center gap-6 rounded-2xl bg-[var(--pitch-deep)] p-8 text-white sm:flex-row print:flex-row">
+        <div className="mt-8 flex flex-col items-center gap-5 rounded-2xl bg-[var(--pitch-deep)] px-5 py-6 text-center text-white sm:mt-10 sm:flex-row sm:gap-6 sm:p-8 sm:text-left print:flex-row print:text-left">
           <div className="h-36 w-36 shrink-0 rounded-xl bg-white p-3" dangerouslySetInnerHTML={{ __html: qr }} aria-label="QR code to playfloodlight.com" role="img" />
           <div>
-            <p className="font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight">Scan to start your first season</p>
+            <p className="font-[family-name:var(--font-display)] text-2xl font-extrabold leading-tight sm:text-3xl">Scan to start your first season</p>
             <p className="mt-2 text-lg text-white/80">or go to</p>
-            <p className="font-[family-name:var(--font-display)] text-2xl font-extrabold text-[var(--cone)]">playfloodlight.com</p>
+            <p className="font-[family-name:var(--font-display)] text-xl font-extrabold text-[var(--cone)] sm:text-2xl">playfloodlight.com</p>
           </div>
         </div>
 
