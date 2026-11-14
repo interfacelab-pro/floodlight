@@ -36,7 +36,7 @@ Sources: [Saideline's 2026 roundup](https://www.saideline.com/blog/best-soccer-p
 ## What we changed
 
 - **Top bar pinned again**, and given a phone menu (the ☰ button) with every tool: Practice builder, Drills, Age guides, Playing time, First season kit, My team.
-- **Practice builder:** the Build button now sticks to the bottom of the screen on phones, so you can build straight away. Removed a sub-heading and shortened the intro. "What to work on" is now two columns on phones instead of five tall rows.
+- **Practice builder:** ~~the Build button sticks to the bottom of the screen on phones~~ (removed 15 November 2026: it hid the questions below it, so coaches couldn't tell there were more). Removed a sub-heading and shortened the intro. "What to work on" is now two columns on phones instead of five tall rows.
 - **Practice plans:** on phones the field picture now comes right after the drill name. "Too hard? / Too easy?" are two short lines instead of two boxes. "You need" is one line.
 - **Homepage:** 607 → 439 words (−28%) and about 1,300 px shorter on a phone. The hero now has one main button plus the example link. The four promise cards are now three one-line points. Each age card is a single link to its guide. "How it works" is shorter.
 - **Footer:** removed the duplicate button.

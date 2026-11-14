@@ -199,9 +199,9 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
             </fieldset>
           </div>
 
-          <div className="sticky bottom-0 -mx-5 mt-8 flex flex-col-reverse gap-3 border-t border-[var(--line)] bg-[var(--surface)] px-5 pb-4 pt-4 sm:static sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:px-0 sm:pb-0 sm:pt-6">
+          <div className="mt-8 flex flex-col gap-4 border-t border-[var(--line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-sm text-[var(--muted)]">
-              <p className="hidden sm:block">
+              <p>
                 <span className="font-bold text-[var(--foreground)]">{age.label} tip:</span> {age.bigIdea}
               </p>
               {teamLoaded && (!team || team.age !== input.age || team.players !== input.players || team.length !== input.length) && (
