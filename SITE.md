@@ -84,6 +84,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 14, 2026: **Usage events now reach Google Analytics.** In Tag Manager (version 3, "Send Floodlight usage events to GA4") a new tag sends every Floodlight action below to Google Analytics, with its details attached. In Analytics, 11 report fields were added (Age group, Practice focus, Plan source, Item, Floodlight page, Label, Store, Practice length, Players, Season week, Drill slot). Checked live: plan_built, weekly_signup and affiliate_click all showed up in Analytics Realtime (three test events on Nov 14).
 - November 14, 2026: **Added My team.** Coaches save their team once on their device and the builder, playing-time planner and 8-week season plan open ready to go, with season weeks they can tick off. Privacy policy updated to say team details stay on the device.
 - November 14, 2026: **Added the league share kit.** A "For leagues and clubs" page with an email blurb for coach coordinators, a printable one-page flyer with a QR code, and a "Send them this plan" link under every plan so coaches can email it to their assistant. **Set up the hello@playfloodlight.com mailbox (or forwarding to your inbox), because these pages show it.**
 - November 14, 2026: **Added usage tracking.** Key actions (plans built, drills swapped, prints, shares, emails, sign-ups, Amazon clicks, playing-time prints) are now sent to Google Tag Manager and Microsoft Clarity. See "Usage tracking" below.
@@ -130,7 +131,7 @@ The site no longer calls the football-data.org scores service at all.
 6. Earning money: ~~Amazon affiliate links~~ ✅, then TeamSnap/CJ and ProSoccer/Awin, then an optional paid plan. Research and plan in `docs/growth-plan-affiliates-and-outreach.md`, covering which programs to join, which products go on which pages, and how to reach coaches through their leagues.
 
 ## Usage tracking (what coaches do)
-The site records these actions in Google Tag Manager (to be forwarded to Google Analytics 4) and Microsoft Clarity. Nothing personal is sent: no names, no emails.
+The site records these actions in Google Tag Manager, which forwards them to Google Analytics 4 (tag "GA4 Event - Floodlight usage events"), and in Microsoft Clarity. Nothing personal is sent: no names, no emails.
 
 | Event | When it fires | Extra details |
 |---|---|---|
@@ -149,6 +150,10 @@ The site records these actions in Google Tag Manager (to be forwarded to Google 
 | `team_saved` | My team saved (page or builder) | age, players, length, has_names, source |
 | `season_week_done` | Week ticked off on the season plan | week |
 | `drill_plan_clicked` | "Build a practice with this drill" | label (drill) |
+
+**Where to see them:** Google Analytics → Reports → Engagement → Events (click an event to see its details, such as age group). Realtime shows them within seconds. To count an action as a "key event" (a goal), go to Admin → Events → Recent events and click the star next to it. Suggested: `weekly_signup`, `affiliate_click`, `plan_built`. New events take up to a day to appear in that list.
+
+**Adding a new event:** add its name to the trigger "CE - Floodlight usage events" in Tag Manager (the list of names), and if it has a new detail, add a Data Layer Variable and a row in the tag's Event Parameters. Then Submit → Publish.
 
 The code is in `lib/track.ts` (sending) and `components/TrackClicks.tsx` (Amazon links and anything with a `data-track` label).
 
