@@ -84,6 +84,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 15, 2026: **Amazon is the only affiliate program.** Took TeamSnap, CJ, ProSoccer, Awin and the other programs out of the plan (the "What's next" list and `docs/growth-plan-affiliates-and-outreach.md`). Nothing changed on the live site, which only ever had Amazon links.
 - November 14, 2026: **Usage events now reach Google Analytics.** In Tag Manager (version 3, "Send Floodlight usage events to GA4") a new tag sends every Floodlight action below to Google Analytics, with its details attached. In Analytics, 11 report fields were added (Age group, Practice focus, Plan source, Item, Floodlight page, Label, Store, Practice length, Players, Season week, Drill slot). Checked live: plan_built, weekly_signup and affiliate_click all showed up in Analytics Realtime (three test events on Nov 14).
 - November 14, 2026: **Added My team.** Coaches save their team once on their device and the builder, playing-time planner and 8-week season plan open ready to go, with season weeks they can tick off. Privacy policy updated to say team details stay on the device.
 - November 14, 2026: **Added the league share kit.** A "For leagues and clubs" page with an email blurb for coach coordinators, a printable one-page flyer with a QR code, and a "Send them this plan" link under every plan so coaches can email it to their assistant. **Set up the hello@playfloodlight.com mailbox (or forwarding to your inbox), because these pages show it.**
@@ -128,7 +129,7 @@ The site no longer calls the football-data.org scores service at all.
 3. ~~Age-group guides~~ ✅
 4. ~~First Season kit and playing-time planner~~ ✅
 5. ~~Automatic weekly plan emails~~ ✅
-6. Earning money: ~~Amazon affiliate links~~ ✅, then TeamSnap/CJ and ProSoccer/Awin, then an optional paid plan. Research and plan in `docs/growth-plan-affiliates-and-outreach.md`, covering which programs to join, which products go on which pages, and how to reach coaches through their leagues.
+6. Earning money: ~~Amazon affiliate links~~ ✅. Amazon is the only affiliate program for now (other programs dropped from the plan on November 15, 2026). An optional paid plan can be considered later, once Analytics shows how coaches use the tools. Products, placements and how to reach coaches through their leagues are in `docs/growth-plan-affiliates-and-outreach.md`.
 
 ## Usage tracking (what coaches do)
 The site records these actions in Google Tag Manager, which forwards them to Google Analytics 4 (tag "GA4 Event - Floodlight usage events"), and in Microsoft Clarity. Nothing personal is sent: no names, no emails.
