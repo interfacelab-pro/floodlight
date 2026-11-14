@@ -19,22 +19,9 @@ const SAMPLE_INPUT: PlanInput = { age: "u8", players: 10, length: 60, focus: "dr
 const SAMPLE_DRILLS = ["body-part-dribble", "sharks-and-minnows", "gates-dribbling", "dribble-in-to-score"];
 
 const PROMISES = [
-  {
-    title: "Nobody waits in a line",
-    body: "Every drill has kids touching the ball within seconds. Lines of eight kids waiting for one turn are where practices fall apart.",
-  },
-  {
-    title: "The words, not just the drill",
-    body: "Each activity comes with three short things to shout. You don't need to know soccer. You need to know what to say next.",
-  },
-  {
-    title: "A fix for every face",
-    body: "Bored kids? Make it harder. Frustrated kids? Make it easier. Both options are written under every drill.",
-  },
-  {
-    title: "Right for their age",
-    body: "Game sizes follow US Soccer's small-sided formats, from 3v3 at U6 to 9v9 at U12, so what you practise matches what they play.",
-  },
+  { title: "Nobody waits in a line", body: "Every kid touches the ball within seconds." },
+  { title: "The words, not just the drill", body: "Three short things to say for every activity." },
+  { title: "A fix for every face", body: "An easier and a harder version under each drill." },
 ];
 
 export default function Home() {
@@ -57,8 +44,7 @@ export default function Home() {
               <span className="mt-2 block text-[var(--pitch)]">We&apos;ve got Tuesday&apos;s practice.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
-              Pick your team&apos;s age, how many kids, and what to work on. Get a timed practice with field pictures,
-              what to say, and how to make each drill easier or harder. Free, and no account needed.
+              A timed practice with field pictures and the words to say. Ready in a minute. Free, no account.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -73,20 +59,6 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="mt-8">
-              <p className="text-sm font-bold text-[var(--muted)]">Or jump straight to your age group:</p>
-              <div className="mt-2 flex flex-wrap gap-2">
-                {AGE_GROUPS.map((a) => (
-                  <a
-                    key={a.id}
-                    href={`/practice-plan?age=${a.id}`}
-                    className="rounded-xl border-2 border-[var(--foreground)] bg-[var(--surface)] px-4 py-2 font-[family-name:var(--font-display)] text-lg font-extrabold transition-colors hover:bg-[var(--foreground)] hover:text-white"
-                  >
-                    {a.label}
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
 
           {/* Clipboard preview of a real plan */}
@@ -136,9 +108,9 @@ export default function Home() {
             </div>
             <ol className="space-y-4">
               {[
-                ["Tell us about your team", "Age group, how many kids usually show up, how long you have, and one thing to work on."],
-                ["Get a full, timed practice", "Warm-up, two activities, water breaks, a real game and a closing huddle. It adds up to exactly your session length."],
-                ["Swap anything you don't like", "Don't have enough cones for one drill? Tap swap. Print it, share it with your assistant, or email it to yourself."],
+                ["Pick four things", "Age, team size, practice length and what to work on."],
+                ["Get a timed practice", "Warm-up, two activities, a game and a huddle, with water breaks."],
+                ["Swap, print or share", "Don't like a drill? Swap it. Then print it or send it to your phone."],
               ].map(([t, b], i) => (
                 <li key={t} className="flex gap-5 rounded-2xl border border-[var(--line)] bg-[var(--background)] p-5">
                   <span className="font-[family-name:var(--font-display)] text-5xl font-extrabold leading-none text-[var(--cone)]">{i + 1}</span>
@@ -154,28 +126,23 @@ export default function Home() {
       </section>
 
       {/* ── Promises ── */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
         <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-tight">
           Written for the parent holding the bag of balls.
         </h2>
-        <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">
-          Not for pro academies. Every one of our{" "}
-          <a href="/drills" className="font-bold text-[var(--foreground)] underline decoration-[var(--cone)] decoration-2 underline-offset-4">
-            {DRILLS.length} drills
-          </a>{" "}
-          was picked because it works with a mixed group of kids, a few cones and one nervous adult.
-        </p>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {PROMISES.map((p, i) => (
-            <div
-              key={p.title}
-              className={`rounded-3xl p-6 ${i === 0 ? "bg-[var(--pitch)] text-white sm:row-span-2 sm:flex sm:flex-col sm:justify-end sm:p-8" : "border border-[var(--line)] bg-[var(--surface)]"}`}
-            >
-              <h3 className={`font-[family-name:var(--font-display)] font-extrabold tracking-tight ${i === 0 ? "text-3xl sm:text-4xl" : "text-xl"}`}>{p.title}</h3>
-              <p className={`mt-2 ${i === 0 ? "text-lg text-white/85" : "text-[var(--muted)]"}`}>{p.body}</p>
-            </div>
+        <ul className="mt-8 grid gap-6 sm:grid-cols-3">
+          {PROMISES.map((p) => (
+            <li key={p.title} className="border-l-4 border-[var(--cone)] pl-4">
+              <h3 className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-tight">{p.title}</h3>
+              <p className="mt-1 text-[var(--muted)]">{p.body}</p>
+            </li>
           ))}
-        </div>
+        </ul>
+        <p className="mt-8 font-bold">
+          <a href="/drills" className="underline decoration-[var(--cone)] decoration-2 underline-offset-4">
+            Browse all {DRILLS.length} drills →
+          </a>
+        </p>
       </section>
 
       {/* ── Age groups ── */}
@@ -184,20 +151,15 @@ export default function Home() {
           <h2 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">What to expect at each age</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AGE_GROUPS.map((a) => (
-              <div key={a.id} className="flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5">
+              <a key={a.id} href={`/guides/${guideForAge(a.id).slug}`} className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-colors hover:border-[var(--line-strong)]">
                 <div className="flex items-baseline justify-between">
                   <span className="font-[family-name:var(--font-display)] text-4xl font-extrabold text-[var(--pitch)]">{a.label}</span>
                   <span className="text-sm font-bold text-[var(--muted)]">{a.years}</span>
                 </div>
                 <p className="mt-3 text-sm font-bold">Plays {a.gameFormat}</p>
                 <p className="mt-2 flex-1 text-sm text-[var(--muted)]">{a.bigIdea}</p>
-                <a href={`/practice-plan?age=${a.id}`} className="mt-4 text-sm font-bold text-[var(--pitch)] hover:underline">
-                  Build a {a.label} practice →
-                </a>
-                <a href={`/guides/${guideForAge(a.id).slug}`} className="mt-1 text-sm font-bold text-[var(--muted)] hover:text-[var(--foreground)] hover:underline">
-                  Read the {a.label} coaching guide
-                </a>
-              </div>
+                <span className="mt-4 text-sm font-bold text-[var(--pitch)] group-hover:underline">{a.label} coaching guide →</span>
+              </a>
             ))}
           </div>
         </div>

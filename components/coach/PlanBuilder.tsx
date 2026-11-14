@@ -129,7 +129,6 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
           <h2 id="builder-title" className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight sm:text-3xl">
             Tell us about your team
           </h2>
-          <p className="mt-1 text-[var(--muted)]">Four quick choices. You can swap any drill afterwards.</p>
           {team && (
             <p className="mt-3 inline-flex flex-wrap items-center gap-x-2 rounded-xl bg-[var(--pitch-tint)] px-3 py-2 text-sm text-[var(--pitch-deep)]">
               <span className="font-bold">Your team: {teamLabel(team)}</span>
@@ -188,7 +187,7 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
 
             <fieldset>
               <legend className="mb-2 text-sm font-bold uppercase tracking-[0.12em]">4. What should they work on?</legend>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
                 {FOCUS_OPTIONS.map((f) => (
                   <Chip key={f.id} active={input.focus === f.id} onClick={() => setInput({ ...input, focus: f.id })} sub={f.hint}>
                     {f.label}
@@ -198,9 +197,9 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
             </fieldset>
           </div>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-[var(--line)] pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="sticky bottom-0 -mx-5 mt-8 flex flex-col-reverse gap-3 border-t border-[var(--line)] bg-[var(--surface)] px-5 pb-4 pt-4 sm:static sm:mx-0 sm:flex-row sm:items-center sm:justify-between sm:px-0 sm:pb-0 sm:pt-6">
             <div className="text-sm text-[var(--muted)]">
-              <p>
+              <p className="hidden sm:block">
                 <span className="font-bold text-[var(--foreground)]">{age.label} tip:</span> {age.bigIdea}
               </p>
               {teamLoaded && (!team || team.age !== input.age || team.players !== input.players || team.length !== input.length) && (

@@ -47,7 +47,7 @@ export default async function PracticePlanPage({ searchParams }: { searchParams:
         </h1>
         {!initialDrills && (
           <p className="mt-3 max-w-2xl text-lg text-[var(--muted)]">
-            Timed, with field pictures and the exact words to use. Every kid keeps moving, nobody waits in a line.
+            Timed, with field pictures and the words to say.
           </p>
         )}
       </div>

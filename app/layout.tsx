@@ -131,12 +131,6 @@ export default function RootLayout({
                 <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
                   Free practice plans for the parents who said yes to coaching. Made for U6 to U12 teams.
                 </p>
-                <a
-                  href="/practice-plan"
-                  className="mt-5 inline-flex items-center rounded-full bg-[var(--pitch)] px-4 py-2 text-sm font-bold text-white hover:bg-[var(--pitch-deep)]"
-                >
-                  Build a practice
-                </a>
               </div>
               {FOOTER_LINKS.map((col) => (
                 <nav key={col.title} aria-label={col.title}>

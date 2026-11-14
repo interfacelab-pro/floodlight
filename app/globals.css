@@ -72,7 +72,9 @@ body {
 }
 
 /* Keep page content above any overlays */
-header, main, footer { position: relative; z-index: 1; }
+main, footer { position: relative; z-index: 1; }
+/* The top bar stays pinned (its sticky class) and sits above the page, so its menu isn't covered. */
+header { z-index: 50; }
 main { flex: 1; }
 
 /* Better tap targets on mobile */
