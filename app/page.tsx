@@ -88,7 +88,8 @@ export default function Home() {
               sizes="(min-width: 768px) 45vw, 100vw"
               className="aspect-[4/3] w-full rounded-[28px] object-cover object-[50%_50%] shadow-[0_24px_50px_-20px_rgba(22,36,27,0.45)] md:aspect-square"
             />
-            <div className="relative mx-4 -mt-12 -rotate-1 rounded-2xl bg-[var(--surface)] p-4 shadow-[0_16px_40px_-12px_rgba(22,36,27,0.5)] sm:mr-auto sm:w-72 md:absolute md:-bottom-6 md:-left-8 md:mx-0 md:mt-0">
+            {/* Sits just under the photo (never over it), so the kids' feet stay visible at every size. */}
+            <div className="relative mx-4 -mt-4 -rotate-1 rounded-2xl bg-[var(--surface)] p-4 shadow-[0_16px_40px_-12px_rgba(22,36,27,0.5)] sm:mr-auto sm:w-72 md:-ml-6">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">U8 · 60 min · Dribbling</p>
               <div className="mt-2"><PlanTimeline blocks={sample.blocks} total={60} /></div>
               <ol className="mt-2 space-y-1 text-sm">
