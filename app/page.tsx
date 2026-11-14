@@ -81,7 +81,7 @@ export default function Home() {
               priority
               placeholder="blur"
               sizes="(min-width: 768px) 45vw, 100vw"
-              className="aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_24px_50px_-20px_rgba(22,36,27,0.45)] md:aspect-[4/5]"
+              className="aspect-[4/3] w-full rounded-[28px] object-cover object-[50%_50%] shadow-[0_24px_50px_-20px_rgba(22,36,27,0.45)] md:aspect-square"
             />
             <div className="relative mx-4 -mt-12 -rotate-1 rounded-2xl bg-[var(--surface)] p-4 shadow-[0_16px_40px_-12px_rgba(22,36,27,0.5)] sm:mr-auto sm:w-72 md:absolute md:-bottom-6 md:-left-8 md:mx-0 md:mt-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--muted)]">U8 · 60 min · Dribbling</p>
@@ -161,7 +161,7 @@ export default function Home() {
           alt="A young player kicking a soccer ball during a game"
           placeholder="blur"
           sizes="(min-width: 768px) 40vw, 100vw"
-          className="aspect-[4/3] w-full rounded-[28px] object-cover md:aspect-[4/5]"
+          className="aspect-[4/3] w-full rounded-[28px] object-cover object-[50%_50%] md:aspect-[4/5] md:object-[38%_50%]"
         />
         <div>
           <h2 className="max-w-2xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-tight">
@@ -212,7 +212,7 @@ export default function Home() {
               alt="Young players chasing the ball together in a game"
               placeholder="blur"
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="aspect-[16/7] w-full object-cover"
+              className="aspect-[16/9] w-full object-cover object-[50%_50%]"
             />
             <div className="p-8 pt-6">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">First season kit</p>
@@ -237,16 +237,22 @@ export default function Home() {
 
       {/* ── Weekly email ── */}
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-        <div className="relative grid gap-6 overflow-hidden rounded-[32px] bg-[var(--pitch-deep)] p-8 text-white md:grid-cols-[1.2fr_1fr] md:items-center md:p-12">
-          <Image src={sunnyPark} alt="" placeholder="blur" sizes="(min-width: 1152px) 1152px, 100vw" className="absolute inset-0 h-full w-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--pitch-deep)] via-[var(--pitch-deep)]/60 to-transparent max-md:bg-[var(--pitch-deep)]/70" aria-hidden="true" />
-          <div className="relative">
+        {/* Photo as its own panel (not a background), so the kids are never cropped out on wide screens. */}
+        <div className="grid overflow-hidden rounded-[32px] bg-[var(--pitch-deep)] text-white lg:grid-cols-[1.1fr_1fr]">
+          <div className="order-2 p-8 md:p-12 lg:order-1">
             <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
               A fresh practice in your inbox every week of the season.
             </h2>
             <p className="mt-3 text-white/80">One email a week, one ready-to-run plan. Unsubscribe with one click.</p>
+            <div className="mt-6"><WeeklySignup /></div>
           </div>
-          <div className="relative"><WeeklySignup /></div>
+          <Image
+            src={sunnyPark}
+            alt="Kids playing soccer together in a sunny park"
+            placeholder="blur"
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            className="order-1 aspect-[16/10] h-full w-full object-cover object-[54%_70%] lg:order-2 lg:aspect-auto"
+          />
         </div>
       </section>
     </div>

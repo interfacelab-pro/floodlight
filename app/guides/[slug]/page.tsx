@@ -194,11 +194,11 @@ export default async function GuidePage({ params }: { params: Params }) {
           </div>
           <ol className="space-y-2">
             {plan.blocks.map((b, i) => (
-              <li key={i} className="flex items-center gap-4 rounded-2xl bg-white/[0.07] px-4 py-3">
-                <span className={`h-3 w-3 shrink-0 rounded-full ring-1 ring-white/50 ${blockColor(b.label)}`} aria-hidden />
-                <span className="w-20 shrink-0 text-sm font-bold text-white/70">{b.start}–{b.start + b.minutes} min</span>
+              <li key={i} className="flex items-center gap-4 rounded-2xl border border-white/15 bg-white/[0.13] px-4 py-3">
+                <span className={`h-3.5 w-3.5 shrink-0 rounded-full ring-2 ring-white/80 ${blockColor(b.label)}`} aria-hidden />
+                <span className="w-20 shrink-0 text-sm font-bold text-white/80">{b.start}–{b.start + b.minutes} min</span>
                 <span className="flex-1">
-                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/60">{b.label}</span>
+                  <span className="block text-xs font-bold uppercase tracking-[0.14em] text-white/75">{b.label}</span>
                   {b.type === "drill" ? (
                     <a href={`/drills/${b.drill.slug}`} className="font-bold underline decoration-[var(--cone)] decoration-2 underline-offset-4">
                       {b.drill.name}

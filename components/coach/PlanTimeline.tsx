@@ -1,12 +1,14 @@
 import type { PlanBlock } from "@/lib/coaching/plan";
 
+// Each part of a practice has its own colour. Every colour must stay visible on BOTH the cream
+// page and the dark green sections, so none of them is dark green or cream.
 const COLORS: Record<string, string> = {
-  "Warm-up": "bg-[var(--cone)]",
-  "Activity 1": "bg-[var(--pitch)]",
-  "Activity 2": "bg-[#2f7a4a]",
-  "Game time": "bg-[var(--pitch-deep)]",
-  "Water break": "bg-[#8ec5e8]",
-  Huddle: "bg-[#ffd166]",
+  "Warm-up": "bg-[var(--cone)]", // orange
+  "Activity 1": "bg-[#4fb36b]", // fresh green
+  "Activity 2": "bg-[#8b7cf0]", // violet
+  "Game time": "bg-[#e8557a]", // pink-red
+  "Water break": "bg-[#8ec5e8]", // sky blue
+  Huddle: "bg-[#ffd166]", // yellow
 };
 
 /** A bar showing how the session's minutes are split up. */
