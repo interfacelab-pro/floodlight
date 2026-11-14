@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import SeasonChecklist, { type ChecklistGroup } from "@/components/coach/SeasonChecklist";
 import CopyBox from "@/components/coach/CopyBox";
+import AffiliateNote from "@/components/AffiliateNote";
+import { AFFILIATE_REL, gearLink } from "@/lib/affiliate";
 import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import { faqJsonLd, type Faq } from "@/lib/coaching/faq";
@@ -77,15 +79,22 @@ See you at practice!
 [Your name]
 [Your phone number]`;
 
-const GEAR: { item: string; note: string }[] = [
-  { item: "Balls", note: "One per player plus two spares. Size 3 for U6 and U8, size 4 for U10 and U12." },
-  { item: "Disc cones", note: "At least 20, in two colors if you can." },
-  { item: "Pinnies (bibs)", note: "Enough for half the team, in a color that clashes with your kit." },
-  { item: "Ball pump and needle", note: "A soft ball ruins a drill." },
-  { item: "Small goals", note: "Pop-up goals are handy. Cones work if you don't have them." },
-  { item: "First-aid kit and ice packs", note: "Plus your roster with parent phone numbers." },
+const GEAR: { item: string; note: string; shop?: { label: string; href: string }[] }[] = [
+  {
+    item: "Balls",
+    note: "One per player plus two spares. Size 3 for U6 and U8, size 4 for U10 and U12.",
+    shop: [
+      { label: "Size 3 balls", href: gearLink("balls3") },
+      { label: "Size 4 balls", href: gearLink("balls4") },
+    ],
+  },
+  { item: "Disc cones", note: "At least 20, in two colors if you can.", shop: [{ label: "Disc cones", href: gearLink("cones") }] },
+  { item: "Pinnies (bibs)", note: "Enough for half the team, in a color that clashes with your kit.", shop: [{ label: "Pinnies", href: gearLink("pinnies") }] },
+  { item: "Ball pump and needle", note: "A soft ball ruins a drill.", shop: [{ label: "Ball pumps", href: gearLink("pump") }] },
+  { item: "Small goals", note: "Pop-up goals are handy. Cones work if you don't have them.", shop: [{ label: "Pop-up goals", href: gearLink("goals") }] },
+  { item: "First-aid kit and ice packs", note: "Plus your roster with parent phone numbers.", shop: [{ label: "First-aid kits", href: gearLink("firstAid") }] },
   { item: "Water", note: "Spare bottles for the kid who forgets theirs." },
-  { item: "Your plan", note: "On your phone or printed. A clipboard helps." },
+  { item: "Your plan", note: "On your phone or printed. A tactics board helps for U10 and up.", shop: [{ label: "Tactics boards", href: gearLink("tacticsBoard") }] },
 ];
 
 
@@ -193,10 +202,20 @@ export default function FirstSeasonPage() {
               <div>
                 <p className="font-bold">{g.item}</p>
                 <p className="text-[var(--muted)]">{g.note}</p>
+                {g.shop && (
+                  <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                    {g.shop.map((l) => (
+                      <a key={l.href} href={l.href} target="_blank" rel={AFFILIATE_REL} className="font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-2">
+                        Shop {l.label.toLowerCase()} on Amazon →
+                      </a>
+                    ))}
+                  </p>
+                )}
               </div>
             </li>
           ))}
         </ul>
+        <AffiliateNote className="mt-4" />
       </section>
 
       <section id="season-plan" className="mown-stripes scroll-mt-24 bg-[var(--pitch-deep)] text-white">

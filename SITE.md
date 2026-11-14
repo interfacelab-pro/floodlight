@@ -78,6 +78,8 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 14, 2026: **Added Amazon affiliate links (Associate ID `floodlight0d-20`).** "Shop on Amazon" links on the First Season gear list, a "Missing something?" row under every plan's packing list, a "Gear for a U8 team" box in each age guide, and a "Need gear?" line on each drill page. Links go to Amazon search results (so they never break when a product sells out), open in a new tab and are marked as sponsored for Google. A disclosure note sits next to every set of links, the footer carries Amazon's required sentence, and the privacy policy has a new "Affiliate links" section. Affiliate links are never put in emails (Amazon doesn't allow it).
+- November 13, 2026: Added `docs/growth-plan-affiliates-and-outreach.md`: affiliate program research, product placement ideas, and a plan for reaching coaches through league coordinators.
 - November 13, 2026: **Turned on the automatic weekly plan email (step 5).** Every Monday in season, coaching subscribers get that week's theme, a plan for each age group, a drill of the week and a tip. The 8-week season plan now lives in `lib/coaching/season.ts` and is shared by the email and the First Season kit page. Needs `CRON_SECRET` set in Vercel before it sends anything.
 - November 13, 2026: **Added the First Season kit and Playing time planner (step 4).** New pages `/first-season` and `/playing-time`. Homepage has two new cards for them; the nav swaps "How it works" for "Playing time"; the footer links both; each age guide's game-day section links to the planner. Privacy policy now explains that player names and checklist ticks stay on the coach's device.
 - November 13, 2026: **Added age-group coaching guides (step 3).** Four guides at `/guides/how-to-coach-u6-soccer` (and u8, u10, u12) plus a `/guides` page. Linked from the homepage age cards ("Read the U8 coaching guide"), every drill page ("New to coaching? U8 guide"), the top bar on bigger screens and the footer. Also corrected the field sizes shown in plans to match US Soccer's small-sided figures (U8 about 30 × 20, U10 about 55 × 35, U12 about 75 × 47 yards).
@@ -94,6 +96,7 @@ The site no longer calls the football-data.org scores service at all.
 - **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
 - **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`. The drill automatically gets its own page, a place in the library, the sitemap entry and its questions. Also add it to the "All drills" list in `public/llms.txt`.
 - **To change the playing-time presets** (players on the field, quarters or halves, sub timing per age): edit `FORMAT_PRESETS` in `lib/coaching/rotation.ts`.
+- **To change the Amazon links:** everything is in `lib/affiliate.ts`. `AMAZON_TAG` is your Associate ID, and `GEAR` is the list of products with what each link searches for on Amazon. Change a search phrase to change what coaches see. Never add these links to emails.
 - **To change the weekly email** (wording, layout, tips): edit `lib/coaching/weekly.ts`. The weekly themes and tips are in `lib/coaching/season.ts`. To change the day or time it sends, edit the `schedule` in `vercel.json` ("0 12 * * 1" means 12:00 UTC on Mondays).
 - **To edit the First Season kit** (checklist, parent email, gear list, 8-week plan): everything is at the top of `app/first-season/page.tsx`.
 - **To edit an age-group guide:** everything on the guide pages comes from `lib/coaching/guides.ts`. Change the text there. If you change a fact (like ball size or game format), also check `lib/coaching/ages.ts` and the homepage questions in `lib/coaching/faq.ts` so they still agree.
@@ -112,7 +115,7 @@ The site no longer calls the football-data.org scores service at all.
 3. ~~Age-group guides~~ ✅
 4. ~~First Season kit and playing-time planner~~ ✅
 5. ~~Automatic weekly plan emails~~ ✅
-6. Earning money: equipment affiliate links, then an optional paid plan
+6. Earning money: ~~Amazon affiliate links~~ ✅, then TeamSnap/CJ and ProSoccer/Awin, then an optional paid plan. Research and plan in `docs/growth-plan-affiliates-and-outreach.md`, covering which programs to join, which products go on which pages, and how to reach coaches through their leagues.
 
 ## Deployment
 - **Domain:** playfloodlight.com

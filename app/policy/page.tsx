@@ -71,8 +71,17 @@ export default function PolicyPage() {
 
         <Section title="Cookies">
           <p>
-            We don&apos;t use advertising cookies. Analytics tools may set cookies, and you can control them through the cookie banner or your
-            browser settings.
+            We don&apos;t use advertising cookies on our own pages. Analytics tools may set cookies, and you can control them through the cookie
+            banner or your browser settings. If you click a shop link and go to Amazon, Amazon may set its own cookies to track the referral
+            under its own privacy policy.
+          </p>
+        </Section>
+
+        <Section title="Affiliate links">
+          <p>
+            Some links to equipment, like balls, cones and pinnies, are affiliate links. If you buy through them, we may earn a small commission
+            at no extra cost to you. It never changes what we recommend: we always suggest checking what your league provides first. As an Amazon
+            Associate, Floodlight earns from qualifying purchases.
           </p>
         </Section>
 
