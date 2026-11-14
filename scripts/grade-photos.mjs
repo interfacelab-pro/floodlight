@@ -1,11 +1,11 @@
 // One shared "Floodlight" look for every photo: same exposure, one grass colour, matte tone
 // curve, muted colour, a green-to-cream split tone from the brand palette, and fine grain.
 //
-// Usage: node scripts/grade-photos.js <folder of originals> public/photos <preview.jpg>
+// Usage: node scripts/grade-photos.mjs <folder of originals> public/photos <preview.jpg>
 // Originals must be named full-<name>.jpg. To add a photo, add a line to `jobs` below
 // (name, width, height, crop position) and run it again.
-const path = require("path");
-const sharp = require(path.join(process.cwd(), "node_modules/sharp"));
+import path from "node:path";
+import sharp from "sharp";
 const [src, out, preview] = process.argv.slice(2);
 const jobs = [
   ["coach-huddle", 1600, 1200, "centre"],
