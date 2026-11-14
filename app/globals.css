@@ -44,6 +44,23 @@
   --font-display: var(--font-display);
 }
 
+/* Show the pointing-hand cursor on everything clickable. Tailwind v4 resets buttons to the plain arrow. */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  select,
+  label:has(input[type="checkbox"]),
+  input[type="checkbox"],
+  input[type="radio"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 body {
   background-color: var(--background);
   color: var(--foreground);
