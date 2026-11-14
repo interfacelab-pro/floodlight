@@ -33,6 +33,8 @@ export default async function PracticePlanPage({ searchParams }: { searchParams:
   const params = await searchParams;
   const { input, drills, hasPlan } = parsePlanParams(params);
   const initialDrills = hasPlan ? normaliseDrills(input, drills) : null;
+  // If the link sets the team details, use them; otherwise the builder can use the coach's saved team.
+  const fromUrl = ["age", "players", "length"].some((k) => params[k] !== undefined);
 
   return (
     <div className="paper-grain">
@@ -49,7 +51,7 @@ export default async function PracticePlanPage({ searchParams }: { searchParams:
           </p>
         )}
       </div>
-      <PlanBuilder key={initialDrills?.join(",") ?? "new"} initialInput={input} initialDrills={initialDrills} />
+      <PlanBuilder key={initialDrills?.join(",") ?? "new"} initialInput={input} initialDrills={initialDrills} fromUrl={fromUrl} />
       <FaqSection faqs={BUILDER_FAQ} title="How the practice plan builder works." eyebrow="Good to know" />
     </div>
   );

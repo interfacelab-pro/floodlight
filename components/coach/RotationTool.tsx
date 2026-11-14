@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Age } from "@/lib/coaching/types";
 import { track } from "@/lib/track";
+import { loadTeam, useTeam } from "@/lib/team";
 import { FORMAT_PRESETS, buildRotation, periodName, subChanges, type RotationSettings } from "@/lib/coaching/rotation";
 
 const STORE_KEY = "floodlight-rotation-v1";
@@ -33,6 +34,19 @@ function NumberField({ label, value, min, max, onChange }: { label: string; valu
   );
 }
 
+/** Offers to fill the roster from "My team" when it differs from what's typed. */
+function TeamNamesButton({ current, onUse }: { current: string; onUse: (names: string, age: Age | null) => void }) {
+  const { team } = useTeam();
+  if (!team || team.names.length === 0) return null;
+  const teamNames = team.names.join("\n");
+  if (teamNames === current.trim()) return null;
+  return (
+    <button type="button" onClick={() => onUse(teamNames, team.age)} className="mt-2 text-sm font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-2">
+      Use my team ({team.names.length} players)
+    </button>
+  );
+}
+
 /** Fair playing-time planner. Names are saved only in this browser, never sent anywhere. */
 export default function RotationTool() {
   const [names, setNames] = useState(SAMPLE);
@@ -56,6 +70,14 @@ export default function RotationTool() {
         setAbsent(saved.absent ?? []);
         setAge(saved.age ?? null);
         setSettings(saved.settings);
+      } else {
+        // First visit: start from the coach's saved team, if they have one.
+        const team = loadTeam();
+        if (team) {
+          if (team.names.length) setNames(team.names.join("\n"));
+          setAge(team.age);
+          setSettings(FORMAT_PRESETS[team.age]);
+        }
       }
     } catch {}
     setLoaded(true);
@@ -175,6 +197,7 @@ export default function RotationTool() {
         <div className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5">
           <h2 className="font-[family-name:var(--font-display)] text-xl font-extrabold">2. Your players</h2>
           <label className="mt-1 block text-sm text-[var(--muted)]" htmlFor="roster">One name per line. First names or shirt numbers are fine.</label>
+          <TeamNamesButton current={names} onUse={(n, a) => { setNames(n); setAbsent([]); if (a) { setAge(a); setSettings(FORMAT_PRESETS[a]); } }} />
           <textarea
             id="roster"
             value={names}
