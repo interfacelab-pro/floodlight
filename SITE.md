@@ -85,6 +85,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 15, 2026: **Added photos to make the site less text-heavy.** Five free photos from Unsplash, cropped and given a warm colour grade to match the site: a coach in a team huddle in the homepage hero (with a small card of an example plan over it), a young player kicking next to "Written for the parent holding the bag of balls", a young team on the First Season card, a sunny park game behind the weekly-email box, and an overhead circle drill as a banner on the drill library. The full example-plan clipboard moved into "How it works". See "Photos" below.
 - November 15, 2026: **Tag Manager now forwards `field_view_opened` to Google Analytics** (published as Tag Manager version 4, "Track Run it at the field"). Checked on the live site: the event reaches Analytics with the age group.
 - November 15, 2026: **Added "Run it at the field".** Every practice plan has a new orange button that opens the plan full screen for use during practice: one drill, water break or huddle per screen, big text, a timer for each part, Next/Back at the bottom, swipe to move, and the screen stays on.
 - November 15, 2026: **Simpler, less cluttered site (UX audit).** Compared Floodlight with the leading coaching apps and UX research; findings and sources are in `docs/ux-audit-2026-11.md`. Changes: the top bar stays pinned again (a style rule had broken it) and has a ☰ menu on phones with every tool; the builder's "Build my practice" button sticks to the bottom of phone screens; in every plan the field picture now comes right after the drill name on phones, and "Too hard? / Too easy?" and "You need" are shorter; the homepage lost 28% of its words (promises cut to three lines, age cards are one link each, shorter hero and How it works); removed the duplicate footer button.
@@ -109,6 +110,19 @@ The site no longer calls the football-data.org scores service at all.
 - November 12, 2026: **Rebuilt Floodlight as a youth soccer coaching tool.** New light theme, new homepage, Practice Plan Builder with 40 drills and field diagrams, print/share/email, weekly email signup, new privacy policy. Retired all live score pages with redirects. Old World Cup articles and stadium guides kept as an archive.
 - November 12, 2026: Moved the Google Search Console report into a new `private-reports/` folder (outside `public/`, so it never gets published) and told git to ignore that folder. Put any future analytics exports there.
 - July 2026: Multi-league live scores (now retired).
+
+## Photos
+All photos are free under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed; credit is appreciated but not required). They live in `public/photos/` as compressed `.webp` files, cropped and warmed to match the site's colours.
+
+| File | Used on | Photographer |
+|---|---|---|
+| `coach-huddle.webp` | Homepage hero | Adrià Crehuet Cano ([photo](https://unsplash.com/photos/children-playing-soccer-LIhB1_mAGhY)) |
+| `first-kick.webp` | Homepage, "Written for the parent…" | Quilia ([photo](https://unsplash.com/photos/children-playing-soccer-on-grass-field-otYC4eoGJGg)) |
+| `young-team.webp` | Homepage, First Season card | Matthew Osborn ([photo](https://unsplash.com/photos/a-group-of-young-children-playing-a-game-of-soccer-kD5u9TkMCUs)) |
+| `sunny-park.webp` | Homepage, weekly email box | Simone Franchina ([photo](https://unsplash.com/photos/children-playing-soccer-in-a-sunny-park-y_sf8j3K2ZY)) |
+| `drill-circle.webp` | Drill library banner | Kyle Hinkson ([photo](https://unsplash.com/photos/soccer-training-on-green-field-qKOwIJc7LgU)) |
+
+**To swap a photo:** replace the file in `public/photos/` with one of the same name (landscape for the banner and email box, roughly 4:3 or portrait for the others). Pick photos that show kids having fun rather than posed pros. The footer says "Photos from Unsplash."
 
 ## How to Customize
 - **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
