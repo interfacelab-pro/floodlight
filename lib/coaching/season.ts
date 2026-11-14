@@ -3,12 +3,12 @@ import type { Focus } from "./types";
 /** The 8-week season plan. Used on the First Season kit page and by the weekly email. */
 export const SEASON: { week: number; focus: Focus; theme: string; idea: string }[] = [
   { week: 1, focus: "fun", theme: "Lots of touches", idea: "Short, busy games where everyone touches the ball a lot." },
-  { week: 2, focus: "dribbling", theme: "Keep it close", idea: "Keep the ball close and go." },
-  { week: 3, focus: "dribbling", theme: "Turn and go", idea: "Turns and changes of direction." },
-  { week: 4, focus: "shooting", theme: "Look, then shoot", idea: "Look at the goal, then shoot." },
-  { week: 5, focus: "passing", theme: "First passes", idea: "First passes and getting open." },
-  { week: 6, focus: "defending", theme: "Win it back", idea: "Win the ball back as a team." },
-  { week: 7, focus: "passing", theme: "Pass or dribble?", idea: "Pass or dribble? Making the choice." },
+  { week: 2, focus: "dribbling", theme: "Keep it close", idea: "Small touches with both feet, and eyes up between touches." },
+  { week: 3, focus: "dribbling", theme: "Turn and go", idea: "Learn two simple turns, then play games where they need them." },
+  { week: 4, focus: "shooting", theme: "Look, then shoot", idea: "Lots of shots. Pick a corner of the goal before striking." },
+  { week: 5, focus: "passing", theme: "First passes", idea: "Short passes along the ground, and moving into space to get the ball." },
+  { week: 6, focus: "defending", theme: "Win it back", idea: "One player pressures the ball, the nearest teammate helps." },
+  { week: 7, focus: "passing", theme: "Pass or dribble?", idea: "Space ahead? Dribble. Teammate free? Pass. Let them choose." },
   { week: 8, focus: "fun", theme: "Favourite games week", idea: "Their favourite games, then a big match to finish." },
 ];
 

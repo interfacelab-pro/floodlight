@@ -225,17 +225,25 @@ export default function FirstSeasonPage() {
             One theme a week, simple to harder. Tap a week to build that practice for your team. Repeat favourite games: kids get better at
             games they already know.
           </p>
-          <ol className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {SEASON.map((w) => (
               <li key={w.week}>
                 <a
                   href={`/practice-plan?focus=${w.focus}`}
-                  className="flex h-full flex-col rounded-2xl bg-white/[0.08] p-5 transition-colors hover:bg-white/[0.14]"
+                  className="group flex h-full flex-col rounded-2xl bg-[var(--surface)] p-5 text-[var(--foreground)] shadow-[0_4px_0_rgba(0,0,0,0.25)] transition-transform hover:-translate-y-1"
                 >
-                  <span className="text-xs font-bold uppercase tracking-[0.18em] text-white/60">Week {w.week}</span>
-                  <span className="mt-1 font-[family-name:var(--font-display)] text-2xl font-extrabold">{focusLabel(w.focus)}</span>
-                  <span className="mt-1 flex-1 text-white/80">{w.idea}</span>
-                  <span className="mt-3 text-sm font-bold text-[var(--cone)]">Build this practice →</span>
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--cone-deep)]">Week {w.week}</span>
+                    <span className="rounded-full bg-[var(--pitch-tint)] px-2.5 py-0.5 text-xs font-bold text-[var(--pitch-deep)]">
+                      {focusLabel(w.focus)}
+                    </span>
+                  </div>
+                  <span className="mt-4 font-[family-name:var(--font-display)] text-xl font-extrabold leading-tight">{w.theme}</span>
+                  <span className="mt-1 flex-1 text-[15px] leading-snug text-[var(--muted)]">{w.idea}</span>
+                  <span className="mt-5 flex items-center justify-between rounded-full border border-[var(--line)] px-4 py-2 text-sm font-bold text-[var(--pitch)] transition-colors group-hover:border-[var(--pitch)] group-hover:bg-[var(--pitch)] group-hover:text-white">
+                    Build week {w.week}
+                    <span aria-hidden>→</span>
+                  </span>
                 </a>
               </li>
             ))}
