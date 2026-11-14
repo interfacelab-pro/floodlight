@@ -16,9 +16,9 @@ const cone = (s: number) => (
 export default function OgImage() {
   const rows = [
     ["0–10", "Warm-up", "#f26a21"],
-    ["10–22", "Activity 1", "#1d5a34"],
-    ["24–36", "Activity 2", "#2f7a4a"],
-    ["38–56", "Game time", "#123a22"],
+    ["10–22", "Activity 1", "#4fb36b"],
+    ["24–36", "Activity 2", "#8b7cf0"],
+    ["38–56", "Game time", "#e8557a"],
     ["56–60", "Huddle", "#ffd166"],
   ];
   return new ImageResponse(
@@ -40,7 +40,7 @@ export default function OgImage() {
           <span style={{ fontSize: 22, letterSpacing: 3, color: "rgba(255,255,255,0.7)" }}>U8 · 60 MIN · DRIBBLING</span>
           <div style={{ display: "flex", marginTop: 24, height: 18, borderRadius: 9, overflow: "hidden" }}>
             {[10, 12, 2, 12, 2, 18, 4].map((m, i) => (
-              <div key={i} style={{ width: `${(m / 60) * 100}%`, background: ["#f26a21", "#1d5a34", "#8ec5e8", "#2f7a4a", "#8ec5e8", "#4f9a6a", "#ffd166"][i] }} />
+              <div key={i} style={{ width: `${(m / 60) * 100}%`, background: ["#f26a21", "#4fb36b", "#8ec5e8", "#8b7cf0", "#8ec5e8", "#e8557a", "#ffd166"][i] }} />
             ))}
           </div>
           <div style={{ display: "flex", flexDirection: "column", marginTop: 28, gap: 18 }}>

@@ -3,16 +3,18 @@
 //
 // Usage: node scripts/grade-photos.mjs <folder of originals> public/photos <preview.jpg>
 // Originals must be named full-<name>.jpg. To add a photo, add a line to `jobs` below
-// (name, width, height, crop position) and run it again.
+// (name, max width) and run it again, then set its focus point where it's used.
 import path from "node:path";
 import sharp from "sharp";
 const [src, out, preview] = process.argv.slice(2);
+// Photos are kept at their original shape (no crop here). Each page crops them with CSS
+// and a focus point, so the main subject (kids, ball, coach) stays in frame on every screen.
 const jobs = [
-  ["coach-huddle", 1600, 1200, "centre"],
-  ["sunny-park", 1800, 1000, "centre"],
-  ["first-kick", 1000, 1250, "attention"],
-  ["young-team", 1200, 750, "centre"],
-  ["drill-circle", 1800, 700, "centre"],
+  ["coach-huddle", 1600],
+  ["sunny-park", 1800],
+  ["first-kick", 1600],
+  ["young-team", 1400],
+  ["drill-circle", 1800],
 ];
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const SHADOW = hex("#123a22"); // brand pitch-deep
@@ -45,9 +47,9 @@ let seed = 7;
 const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 
 (async () => {
-  for (const [name, w, h, pos] of jobs) {
+  for (const [name, w] of jobs) {
     const { data, info } = await sharp(path.join(src, `full-${name}.jpg`))
-      .resize(w, h, { fit: "cover", position: pos })
+      .resize({ width: w })
       .normalise({ lower: 1, upper: 99 })
       .removeAlpha()
       .raw()
@@ -56,7 +58,7 @@ const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     let sum = 0;
     for (let i = 0; i < data.length; i += 3) sum += (0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2]) / 255;
     const mean = sum / (data.length / 3);
-    const gamma = Math.min(1.3, Math.max(0.65, Math.log(0.47) / Math.log(mean)));
+    const gamma = Math.min(1.3, Math.max(0.5, Math.log(0.47) / Math.log(mean)));
     seed = 7;
     const outBuf = Buffer.alloc(data.length);
     for (let i = 0; i < data.length; i += 3) {

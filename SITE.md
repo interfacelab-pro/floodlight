@@ -85,6 +85,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 15, 2026: **Photos keep their main subject in view on every screen, and practice colours show on dark green.** Photos are now stored uncropped, and each spot on the page sets a focus point so the kids, coach and ball stay in the frame on phones, tablets and desktops (checked at 375, 640, 768, 1024, 1280 and 1440 px wide). The weekly-email box now shows its photo as a panel instead of a background, so the kids are never cut off. The practice timeline colours changed so none of them disappears on the dark green sections: Warm-up orange, Activity 1 green, Activity 2 violet, Game time pink, Water break sky blue, Huddle yellow. The example-plan cards on the age guides are a little brighter, and the link-preview image uses the new colours.
 - November 15, 2026: **Gave all five photos one shared look** (same brightness, one grass green, muted colour, green-and-cream tint, matte finish, fine grain) using `scripts/grade-photos.mjs`.
 - November 15, 2026: **Added photos to make the site less text-heavy.** Five free photos from Unsplash, cropped and given a warm colour grade to match the site: a coach in a team huddle in the homepage hero (with a small card of an example plan over it), a young player kicking next to "Written for the parent holding the bag of balls", a young team on the First Season card, a sunny park game behind the weekly-email box, and an overhead circle drill as a banner on the drill library. The full example-plan clipboard moved into "How it works". See "Photos" below.
 - November 15, 2026: **Tag Manager now forwards `field_view_opened` to Google Analytics** (published as Tag Manager version 4, "Track Run it at the field"). Checked on the live site: the event reaches Analytics with the age group.
@@ -113,7 +114,7 @@ The site no longer calls the football-data.org scores service at all.
 - July 2026: Multi-league live scores (now retired).
 
 ## Photos
-All photos are free under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed; credit is appreciated but not required). They live in `public/photos/` as compressed `.webp` files, cropped and colour-graded to one shared look.
+All photos are free under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed; credit is appreciated but not required). They live in `public/photos/` as compressed `.webp` files at their original shape (not cropped), colour-graded to one shared look. Each page crops them with a **focus point** (the `object-[x%_y%]` part of the photo's class) so the main subject stays in view at every screen size.
 
 | File | Used on | Photographer |
 |---|---|---|
@@ -125,7 +126,7 @@ All photos are free under the [Unsplash License](https://unsplash.com/license) (
 
 **One shared look:** every photo goes through `scripts/grade-photos.mjs`, which gives them the same brightness, pulls all grass to one muted green, mutes the colour, tints shadows toward the site's dark green and highlights toward its cream, adds a soft matte finish and the same fine grain. Run new photos through it so they match.
 
-**To swap a photo:** replace the file in `public/photos/` with one of the same name (landscape for the banner and email box, roughly 4:3 or portrait for the others). Pick photos that show kids having fun rather than posed pros. The footer says "Photos from Unsplash."
+**To swap a photo:** run the new original through `scripts/grade-photos.mjs`, replace the file in `public/photos/`, then check the focus point on phone, tablet and desktop so the main subject isn't cut off. Pick photos that show kids having fun rather than posed pros. The footer says "Photos from Unsplash."
 
 ## How to Customize
 - **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
