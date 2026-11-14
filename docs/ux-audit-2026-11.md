@@ -43,7 +43,7 @@ Sources: [Saideline's 2026 roundup](https://www.saideline.com/blog/best-soccer-p
 
 ## Next, if you want more
 
-- **"At the field" view of a plan:** one drill per screen, big text, swipe to the next, screen kept awake. This is the biggest remaining win for coaches using a phone during practice.
+- ~~**"At the field" view of a plan**~~ Done 15 November 2026 ("Run it at the field" on every plan).
 - **First Season kit** (1,121 words) and the **gear guide** (865 words): split each into short sections that open on tap.
 - **Drill library:** add filters for age and focus at the top, and show the picture on each card.
 - **Test outdoors in sunlight:** check contrast of grey text (the muted colour) on a phone at the field.

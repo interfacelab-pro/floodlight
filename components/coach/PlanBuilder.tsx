@@ -16,6 +16,7 @@ import DrillBlock from "./DrillBlock";
 import PlanTimeline, { blockColor } from "./PlanTimeline";
 import { DiagramLegend } from "./DrillDiagram";
 import EmailPlanForm from "./EmailPlanForm";
+import FieldMode from "./FieldMode";
 import { track } from "@/lib/track";
 import { useTeam, teamLabel } from "@/lib/team";
 import AffiliateNote from "@/components/AffiliateNote";
@@ -72,6 +73,7 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
   const [drills, setDrills] = useState<string[] | null>(initialDrills);
   const [editing, setEditing] = useState(!initialDrills);
   const [copied, setCopied] = useState(false);
+  const [atField, setAtField] = useState(false);
   const planRef = useRef<HTMLDivElement>(null);
 
   const plan = useMemo(() => (drills ? buildPlan(input, drills) : null), [input, drills]);
@@ -253,6 +255,14 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
               {age.label} · {focusLabel} · {input.length} minutes
             </h2>
             <p className="mt-2 max-w-2xl text-white/80 print:text-black">{age.attention}</p>
+            <button
+              type="button"
+              onClick={() => setAtField(true)}
+              className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[var(--cone)] px-6 py-3.5 text-lg font-extrabold text-[var(--foreground)] shadow-[0_4px_0_var(--cone-deep)] sm:w-auto print:hidden"
+            >
+              ▶ Run it at the field
+            </button>
+            <p className="mt-2 text-sm text-white/60 print:hidden">One drill per screen, big text, a timer, and your screen stays on.</p>
 
             <div className="mt-6 rounded-2xl bg-white/10 p-4 print:bg-white print:p-0">
               <PlanTimeline blocks={plan.blocks} total={input.length} onDark />
@@ -347,6 +357,14 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
           </div>
 
           <p className="mt-8 hidden text-center text-xs text-black print:block">Made free at playfloodlight.com</p>
+          {atField && (
+            <FieldMode
+              blocks={plan.blocks}
+              title={`${age.label} · ${focusLabel} · ${input.length} min`}
+              age={input.age}
+              onClose={() => setAtField(false)}
+            />
+          )}
         </div>
       )}
     </div>
