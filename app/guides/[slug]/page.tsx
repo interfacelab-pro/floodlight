@@ -9,6 +9,8 @@ import { blockColor } from "@/components/coach/PlanTimeline";
 import DrillCard from "@/components/coach/DrillCard";
 import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
+import AffiliateNote from "@/components/AffiliateNote";
+import { AFFILIATE_REL, GEAR, gearLink, type GearKey } from "@/lib/affiliate";
 
 const BASE = "https://playfloodlight.com";
 const PUBLISHED = "2026-11-13";
@@ -48,6 +50,14 @@ export default async function GuidePage({ params }: { params: Params }) {
     .sort((a, b) => b.fun - a.fun || a.ages.length - b.ages.length || a.slug.localeCompare(b.slug))
     .slice(0, 6);
   const others = GUIDES.filter((o) => o.slug !== g.slug);
+  const guideGear: GearKey[] = [
+    age.ballSize >= 4 ? "balls4" : "balls3",
+    "cones",
+    "pinnies",
+    "goals",
+    "shinGuards",
+    ...(age.ballSize >= 4 ? (["ladder", "tacticsBoard"] as GearKey[]) : []),
+  ];
   const url = `${BASE}/guides/${g.slug}`;
 
   const article = {
@@ -143,6 +153,20 @@ export default async function GuidePage({ params }: { params: Params }) {
               </li>
             ))}
           </ul>
+        </div>
+        <div className="mt-4 rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6">
+          <h3 className="font-bold">Gear for a {age.label} team</h3>
+          <p className="mt-1 text-sm text-[var(--muted)]">Check what your league provides first. Many hand coaches a bag of balls and cones.</p>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {guideGear.map((k) => (
+              <li key={k}>
+                <a href={gearLink(k)} target="_blank" rel={AFFILIATE_REL} className="inline-flex rounded-full bg-[var(--pitch-tint)] px-3 py-1.5 text-sm font-bold text-[var(--pitch-deep)] hover:bg-[var(--grass)]">
+                  {GEAR[k].label} →
+                </a>
+              </li>
+            ))}
+          </ul>
+          <AffiliateNote className="mt-3" />
         </div>
       </section>
 

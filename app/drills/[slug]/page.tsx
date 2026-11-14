@@ -18,6 +18,8 @@ import DrillDiagram, { DiagramLegend } from "@/components/coach/DrillDiagram";
 import DrillCard from "@/components/coach/DrillCard";
 import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
+import AffiliateNote from "@/components/AffiliateNote";
+import { AFFILIATE_REL, GEAR, gearForPackingList, gearLink } from "@/lib/affiliate";
 
 const BASE = "https://playfloodlight.com";
 
@@ -54,6 +56,7 @@ export default async function DrillPage({ params }: { params: Params }) {
   const faqs = drillFaq(d);
   const related = relatedDrills(d);
   const planLink = planLinkFor(d);
+  const drillGear = gearForPackingList(d.equipment, d.ages.includes("u6") || d.ages.includes("u8") ? 3 : 4).filter((k) => k !== "pump");
   const url = `${BASE}/drills/${d.slug}`;
 
   const facts: [string, string, string][] = [
@@ -140,6 +143,18 @@ export default async function DrillPage({ params }: { params: Params }) {
                   </li>
                 ))}
               </ul>
+              <p className="mt-3 text-sm text-[var(--muted)]">
+                Need gear?{" "}
+                {drillGear.map((k, i) => (
+                  <span key={k}>
+                    {i > 0 && " · "}
+                    <a href={gearLink(k)} target="_blank" rel={AFFILIATE_REL} className="font-bold text-[var(--pitch)] hover:underline">
+                      {GEAR[k].label}
+                    </a>
+                  </span>
+                ))}
+              </p>
+              <AffiliateNote className="mt-1" />
             </section>
 
             <section className="mt-10">

@@ -73,6 +73,8 @@ The site no longer calls the football-data.org scores service at all.
 - Weekly plan emails are **not being sent automatically yet**. That's a later step.
 
 ## Recent Changes
+- November 14, 2026: **Added Amazon affiliate links (Associate ID `floodlight0d-20`).** "Shop on Amazon" links on the First Season gear list, a "Missing something?" row under every plan's packing list, a "Gear for a U8 team" box in each age guide, and a "Need gear?" line on each drill page. Links go to Amazon search results (so they never break when a product sells out), open in a new tab and are marked as sponsored for Google. A disclosure note sits next to every set of links, the footer carries Amazon's required sentence, and the privacy policy has a new "Affiliate links" section. Affiliate links are never put in emails (Amazon doesn't allow it).
+- November 13, 2026: Added `docs/growth-plan-affiliates-and-outreach.md`: affiliate program research, product placement ideas, and a plan for reaching coaches through league coordinators.
 - November 13, 2026: **Added the First Season kit and Playing time planner (step 4).** New pages `/first-season` and `/playing-time`. Homepage has two new cards for them; the nav swaps "How it works" for "Playing time"; the footer links both; each age guide's game-day section links to the planner. Privacy policy now explains that player names and checklist ticks stay on the coach's device.
 - November 13, 2026: **Added age-group coaching guides (step 3).** Four guides at `/guides/how-to-coach-u6-soccer` (and u8, u10, u12) plus a `/guides` page. Linked from the homepage age cards ("Read the U8 coaching guide"), every drill page ("New to coaching? U8 guide"), the top bar on bigger screens and the footer. Also corrected the field sizes shown in plans to match US Soccer's small-sided figures (U8 about 30 × 20, U10 about 55 × 35, U12 about 75 × 47 yards).
 - November 13, 2026: **Added a page for every drill (step 2).** New drill library at `/drills` with age and skill filters, and 40 drill pages at `/drills/[name]`. Every drill in a practice plan now has a "Full drill guide" link. Added "Drills" to the top bar and "Drill library" to the footer, and listed all drill pages in the sitemap and `llms.txt`.
@@ -88,6 +90,7 @@ The site no longer calls the football-data.org scores service at all.
 - **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
 - **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`. The drill automatically gets its own page, a place in the library, the sitemap entry and its questions. Also add it to the "All drills" list in `public/llms.txt`.
 - **To change the playing-time presets** (players on the field, quarters or halves, sub timing per age): edit `FORMAT_PRESETS` in `lib/coaching/rotation.ts`.
+- **To change the Amazon links:** everything is in `lib/affiliate.ts`. `AMAZON_TAG` is your Associate ID, and `GEAR` is the list of products with what each link searches for on Amazon. Change a search phrase to change what coaches see. Never add these links to emails.
 - **To edit the First Season kit** (checklist, parent email, gear list, 8-week plan): everything is at the top of `app/first-season/page.tsx`.
 - **To edit an age-group guide:** everything on the guide pages comes from `lib/coaching/guides.ts`. Change the text there. If you change a fact (like ball size or game format), also check `lib/coaching/ages.ts` and the homepage questions in `lib/coaching/faq.ts` so they still agree.
 - **To change the wording on drill pages** (the opening sentence, the 5 questions, the similar-drills picks): edit `lib/coaching/drill-pages.ts`.
@@ -105,7 +108,7 @@ The site no longer calls the football-data.org scores service at all.
 3. ~~Age-group guides~~ ✅
 4. ~~First Season kit and playing-time planner~~ ✅
 5. Automatic weekly plan emails
-6. Earning money: equipment affiliate links, then an optional paid plan
+6. Earning money: ~~Amazon affiliate links~~ ✅, then TeamSnap/CJ and ProSoccer/Awin, then an optional paid plan. Research and plan in `docs/growth-plan-affiliates-and-outreach.md`, covering which programs to join, which products go on which pages, and how to reach coaches through their leagues.
 
 ## Deployment
 - **Domain:** playfloodlight.com

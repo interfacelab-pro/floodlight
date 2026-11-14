@@ -16,6 +16,8 @@ import DrillBlock from "./DrillBlock";
 import PlanTimeline, { blockColor } from "./PlanTimeline";
 import { DiagramLegend } from "./DrillDiagram";
 import EmailPlanForm from "./EmailPlanForm";
+import AffiliateNote from "@/components/AffiliateNote";
+import { AFFILIATE_REL, GEAR, gearForPackingList, gearLink } from "@/lib/affiliate";
 
 interface Props {
   initialInput: PlanInput;
@@ -232,6 +234,17 @@ export default function PlanBuilder({ initialInput, initialDrills }: Props) {
                   <li>☐ Water bottles (remind parents!)</li>
                   <li>☐ A whistle, if you like one</li>
                 </ul>
+                <div className="mt-3 print:hidden">
+                  <p className="text-xs font-bold uppercase tracking-[0.14em] text-white/60">Missing something?</p>
+                  <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+                    {gearForPackingList(plan.equipment, age.ballSize).map((k) => (
+                      <a key={k} href={gearLink(k)} target="_blank" rel={AFFILIATE_REL} className="font-bold text-white underline decoration-[var(--cone)] decoration-2 underline-offset-2">
+                        {GEAR[k].label}
+                      </a>
+                    ))}
+                  </p>
+                  <AffiliateNote onDark className="mt-1.5" />
+                </div>
               </div>
               <div className="text-sm">
                 <p className="font-bold">Before kids arrive</p>

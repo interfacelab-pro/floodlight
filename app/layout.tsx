@@ -6,6 +6,7 @@ import { Analytics } from "@vercel/analytics/next";
 import Nav from "@/components/Nav";
 import Wordmark from "@/components/coach/Wordmark";
 import JsonLd from "@/components/JsonLd";
+import { AMAZON_DISCLOSURE } from "@/lib/affiliate";
 
 // Who we are, for search engines and AI assistants. Shown on every page.
 const SITE_JSON_LD = {
@@ -99,6 +100,7 @@ export default function RootLayout({
               <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
                 Free practice plans for the parents who said yes to coaching. Made for U6 to U12 teams.
               </p>
+              <p className="mt-2 text-xs text-[var(--muted)]">{AMAZON_DISCLOSURE}</p>
             </div>
             <nav className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-semibold text-[var(--muted)]">
               <a href="/practice-plan" className="hover:text-[var(--foreground)]">Practice Plan Builder</a>
