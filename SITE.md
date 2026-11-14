@@ -18,7 +18,7 @@ Why this direction (decided November 2026): the old live-scores site got 14 clic
 - **Why light, not dark:** coaches read plans on phones outside in daylight and print them on paper.
 
 ## Pages
-- **Homepage** (`/`): Big headline ("You said yes to coaching. We've got Tuesday's practice."), a clipboard showing a real example plan, quick buttons for each age group, How it works, four promises, what to expect at each age, and a weekly-email signup.
+- **Homepage** (`/`): Big headline ("You said yes to coaching. We've got Tuesday's practice."), a short line, one big "Build my practice" button, a clipboard showing a real example plan, How it works (3 short steps), three one-line promises, an age card for each group (each opens its coaching guide), the First Season and Playing time cards, coach questions, and a weekly-email signup.
 - **Practice Plan Builder** (`/practice-plan`): The main tool. Coaches pick:
   1. Age group (U6, U8, U10, U12)
   2. Number of kids (2 to 24)
@@ -64,8 +64,8 @@ The site no longer calls the football-data.org scores service at all.
 - **PlanTimeline**: the coloured bar showing how the minutes are split
 - **EmailPlanForm**: "Email this plan to yourself" box
 - **WeeklySignup**: weekly email signup on the homepage
-- **Footer** (in `app/layout.tsx`): logo, description, "Build a practice" button, and three link columns. To add or move a footer link, edit the `FOOTER_LINKS` list near the top of `app/layout.tsx`.
-- **Nav** (`components/Nav.tsx`): logo, "Drills", "Age guides" and "Playing time" (big screens only) and a green "Build a practice" button ("Build a plan" on phones)
+- **Footer** (in `app/layout.tsx`): logo, description, and three link columns. To add or move a footer link, edit the `FOOTER_LINKS` list near the top of `app/layout.tsx`.
+- **Nav** (`components/Nav.tsx`): stays pinned to the top while you scroll. Logo, "Drills", "Age guides" and "Playing time" (big screens), a green "Build a practice" button ("Build a plan" on phones), and on phones a ☰ menu with every tool. To change the phone menu, edit the `LINKS` list at the top of the file.
 - **DrillCard**: a drill preview (diagram, name, ages, skill) that links to the drill's page
 - **DrillLibrary**: the age and skill filters plus the drill cards on `/drills`
 - **RotationTool**: the playing-time planner (logic in `lib/coaching/rotation.ts`)
@@ -84,6 +84,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 15, 2026: **Simpler, less cluttered site (UX audit).** Compared Floodlight with the leading coaching apps and UX research; findings and sources are in `docs/ux-audit-2026-11.md`. Changes: the top bar stays pinned again (a style rule had broken it) and has a ☰ menu on phones with every tool; the builder's "Build my practice" button sticks to the bottom of phone screens; in every plan the field picture now comes right after the drill name on phones, and "Too hard? / Too easy?" and "You need" are shorter; the homepage lost 28% of its words (promises cut to three lines, age cards are one link each, shorter hero and How it works); removed the duplicate footer button.
 - November 15, 2026: **Amazon is the only affiliate program.** Took TeamSnap, CJ, ProSoccer, Awin and the other programs out of the plan (the "What's next" list and `docs/growth-plan-affiliates-and-outreach.md`). Nothing changed on the live site, which only ever had Amazon links.
 - November 14, 2026: **Usage events now reach Google Analytics.** In Tag Manager (version 3, "Send Floodlight usage events to GA4") a new tag sends every Floodlight action below to Google Analytics, with its details attached. In Analytics, 11 report fields were added (Age group, Practice focus, Plan source, Item, Floodlight page, Label, Store, Practice length, Players, Season week, Drill slot). Checked live: plan_built, weekly_signup and affiliate_click all showed up in Analytics Realtime (three test events on Nov 14).
 - November 14, 2026: **Added My team.** Coaches save their team once on their device and the builder, playing-time planner and 8-week season plan open ready to go, with season weeks they can tick off. Privacy policy updated to say team details stay on the device.
