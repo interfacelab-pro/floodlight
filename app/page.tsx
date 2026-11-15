@@ -218,7 +218,7 @@ export default function Home() {
               alt="Young players chasing the ball together in a game"
               placeholder="blur"
               sizes="(min-width: 768px) 50vw, 100vw"
-              className="aspect-[16/9] w-full object-cover object-[50%_50%]"
+              className="aspect-[3/2] w-full object-cover"
             />
             <div className="p-8 pt-6">
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">First season kit</p>
