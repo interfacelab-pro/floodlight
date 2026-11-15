@@ -327,20 +327,20 @@ export default function RotationTool() {
                     <p className="font-[family-name:var(--font-display)] text-lg font-extrabold">{periodName(settings.periods, p)}</p>
                     <ul className="mt-2 divide-y divide-[var(--line)]">
                       {rows.map((c) => (
-                        <li key={c.seg.index} className="grid grid-cols-[4.25rem_1fr] gap-3 py-2.5">
+                        <li key={c.seg.index} className="grid grid-cols-[4.25rem_1fr_1fr] gap-x-3 py-2.5">
                           <p className="text-sm font-bold tabular-nums text-[var(--muted)]">{c.startOfPeriod ? "Kick-off" : clock(c.seg.start)}</p>
                           {c.startOfPeriod ? (
-                            <div>
+                            <div className="col-span-2">
                               <p className="font-bold">
                                 {c.seg.on.map((i) => (i === c.seg.keeper ? `${name(i)} (GK)` : name(i))).join(", ")}
                               </p>
                               {c.seg.off.length > 0 && <p className="mt-0.5 text-sm text-[var(--muted)]">Resting: {c.seg.off.map(name).join(", ")}</p>}
                             </div>
                           ) : (
-                            <p className="flex flex-wrap gap-x-4 gap-y-0.5">
-                              <span><span className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--pitch)]">On</span> <span className="font-bold">{c.inPlayers.map(name).join(", ")}</span></span>
-                              <span><span className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--cone-deep)]">Off</span> <span className="font-bold">{c.outPlayers.map(name).join(", ")}</span></span>
-                            </p>
+                            <>
+                              <p><span className="mr-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--pitch)]">On</span><span className="font-bold">{c.inPlayers.map(name).join(", ")}</span></p>
+                              <p><span className="mr-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[var(--cone-deep)]">Off</span><span className="font-bold">{c.outPlayers.map(name).join(", ")}</span></p>
+                            </>
                           )}
                         </li>
                       ))}
