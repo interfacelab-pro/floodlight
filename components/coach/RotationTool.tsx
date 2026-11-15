@@ -53,6 +53,7 @@ export default function RotationTool() {
   const [absent, setAbsent] = useState<string[]>([]);
   const [age, setAge] = useState<Age | null>("u8");
   const [settings, setSettings] = useState<RotationSettings>(FORMAT_PRESETS.u8);
+  const [editing, setEditing] = useState(false);
   const [keepers, setKeepers] = useState<(string | null)[]>([]);
   const [shuffle, setShuffle] = useState(0);
   const [loaded, setLoaded] = useState(false);
@@ -170,8 +171,29 @@ export default function RotationTool() {
               </button>
             ))}
           </div>
-          <p className="mt-2 text-xs text-[var(--muted)]">{age ? FORMAT_PRESETS[age].label : "Custom setup"}. Change anything to match your league.</p>
+          {/* The age sets everything below, so the detailed controls stay folded away unless the league differs. */}
+          <div className="mt-3 flex items-start justify-between gap-3">
+            <p className="text-sm text-[var(--muted)]">
+              <span className="font-bold text-[var(--foreground)]">{settings.onField}v{settings.onField}</span>
+              {" · "}
+              {settings.periods} {settings.periods === 4 ? "quarters" : settings.periods === 2 ? "halves" : settings.periods === 1 ? "period" : "periods"} of {settings.periodMinutes} min
+              {" · "}
+              {settings.subEvery >= settings.periodMinutes ? "subs at each break" : `subs every ${settings.subEvery} min`}
+              {" · "}
+              {settings.goalkeeper ? "with keeper" : "no keeper"}
+            </p>
+            <button
+              type="button"
+              onClick={() => setEditing((e) => !e)}
+              aria-expanded={editing}
+              aria-controls="game-settings"
+              className="shrink-0 text-sm font-bold text-[var(--pitch)] underline decoration-2 underline-offset-4"
+            >
+              {editing ? "Done" : "Change"}
+            </button>
+          </div>
 
+          <div id="game-settings" hidden={!editing}>
           <div className="mt-4 grid grid-cols-2 gap-4">
             <NumberField label="On the field" value={settings.onField} min={2} max={11} onChange={(n) => update({ onField: n })} />
             <NumberField label="Halves or quarters" value={settings.periods} min={1} max={4} onChange={(n) => update({ periods: n })} />
@@ -192,6 +214,7 @@ export default function RotationTool() {
             <input type="checkbox" checked={settings.goalkeeper} onChange={(e) => update({ goalkeeper: e.target.checked })} className="h-5 w-5 accent-[var(--pitch)]" />
             Play with a goalkeeper
           </label>
+          </div>
         </div>
 
         <div className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5">
