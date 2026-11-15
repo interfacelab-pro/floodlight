@@ -85,6 +85,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 15, 2026: **Three actions now count as goals in Google Analytics.** Weekly list sign-ups (`weekly_signup`), Amazon link clicks (`affiliate_click`) and practices built (`plan_built`) are now marked as "key events", so Google Analytics reports them as conversions. No change to the website itself.
 - November 15, 2026: **Water break and Huddle notes line up with the rest of the plan.** The coloured dot now sits on the same line as "HUDDLE · 56–60 MIN", so the note text starts at the left edge instead of being pushed in. When printed, these notes look like the drill headings (a thin line above, no box).
 - November 15, 2026: **Tighter printed / PDF practice plans.** A drill can now continue onto the next page instead of jumping to a new page and leaving half a page blank (the sample U8 plan went from 5 pages to 4). The drill's heading always stays with its first lines, and each step, the "Say this out loud" box and the diagram are never split. The small coloured dots beside Warm-up, Water break, Game time and Huddle now print (before, browsers dropped them and left an empty gap). The cookie notice no longer prints on every page. The plan looks the same on screen.
 - November 15, 2026: **First Season photo no longer cuts off the kids' shoes.** The homepage "Just volunteered? Start here" card now shows the photo in its own shape (3:2) at every screen size, so nothing is trimmed off the top or bottom.
@@ -191,7 +192,9 @@ The site records these actions in Google Tag Manager, which forwards them to Goo
 | `field_view_opened` | "Run it at the field" opened on a plan | age |
 | `drill_plan_clicked` | "Build a practice with this drill" | label (drill) |
 
-**Where to see them:** Google Analytics → Reports → Engagement → Events (click an event to see its details, such as age group). Realtime shows them within seconds. To count an action as a "key event" (a goal), go to Admin → Events → Recent events and click the star next to it. Suggested: `weekly_signup`, `affiliate_click`, `plan_built`. New events take up to a day to appear in that list.
+**Where to see them:** Google Analytics → Reports → Engagement → Events (click an event to see its details, such as age group). Realtime shows them within seconds. To count an action as a "key event" (a goal), go to Admin → Events → Recent events and click the star next to it. New events take up to a day to appear in that list.
+
+**Key events (goals) in Google Analytics:** `weekly_signup`, `affiliate_click` and `plan_built` (starred on November 15, 2026). They show up in Admin → Events → Key events and in Reports as key events from that day on.
 
 **Adding a new event:** add its name to the trigger "CE - Floodlight usage events" in Tag Manager (the list of names), and if it has a new detail, add a Data Layer Variable and a row in the tag's Event Parameters. Then Submit → Publish.
 
