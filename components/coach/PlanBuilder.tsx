@@ -269,7 +269,7 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
               <ol className="mt-4 gap-x-6 space-y-1.5 text-sm sm:columns-2 [&>li]:break-inside-avoid">
                 {plan.blocks.map((b, i) => (
                   <li key={i} className="flex items-center gap-2">
-                    <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${blockColor(b.label)}`} />
+                    <span className={`print-exact h-2.5 w-2.5 shrink-0 rounded-full ${blockColor(b.label)}`} />
                     <span className="w-16 shrink-0 tabular-nums text-white/70 print:text-black">{b.start}–{b.start + b.minutes}</span>
                     <span className="font-bold">{b.type === "drill" ? b.drill.name : b.label}</span>
                   </li>
@@ -330,7 +330,7 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
                 />
               ) : (
                 <div key={i} className="print-break-avoid flex items-start gap-3 rounded-2xl border border-dashed border-[var(--line-strong)] px-5 py-4">
-                  <span className={`mt-1.5 h-3 w-3 shrink-0 rounded-full ${blockColor(b.label)}`} />
+                  <span className={`print-exact mt-1.5 h-3 w-3 shrink-0 rounded-full ${blockColor(b.label)}`} />
                   <div>
                     <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{b.label} · {b.start}–{b.start + b.minutes} min</p>
                     <p className="mt-1 text-[15px]">{b.note}</p>
