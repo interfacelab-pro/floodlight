@@ -44,7 +44,7 @@ export default function Home() {
       <JsonLd data={faqJsonLd(HOME_FAQ)} />
       {/* ── Hero ── */}
       <section className="paper-grain relative">
-        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-16 pt-12 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-20">
+        <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-10 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-20">
           <div className="animate-fade-up">
             <p className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-sm font-bold">
               <span className="h-2 w-2 rounded-full bg-[var(--cone)]" /> For U6 to U12 volunteer coaches
@@ -107,7 +107,7 @@ export default function Home() {
 
       {/* ── How it works ── */}
       <section id="how-it-works" className="scroll-mt-20 border-y border-[var(--line)] bg-[var(--surface)]">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <div className="grid items-center gap-12 md:grid-cols-[1fr_0.9fr]">
             <div>
               <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">How it works</p>
@@ -161,7 +161,7 @@ export default function Home() {
       </section>
 
       {/* ── Promises ── */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:grid-cols-[0.8fr_1fr] md:py-24">
+      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 sm:px-6 md:grid-cols-[0.8fr_1fr] md:py-24">
         <Image
           src={firstKick}
           alt="A young player kicking a soccer ball during a game"
@@ -191,7 +191,7 @@ export default function Home() {
 
       {/* ── Age groups ── */}
       <section className="border-t border-[var(--line)] bg-[var(--surface-2)]">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-20">
+        <div className="mx-auto max-w-6xl px-4 pb-10 pt-12 sm:px-6 md:py-20">
           <h2 className="font-[family-name:var(--font-display)] text-4xl font-extrabold tracking-tight">What to expect at each age</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {AGE_GROUPS.map((a) => (
@@ -210,7 +210,7 @@ export default function Home() {
       </section>
 
       {/* ── First season + playing time ── */}
-      <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 md:pt-24">
+      <section className="mx-auto max-w-6xl px-4 pt-10 sm:px-6 md:pt-24">
         <div className="grid gap-4 md:grid-cols-2">
           <a href="/first-season" className="group overflow-hidden rounded-[32px] border border-[var(--line)] bg-[var(--surface)] transition-transform hover:-translate-y-1">
             <Image
@@ -242,7 +242,7 @@ export default function Home() {
       <FaqSection faqs={HOME_FAQ} title="Answers for first-time youth soccer coaches." />
 
       {/* ── Weekly email ── */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
+      <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-24">
         {/* Photo as its own panel (not a background), so the kids are never cropped out on wide screens. */}
         <div className="grid overflow-hidden rounded-[32px] bg-[var(--pitch-deep)] text-white lg:grid-cols-[1.1fr_1fr]">
           <div className="order-2 p-8 md:p-12 lg:order-1">
