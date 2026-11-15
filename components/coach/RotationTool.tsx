@@ -23,14 +23,14 @@ function clock(min: number) {
 
 function NumberField({ label, value, min, max, onChange }: { label: string; value: number; min: number; max: number; onChange: (n: number) => void }) {
   return (
-    <label className="block">
-      <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{label}</span>
-      <div className="mt-1 flex items-center gap-2">
-        <button type="button" aria-label={`Fewer: ${label}`} onClick={() => onChange(Math.max(min, value - 1))} className="h-10 w-10 rounded-full border border-[var(--line)] bg-[var(--surface)] text-lg font-bold">−</button>
-        <span className="w-8 text-center text-xl font-extrabold tabular-nums">{value}</span>
-        <button type="button" aria-label={`More: ${label}`} onClick={() => onChange(Math.min(max, value + 1))} className="h-10 w-10 rounded-full border border-[var(--line)] bg-[var(--surface)] text-lg font-bold">+</button>
+    <div className="flex items-center justify-between gap-3 py-2.5">
+      <span className="font-bold">{label}</span>
+      <div className="flex items-center gap-1.5">
+        <button type="button" aria-label={`Fewer: ${label}`} onClick={() => onChange(Math.max(min, value - 1))} className="h-9 w-9 rounded-full border border-[var(--line)] bg-[var(--surface)] text-lg font-bold">−</button>
+        <span className="w-8 text-center text-lg font-extrabold tabular-nums" aria-live="polite">{value}</span>
+        <button type="button" aria-label={`More: ${label}`} onClick={() => onChange(Math.min(max, value + 1))} className="h-9 w-9 rounded-full border border-[var(--line)] bg-[var(--surface)] text-lg font-bold">+</button>
       </div>
-    </label>
+    </div>
   );
 }
 
@@ -206,26 +206,26 @@ export default function RotationTool() {
           )}
 
           <div id="game-settings" hidden={!editing}>
-          <div className="mt-4 grid grid-cols-2 gap-4">
-            <NumberField label="On the field" value={settings.onField} min={2} max={11} onChange={(n) => update({ onField: n })} />
+          <div className="mt-3 divide-y divide-[var(--line)] border-t border-[var(--line)]">
+            <NumberField label="Players on the field" value={settings.onField} min={2} max={11} onChange={(n) => update({ onField: n })} />
             <NumberField label="Halves or quarters" value={settings.periods} min={1} max={4} onChange={(n) => update({ periods: n })} />
             <NumberField label="Minutes each" value={settings.periodMinutes} min={4} max={45} onChange={(n) => update({ periodMinutes: n })} />
-            <label className="block">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">Subs every</span>
+            <label className="flex items-center justify-between gap-3 py-2.5">
+              <span className="font-bold">Subs every</span>
               <select
                 value={settings.subEvery}
                 onChange={(e) => update({ subEvery: Number(e.target.value) })}
-                className="mt-1 h-10 w-full rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 font-bold"
+                className="h-9 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3 font-bold"
               >
                 {subOptions.map((n) => <option key={n} value={n}>{n} minutes</option>)}
                 <option value={settings.periodMinutes}>{settings.periods === 4 ? "Quarter" : "Period"} only</option>
               </select>
             </label>
+            <label className="flex items-center justify-between gap-3 py-2.5">
+              <span className="font-bold">Play with a goalkeeper</span>
+              <input type="checkbox" checked={settings.goalkeeper} onChange={(e) => update({ goalkeeper: e.target.checked })} className="mr-2 h-5 w-5 accent-[var(--pitch)]" />
+            </label>
           </div>
-          <label className="mt-4 flex items-center gap-3 font-bold">
-            <input type="checkbox" checked={settings.goalkeeper} onChange={(e) => update({ goalkeeper: e.target.checked })} className="h-5 w-5 accent-[var(--pitch)]" />
-            Play with a goalkeeper
-          </label>
           </div>
         </div>
 
