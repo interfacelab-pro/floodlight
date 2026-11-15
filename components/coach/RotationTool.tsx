@@ -115,8 +115,8 @@ export default function RotationTool() {
     setSettings(FORMAT_PRESETS[a]);
     setKeepers([]);
   };
+  // Changing a number keeps the age selected (the league just plays it a bit differently).
   const update = (patch: Partial<RotationSettings>) => {
-    setAge(null);
     setSettings((s) => {
       const next = { ...s, ...patch };
       next.subEvery = Math.min(next.subEvery, next.periodMinutes);
@@ -148,6 +148,9 @@ export default function RotationTool() {
   };
 
   const avg = rotation.players.length ? Math.round(rotation.players.reduce((t, p) => t + p.minutes, 0) / rotation.players.length) : 0;
+  const preset = age ? FORMAT_PRESETS[age] : null;
+  const adjusted =
+    !!preset && (Object.keys(preset) as (keyof RotationSettings)[]).some((k) => preset[k] !== settings[k]);
   const subOptions = [3, 4, 5, 6, 8, 10, 12, 15].filter((n) => n < settings.periodMinutes);
 
   return (
@@ -192,6 +195,15 @@ export default function RotationTool() {
               {editing ? "Done" : "Change"}
             </button>
           </div>
+
+          {adjusted && age && (
+            <p className="mt-2 text-xs text-[var(--muted)]">
+              Adjusted for your league.{" "}
+              <button type="button" onClick={() => setPreset(age)} className="font-bold text-[var(--pitch)] underline underline-offset-2">
+                Reset to {age.toUpperCase()} defaults
+              </button>
+            </p>
+          )}
 
           <div id="game-settings" hidden={!editing}>
           <div className="mt-4 grid grid-cols-2 gap-4">
