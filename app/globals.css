@@ -120,4 +120,11 @@ main { flex: 1; }
   @page { margin: 12mm; }
   body { background: #fff !important; }
   .print-break-avoid { break-inside: avoid; }
+  /* A drill may continue onto the next page (no half-empty pages), but its heading stays with its first lines. */
+  .print-drill { break-inside: auto; overflow: visible; }
+  .print-keep-next { break-after: avoid; }
+  /* Browsers drop background colours when printing; keep the small coloured block dots. */
+  /* The cookie notice shouldn't print on every page. */
+  [class^="osano-cm"], [class*=" osano-cm"] { display: none !important; }
+  .print-exact { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
