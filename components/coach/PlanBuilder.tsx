@@ -329,10 +329,12 @@ export default function PlanBuilder({ initialInput, initialDrills, fromUrl = fal
                   }
                 />
               ) : (
-                <div key={i} className="print-break-avoid flex items-start gap-3 rounded-2xl border border-dashed border-[var(--line-strong)] px-5 py-4">
-                  <span className={`print-exact mt-1.5 h-3 w-3 shrink-0 rounded-full ${blockColor(b.label)}`} />
+                <div key={i} className="print-break-avoid rounded-2xl border border-dashed border-[var(--line-strong)] px-5 py-4 print:rounded-none print:border-0 print:border-t print:border-solid print:border-[var(--line)] print:px-0 print:py-3">
                   <div>
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{b.label} · {b.start}–{b.start + b.minutes} min</p>
+                    <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
+                      <span className={`print-exact h-3 w-3 shrink-0 rounded-full ${blockColor(b.label)}`} aria-hidden="true" />
+                      {b.label} · {b.start}–{b.start + b.minutes} min
+                    </p>
                     <p className="mt-1 text-[15px]">{b.note}</p>
                   </div>
                 </div>
