@@ -17,7 +17,7 @@ export const positions7v7: Article = {
     alt: "Two U10 players, one in red and one in white, chasing the ball in a 7v7 game",
     credit: "Debra Brewster",
     creditUrl: "https://unsplash.com/photos/xDXdZ9wsU3s",
-    focus: "50% 55%",
+    focus: "50% 34%",
   },
   answer:
     "A 7v7 team has a goalkeeper and six field players, usually set up as a **2-3-1** (two defenders, three midfielders, one forward) or a **3-2-1**. Those are the two shapes U.S. Soccer recommends for U9 and U10. Pick one, explain each job in one sentence, and rotate kids through every position over the season.",

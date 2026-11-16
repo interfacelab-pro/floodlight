@@ -21,7 +21,7 @@ export default function ArticleBody({ blocks }: { blocks: Block[] }) {
               <h2
                 key={i}
                 id={headingId(b.text)}
-                className="mt-12 scroll-mt-24 font-[family-name:var(--font-display)] text-[28px] font-extrabold leading-tight tracking-tight text-[var(--foreground)] first:mt-0 sm:text-3xl"
+                className="mt-14 scroll-mt-24 font-[family-name:var(--font-display)] text-[28px] font-extrabold leading-tight tracking-tight text-[var(--foreground)] first:mt-0 sm:text-3xl"
               >
                 {b.text}
               </h2>
@@ -107,20 +107,32 @@ export default function ArticleBody({ blocks }: { blocks: Block[] }) {
           }
           case "steps":
             return (
-              <ol key={i} className="my-7 space-y-3">
-                {b.items.map((s, j) => (
-                  <li key={j} className="flex gap-4 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-4 sm:p-5">
-                    <span className="flex h-auto min-w-[3.25rem] shrink-0 items-start justify-center font-[family-name:var(--font-display)] text-lg font-extrabold leading-tight text-[var(--cone-deep)]">
-                      {s.label ?? j + 1}
-                    </span>
-                    <span>
-                      <span className="block font-bold text-[var(--foreground)]">{s.title}</span>
-                      <span className="mt-1 block text-[16px] leading-relaxed">
-                        <RichText text={s.text} />
+              // A numbered timeline (no boxes), like the step lists on REI and GOV.UK.
+              <ol key={i} className="my-8">
+                {b.items.map((s, j) => {
+                  const label = s.label ?? String(j + 1);
+                  const time = label.length > 2;
+                  return (
+                    <li key={j} className="relative flex gap-4 pb-7 last:pb-0">
+                      {j < b.items.length - 1 && <span aria-hidden className="absolute bottom-0 left-7 top-11 w-px -translate-x-1/2 bg-[var(--line-strong)]" />}
+                      <span className="flex w-14 shrink-0 justify-center">
+                        <span
+                          className={`flex h-9 items-center justify-center rounded-full border-2 border-[var(--pitch)] bg-[var(--background)] font-extrabold tabular-nums text-[var(--pitch)] ${
+                            time ? "min-w-14 px-1.5 text-[13px]" : "w-9 text-[15px]"
+                          }`}
+                        >
+                          {label}
+                        </span>
                       </span>
-                    </span>
-                  </li>
-                ))}
+                      <span className="min-w-0 pt-1">
+                        <span className="block font-bold leading-snug text-[var(--foreground)]">{s.title}</span>
+                        <span className="mt-1 block">
+                          <RichText text={s.text} />
+                        </span>
+                      </span>
+                    </li>
+                  );
+                })}
               </ol>
             );
           case "pitch":
