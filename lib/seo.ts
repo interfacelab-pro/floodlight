@@ -24,6 +24,9 @@ export function pageMeta({
   absoluteTitle = false,
   type = "website",
   noindex = false,
+  image = SHARE_IMAGE,
+  published,
+  modified,
 }: {
   title: string;
   description: string;
@@ -32,6 +35,11 @@ export function pageMeta({
   absoluteTitle?: boolean;
   type?: "website" | "article";
   noindex?: boolean;
+  /** A page's own share picture (1200 × 630). Defaults to the branded Floodlight card. */
+  image?: { url: string; width: number; height: number; alt: string };
+  /** For articles: when it went live and when it last changed (ISO dates) */
+  published?: string;
+  modified?: string;
 }): Metadata {
   const desc = clampDescription(description);
   const fullTitle = absoluteTitle ? title : `${title} | Floodlight`;
@@ -39,8 +47,17 @@ export function pageMeta({
     title: absoluteTitle ? { absolute: title } : title,
     description: desc,
     alternates: { canonical: path },
-    openGraph: { type, url: path, title: fullTitle, description: desc, siteName: "Floodlight", locale: "en_US", images: [SHARE_IMAGE] },
-    twitter: { card: "summary_large_image", title: fullTitle, description: desc, images: [SHARE_IMAGE.url] },
+    openGraph: {
+      type,
+      url: path,
+      title: fullTitle,
+      description: desc,
+      siteName: "Floodlight",
+      locale: "en_US",
+      images: [image],
+      ...(type === "article" && published ? { publishedTime: published, ...(modified ? { modifiedTime: modified } : {}) } : {}),
+    },
+    twitter: { card: "summary_large_image", title: fullTitle, description: desc, images: [image.url] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   };
 }

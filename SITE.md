@@ -37,7 +37,8 @@ Why this direction (decided November 2026): the old live-scores site got 14 clic
 - **For leagues and clubs** (`/leagues`): For league coach coordinators. What coaches get, a copy-and-paste blurb for their coach welcome email, privacy promises, and the contact email hello@playfloodlight.com. Linked in the footer.
 - **Printable flyer** (`/leagues/flyer`): One-page flyer for coach meetings ("New to coaching? Your practices are sorted.") with a QR code to the First Season Kit (`?ref=flyer`, so flyer visits show up in analytics). Print button on the page.
 - **Gear guide** (`/soccer-gear-guide`): What players need (shin guards, cleats, socks, ball size by age, water bottle), the coach's bag, practice-at-home gear, gift ideas, what to skip, and 5 parent questions. Every item has a "See options on Amazon" link. Linked from the footer (Learn), the First Season kit and each age guide.
-- **Coaching guides** (`/guides`): A page listing the four age-group guides.
+- **Coaching guides** (`/guides`): The four age-group guides at the top, then "Answers for new coaches": a card for every article that's live (cover photo, label, headline, summary, reading time), newest first.
+- **Articles** (`/guides/[name]`): Answer-first articles for questions coaches type into Google, published on a schedule (see "Articles and the publishing schedule" below). Each has: the short answer at the top next to a cover photo, quick facts (for rules articles), the article with tables, field pictures, tips and "what to say" boxes, a sources list, a dark green box leading to one of our tools, 5 questions, and "Keep reading" links. Age guides show a "More for U10 coaches" row of matching articles.
 - **Age-group guides** (`/guides/how-to-coach-u6-soccer`, `-u8-`, `-u10-`, `-u12-`): One guide per age for a parent who has just volunteered. Each has: a direct answer at the top, quick facts (format, goalkeepers, ball, field or heading rule, practice length), what kids that age are like, 4 things to work on and what to skip, a sample practice minute by minute (with links to each drill), game-day tips, common mistakes, 6 favourite drills for that age, 5 questions, and links to the other ages. Facts follow US Soccer guidance; anything leagues decide says "check your league".
 - **Drill library** (`/drills`): All 40 drills, grouped into warm-ups, skill activities and games, with filter buttons for age and skill.
 - **Drill pages** (`/drills/sharks-and-minnows`, etc.): One page per drill, built for Google searches like "sharks and minnows soccer drill". Each has: a one-sentence answer saying what the drill is and who it's for, quick facts (ages, players, time, space), setup and equipment, numbered steps, what to say out loud, easier/harder versions, a field diagram, a "Build a practice with this drill" button, 5 common questions, and 3 similar drills.
@@ -66,7 +67,7 @@ The site no longer calls the football-data.org scores service at all.
 - **EmailPlanForm**: "Email this plan to yourself" box
 - **WeeklySignup**: weekly email signup on the homepage
 - **Footer** (in `app/layout.tsx`): logo, description, and three link columns. To add or move a footer link, edit the `FOOTER_LINKS` list near the top of `app/layout.tsx`.
-- **Nav** (`components/Nav.tsx`): stays pinned to the top while you scroll. Logo, "Drills", "Age guides" and "Playing time" (big screens), a green "Build a practice" button ("Build a plan" on phones), and on phones a ☰ menu with every tool. To change the phone menu, edit the `LINKS` list at the top of the file.
+- **Nav** (`components/Nav.tsx`): stays pinned to the top while you scroll. Logo, "Drills", "Guides" and "Playing time" (big screens), a green "Build a practice" button ("Build a plan" on phones), and on phones a ☰ menu with every tool. To change the phone menu, edit the `LINKS` list at the top of the file.
 - **DrillCard**: a drill preview (diagram, name, ages, skill) that links to the drill's page
 - **DrillLibrary**: the age and skill filters plus the drill cards on `/drills`
 - **RotationTool**: the playing-time planner (logic in `lib/coaching/rotation.ts`)
@@ -85,6 +86,7 @@ The site no longer calls the football-data.org scores service at all.
   - **Preview this week's email:** open `https://playfloodlight.com/api/cron/weekly-plan?mode=preview&key=YOUR_CRON_SECRET`. Use `mode=dry` instead to see how many people would get it. Neither sends anything.
 
 ## Recent Changes
+- November 16, 2026: **12 articles written and scheduled, two a week until the end of December.** Built the articles section under `/guides/` and wrote the first 12 articles from the content plan, each checked against U.S. Soccer's 2026–27 small-sided standards: 7v7 rules (Tue Nov 17), 9v9 rules (Fri Nov 20), 4v4 rules (Tue Nov 24), 7v7 positions (Fri Nov 27), 9v9 positions (Tue Dec 1), stopping kids bunching up (Fri Dec 4), fair playing time (Tue Dec 8), first practice minute by minute (Fri Dec 11), the build-out line (Tue Dec 15), positions for kids (Fri Dec 18), helping shy kids (Tue Dec 22) and a parent welcome letter (Tue Dec 29). Each one appears by itself at 8:00 am US Eastern on its day: on the site, in the guides list, on the matching age guides, in the sitemap and in `llms.txt`. Until then it's hidden on playfloodlight.com but visible in the Ship Studio preview with a "Preview only" bar, so you can read it first. Every article has a cover photo from Unsplash with the same colour grade as the rest of the site, and its own picture for link previews. New field pictures show formations, build-out lines and where offside can be called. Also: the top bar says "Guides" instead of "Age guides", `llms.txt` now lists live articles by itself, and the U12 guide's heading rule now matches U.S. Soccer (no heading at U11, heading allowed at U12).
 - November 16, 2026: **Added the content plan** (`docs/content-plan.md`) for bringing coaches from Google and AI search. It's based on 2,275 real Google search suggestions. The biggest gaps are game rules and positions for 7v7 and 9v9 and fixes for common problems ("kids bunch up"). It lists the first 12 articles in order, aimed to go live by early January before spring sign-ups, the next batch, quick wins for existing pages, and how to measure results. Nothing changed on the live site.
 - November 15, 2026: **Grew the coach outreach list to 59 leagues** (`docs/coach-outreach-targets.md`), plus 8 YMCAs and 5 national groups. Added 10 more rec clubs and 34 AYSO regions, each with the public address of the person who trains new coaches, taken from their own websites. Outreach now starts this month with a "try it before spring and tell us what's missing" email (in the same file), a pause over the holidays, and a second round in January. The ★ leagues go first. Nothing changed on the live site.
 - November 15, 2026: **Added the coach outreach list** (`docs/coach-outreach-targets.md`). 15 large recreational clubs that use parent volunteer coaches (with their public contact addresses), 8 YMCA associations, 5 national groups that could share Floodlight with many leagues, and the coach communities to help in. Also covers when to write (late January to February for spring) and the email rules: one at a time, personal, from hello@playfloodlight.com, only after you approve each one. Nothing changed on the live site.
@@ -128,6 +130,27 @@ The site no longer calls the football-data.org scores service at all.
 - November 12, 2026: Moved the Google Search Console report into a new `private-reports/` folder (outside `public/`, so it never gets published) and told git to ignore that folder. Put any future analytics exports there.
 - July 2026: Multi-league live scores (now retired).
 
+## Articles and the publishing schedule
+
+Articles are written ahead and published two a week (Tuesdays and Fridays) at 8:00 am US Eastern. The site checks every hour, so each one appears within an hour of that time, with no one needing to press anything. Before its day, an article is hidden on playfloodlight.com (its address shows "page not found") but shows in the Ship Studio preview and on Vercel preview links with a "Preview only" bar. Links between articles only appear once the article they point to is live.
+
+| Date | Article | Address |
+|---|---|---|
+| Tue Nov 17 | 7v7 soccer rules for U9 and U10 | `/guides/7v7-soccer-rules` |
+| Fri Nov 20 | 9v9 soccer rules for U11 and U12 | `/guides/9v9-soccer-rules` |
+| Tue Nov 24 | 4v4 soccer rules for U6 to U8 | `/guides/4v4-soccer-rules` |
+| Fri Nov 27 | 7v7 positions and formations | `/guides/7v7-soccer-positions-formations` |
+| Tue Dec 1 | 9v9 positions and formations | `/guides/9v9-soccer-positions-formations` |
+| Fri Dec 4 | How to stop kids bunching up | `/guides/how-to-stop-kids-bunching-up-soccer` |
+| Tue Dec 8 | How to give every kid fair playing time | `/guides/fair-playing-time-youth-soccer` |
+| Fri Dec 11 | Your first soccer practice, minute by minute | `/guides/first-soccer-practice-plan` |
+| Tue Dec 15 | The build-out line, explained | `/guides/build-out-line-explained` |
+| Fri Dec 18 | Soccer positions for kids | `/guides/soccer-positions-for-kids` |
+| Tue Dec 22 | How to help shy kids be braver on the ball | `/guides/help-shy-kids-soccer` |
+| Tue Dec 29 | Coach welcome letter to parents | `/guides/soccer-coach-welcome-letter-to-parents` |
+
+Rules facts come from U.S. Soccer's small-sided standards (4v4, 7v7, 9v9), its Player Development Initiatives FAQ and the 2026–27 standards chart. Each article lists its sources. Check them every August and January.
+
 ## Photos
 All photos are free under the [Unsplash License](https://unsplash.com/license) (free for commercial use, no permission needed; credit is appreciated but not required). They live in `public/photos/` as compressed `.webp` files at their original shape (not cropped), colour-graded to one shared look. Each page crops them with a **focus point** (the `object-[x%_y%]` part of the photo's class) so the main subject stays in view at every screen size.
 
@@ -141,16 +164,18 @@ All photos are free under the [Unsplash License](https://unsplash.com/license) (
 
 **One shared look:** every photo goes through `scripts/grade-photos.mjs`, which gives them the same brightness, pulls all grass to one muted green, mutes the colour, tints shadows toward the site's dark green and highlights toward its cream, adds a soft matte finish and the same fine grain. Run new photos through it so they match.
 
+**Article cover photos** live in `public/photos/articles/` (12 photos, same Unsplash License and colour grade). Each has a `.webp` for the page and a `-share.jpg` (1200 × 630) for link previews. The photographer is credited on each cover. They're made with `node scripts/grade-photos.mjs <originals> public/photos/articles <preview.jpg> articles`, and each photo's focus point is set both in that script and in the article's `cover.focus`.
+
 **To swap a photo:** run the new original through `scripts/grade-photos.mjs`, replace the file in `public/photos/`, then check the focus point on phone, tablet and desktop so the main subject isn't cut off. Pick photos that show kids having fun rather than posed pros. The footer says "Photos from Unsplash."
 
 ## SEO and AI search
 - **Every page's search and share details** come from `pageMeta()` in `lib/seo.ts`: give it a title (under ~50 characters; " | Floodlight" is added), a description (it's trimmed to ~155 characters at a word) and the page address. It sets the Google title and description, the canonical address, and the share tags. Use it for every new page. Add `noindex: true` for pages that shouldn't be in Google (personal tools, print versions).
 - **When you change a page,** bump its date in `app/sitemap.ts` (and `dateModified` in the page's Article data for guides, the First Season kit and the gear guide).
-- **New page or feature?** Add a line to `public/llms.txt` so AI assistants can describe it.
+- **New page or feature?** Add a line to `lib/llms.ts` so AI assistants can describe it. (Articles add themselves to `llms.txt` on their publish day.)
 
 ## How to Customize
 - **To change colors:** Edit the `:root` section at the top of `app/globals.css`.
-- **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`. The drill automatically gets its own page, a place in the library, the sitemap entry and its questions. Also add it to the "All drills" list in `public/llms.txt`.
+- **To add or edit a drill:** Add an entry in `lib/coaching/drills.ts`. Copy an existing drill and change the words. Pick a `diagram` from the list in `lib/coaching/types.ts`. The drill automatically gets its own page, a place in the library, the sitemap entry and its questions. Also add it to the "All drills" list in `lib/llms.ts`.
 - **To change the playing-time presets** (players on the field, quarters or halves, sub timing per age): edit `FORMAT_PRESETS` in `lib/coaching/rotation.ts`.
 - **To change the Amazon links:** everything is in `lib/affiliate.ts`. `AMAZON_TAG` is your Associate ID, and `GEAR` is the list of products with what each link searches for on Amazon. Change a search phrase to change what coaches see. Never add these links to emails.
 - **To change the weekly email** (wording, layout, tips): edit `lib/coaching/weekly.ts`. The weekly themes and tips are in `lib/coaching/season.ts`. To change the day or time it sends, edit the `schedule` in `vercel.json` ("0 12 * * 1" means 12:00 UTC on Mondays).
@@ -161,7 +186,10 @@ All photos are free under the [Unsplash License](https://unsplash.com/license) (
 - **To add a new page:** Create a folder in `app/` with a `page.tsx` file.
 - **To edit the coach questions and answers:** Edit `lib/coaching/faq.ts`. `HOME_FAQ` is on the homepage, `BUILDER_FAQ` is on the builder page. Start each answer with the direct answer in one sentence, because Google and AI assistants often quote just that sentence.
 - **To change the share image** (the picture shown when someone shares a link): edit `app/opengraph-image.tsx`.
-- **To update what AI assistants read about the site:** edit `public/llms.txt`.
+- **To update what AI assistants read about the site:** edit `lib/llms.ts` (served at `/llms.txt`).
+- **To edit an article:** each article is one file in `lib/articles/content/`. Change the words there. Text can use `**bold**` and `[link text](/address)`. Add `updated: "2026-12-20"` when you change a live article, so Google sees the new date.
+- **To add an article:** copy an existing file in `lib/articles/content/`, change the slug, words, cover photo and `publishOn` date, then add it to the list in `lib/articles/index.ts`. It goes live by itself at 8:00 am Eastern on that date.
+- **To move an article's date:** change its `publishOn` in its file (and the comment next to it in `lib/articles/index.ts`).
 - **When you change the coaching pages,** update the `coachingUpdated` date in `app/sitemap.ts` so search engines re-read them.
 - **Links between pages:** use a plain `<a href="...">`, not Next.js `<Link>`. The Osano cookie banner blocks the code `<Link>` needs, so `<Link>` clicks silently do nothing on the live site.
 

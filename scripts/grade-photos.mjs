@@ -1,21 +1,43 @@
 // One shared "Floodlight" look for every photo: same exposure, one grass colour, matte tone
 // curve, muted colour, a green-to-cream split tone from the brand palette, and fine grain.
 //
-// Usage: node scripts/grade-photos.mjs <folder of originals> public/photos <preview.jpg>
-// Originals must be named full-<name>.jpg. To add a photo, add a line to `jobs` below
+// Usage:
+//   node scripts/grade-photos.mjs <folder of originals> public/photos <preview.jpg>
+//   node scripts/grade-photos.mjs <folder of originals> public/photos/articles <preview.jpg> articles
+// Originals must be named full-<name>.jpg. To add a photo, add a line to the right set below
 // (name, max width) and run it again, then set its focus point where it's used.
+// Article covers also get a 1200 × 630 "<name>-share.jpg" for link previews, cropped
+// around the same focus point (x%, y%) the article page uses.
 import path from "node:path";
 import sharp from "sharp";
-const [src, out, preview] = process.argv.slice(2);
+const [src, out, preview, set = "site"] = process.argv.slice(2);
 // Photos are kept at their original shape (no crop here). Each page crops them with CSS
 // and a focus point, so the main subject (kids, ball, coach) stays in frame on every screen.
-const jobs = [
-  ["coach-huddle", 1600],
-  ["sunny-park", 1800],
-  ["first-kick", 1600],
-  ["young-team", 1400],
-  ["drill-circle", 1800],
-];
+const SETS = {
+  site: [
+    ["coach-huddle", 1600],
+    ["sunny-park", 1800],
+    ["first-kick", 1600],
+    ["young-team", 1400],
+    ["drill-circle", 1800],
+  ],
+  // Cover photos for the articles in lib/articles/ (keep the focus points in step with them).
+  articles: [
+    ["rules-7v7", 1600, [50, 55]],
+    ["rules-9v9", 1600, [50, 50]],
+    ["rules-4v4", 1100, [50, 52]],
+    ["positions-7v7", 1600, [50, 55]],
+    ["positions-9v9", 1600, [55, 55]],
+    ["bunching-up", 1600, [50, 60]],
+    ["playing-time", 1100, [50, 38]],
+    ["first-practice", 1600, [35, 68]],
+    ["build-out-line", 1600, [38, 55]],
+    ["positions-kids", 1600, [50, 55]],
+    ["brave-on-ball", 1600, [50, 40]],
+    ["welcome-letter", 1600, [50, 50]],
+  ],
+};
+const jobs = SETS[set];
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 const SHADOW = hex("#123a22"); // brand pitch-deep
 const MID = hex("#b98f63"); // warm leather
@@ -80,7 +102,18 @@ const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
       .toFile(path.join(out, `${name}.webp`));
     console.log(name, `mean ${mean.toFixed(2)} gamma ${gamma.toFixed(2)}`);
   }
-  // Side-by-side preview of all five.
+  // Link-preview crops (1200 × 630) around each cover's focus point.
+  for (const [name, , focus] of jobs) {
+    if (!focus) continue;
+    const file = path.join(out, `${name}.webp`);
+    const { width, height } = await sharp(file).metadata();
+    const scale = Math.max(1200 / width, 630 / height);
+    const w = Math.round(width * scale), h = Math.round(height * scale);
+    const left = Math.min(w - 1200, Math.max(0, Math.round((focus[0] / 100) * w - 600)));
+    const top = Math.min(h - 630, Math.max(0, Math.round((focus[1] / 100) * h - 315)));
+    await sharp(file).resize(w, h).extract({ left, top, width: 1200, height: 630 }).jpeg({ quality: 80, mozjpeg: true }).toFile(path.join(out, `${name}-share.jpg`));
+  }
+  // Side-by-side preview of every photo in the set.
   const comps = [];
   let x = 0;
   for (const [name] of jobs) {

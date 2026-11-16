@@ -41,6 +41,8 @@ How many different searches each topic had:
 
 ## The first 12 articles, in order
 
+**Status (16 November 2026):** all 12 are written and scheduled. They go live by themselves at 8:00 am US Eastern on Tuesdays and Fridays from 17 November to 29 December. The dates are in `SITE.md` under "Articles and the publishing schedule".
+
 To rank in time for spring coach sign-ups (late January to March), articles need to go live by **mid-December to early January**. Google usually takes 4 to 8 weeks to start showing a new page.
 
 | # | Article | Main searches it answers | Leads coaches to |

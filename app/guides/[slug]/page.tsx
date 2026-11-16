@@ -12,6 +12,9 @@ import FaqSection from "@/components/coach/FaqSection";
 import JsonLd from "@/components/JsonLd";
 import AffiliateNote from "@/components/AffiliateNote";
 import { AFFILIATE_REL, GEAR, gearLink, type GearKey } from "@/lib/affiliate";
+import { ARTICLES, canShow, getArticle, liveAt, visibleArticles } from "@/lib/articles";
+import ArticleView from "@/components/articles/ArticleView";
+import ArticleCard from "@/components/articles/ArticleCard";
 
 const BASE = "https://playfloodlight.com";
 const PUBLISHED = "2026-11-13";
@@ -19,23 +22,43 @@ const UPDATED = "2026-11-15";
 
 type Params = Promise<{ slug: string }>;
 
+// Age guides and articles share /guides/. Scheduled articles are built ahead of time but show
+// "not found" until their publish day; the page is re-checked every hour, so each one appears
+// on its own within an hour of 8:00 am Eastern on its day.
 export function generateStaticParams() {
-  return GUIDES.map((g) => ({ slug: g.slug }));
+  return [...GUIDES.map((g) => ({ slug: g.slug })), ...ARTICLES.map((a) => ({ slug: a.slug }))];
 }
 
 export const dynamicParams = false;
+export const revalidate = 3600;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const g = getGuide((await params).slug);
-  if (!g) return {};
-  return pageMeta({ title: g.title, absoluteTitle: true, description: g.description, path: `/guides/${g.slug}`, type: "article" });
+  const slug = (await params).slug;
+  const g = getGuide(slug);
+  if (g) return pageMeta({ title: g.title, absoluteTitle: true, description: g.description, path: `/guides/${g.slug}`, type: "article" });
+  const a = getArticle(slug);
+  if (!a || !canShow(a)) return {};
+  return pageMeta({
+    title: a.seoTitle ?? a.title,
+    description: a.description,
+    path: `/guides/${a.slug}`,
+    type: "article",
+    image: { url: a.cover.share, width: 1200, height: 630, alt: a.cover.alt },
+    published: liveAt(a).toISOString(),
+    modified: a.updated ? `${a.updated}T13:00:00Z` : undefined,
+  });
 }
 
 const H2 = "font-[family-name:var(--font-display)] text-3xl font-extrabold tracking-tight sm:text-4xl";
 
 export default async function GuidePage({ params }: { params: Params }) {
-  const g = getGuide((await params).slug);
-  if (!g) notFound();
+  const slug = (await params).slug;
+  const g = getGuide(slug);
+  if (!g) {
+    const a = getArticle(slug);
+    if (!a || !canShow(a)) notFound();
+    return <ArticleView article={a} />;
+  }
 
   const age = getAgeGroup(g.age);
   const input: PlanInput = { age: g.age, players: 10, length: g.practiceLength, focus: g.focus };
@@ -56,6 +79,11 @@ export default async function GuidePage({ params }: { params: Params }) {
     ...(age.ballSize >= 4 ? (["ladder", "tacticsBoard"] as GearKey[]) : []),
   ];
   const url = `${BASE}/guides/${g.slug}`;
+  // Articles written for this age first (like 7v7 rules on the U10 guide), then ones for every age, newest first.
+  const ageArticles = visibleArticles()
+    .filter((x) => x.ages.includes(g.age))
+    .sort((x, y) => x.ages.length - y.ages.length || y.publishOn.localeCompare(x.publishOn))
+    .slice(0, 6);
 
   const article = {
     "@context": "https://schema.org",
@@ -260,6 +288,16 @@ export default async function GuidePage({ params }: { params: Params }) {
       </section>
 
       <FaqSection faqs={g.faqs} title={`${age.label} soccer: common questions.`} eyebrow="Questions" />
+
+      {/* ── Articles for this age ── */}
+      {ageArticles.length > 0 && (
+        <section className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
+          <h2 className={H2}>More for {age.label} coaches</h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {ageArticles.map((x) => <ArticleCard key={x.slug} article={x} compact />)}
+          </div>
+        </section>
+      )}
 
       {/* ── Other ages ── */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">

@@ -1,4 +1,11 @@
-# Floodlight
+/**
+ * The summary AI assistants (ChatGPT, Claude, Perplexity and others) read at /llms.txt.
+ * Served by app/llms.txt/route.ts, which adds a line for every article that's live,
+ * so new articles are listed on their publish day without anyone editing this file.
+ *
+ * To change what AI assistants read about the site, edit the text below.
+ */
+export const LLMS_TEXT = `# Floodlight
 
 > Free youth soccer practice plans for volunteer coaches of U6, U8, U10 and U12 teams. Pick your team's age, how many kids, how long practice is and one skill to work on, and get a timed, ready-to-run practice with field diagrams, the words to say, and easier or harder versions of every drill. No account needed.
 
@@ -13,10 +20,11 @@ Floodlight is built for first-time coaches, usually a parent, with no coaching b
 - [For leagues and clubs](https://playfloodlight.com/leagues): How youth soccer leagues can share Floodlight with their volunteer coaches: a copy-and-paste blurb for coach welcome emails and a printable one-page flyer with a QR code (https://playfloodlight.com/leagues/flyer). Contact: hello@playfloodlight.com.
 - [Youth soccer gear guide](https://playfloodlight.com/soccer-gear-guide): What players need (shin guards, cleats, socks, the right ball size: size 3 for U6-U8, size 4 for U10-U12, size 5 from U13), what goes in a coach's bag, practice-at-home gear, gift ideas and what to skip. Contains affiliate links.
 - [Coaching guides by age](https://playfloodlight.com/guides): Plain-English guides for first-time coaches: [U6](https://playfloodlight.com/guides/how-to-coach-u6-soccer), [U8](https://playfloodlight.com/guides/how-to-coach-u8-soccer), [U10](https://playfloodlight.com/guides/how-to-coach-u10-soccer) and [U12](https://playfloodlight.com/guides/how-to-coach-u12-soccer). Each covers what kids that age are like, what to teach and skip, game format and rules (goalkeepers, ball size, build-out line, heading), a sample practice, game-day tips and common mistakes.
-- [Drill library](https://playfloodlight.com/drills): 40 youth soccer drills (warm-ups, skill activities and small-sided games) with filters by age and skill. Each drill has its own page at `/drills/{slug}` with ages, minimum players, time, space, equipment, setup, step-by-step rules, what to say, easier/harder versions and a field diagram.
+- [Drill library](https://playfloodlight.com/drills): 40 youth soccer drills (warm-ups, skill activities and small-sided games) with filters by age and skill. Each drill has its own page at \`/drills/{slug}\` with ages, minimum players, time, space, equipment, setup, step-by-step rules, what to say, easier/harder versions and a field diagram.
 - [Homepage](https://playfloodlight.com/): What Floodlight is, an example plan, what to expect at each age, and answers to common first-time coach questions.
 - [Privacy policy](https://playfloodlight.com/policy): Floodlight never collects information about children.
 
+{{ARTICLES}}
 ## All drills
 
 ### Warm-ups
@@ -72,8 +80,8 @@ Floodlight is built for first-time coaches, usually a parent, with no coaching b
 
 The builder reads its settings from the address, so you can link to a starting point:
 
-- `https://playfloodlight.com/practice-plan?age=u6` (also `u8`, `u10`, `u12`)
-- `https://playfloodlight.com/practice-plan?age=u10&players=12&length=75&focus=passing`
+- \`https://playfloodlight.com/practice-plan?age=u6\` (also \`u8\`, \`u10\`, \`u12\`)
+- \`https://playfloodlight.com/practice-plan?age=u10&players=12&length=75&focus=passing\`
 
 ## Quick facts for coaches
 
@@ -81,3 +89,4 @@ The builder reads its settings from the address, so you can link to a starting p
 - Game format: U6 3v3 or 4v4, U8 4v4 (no goalkeepers); U10 7v7, U12 9v9 (with goalkeepers).
 - Ball size: size 3 for U6 and U8, size 4 for U10 and U12.
 - A good practice shape at every age: warm-up with a ball, two short activities on one skill, a real game, a huddle. Keep explanations under 30 seconds and avoid drills where kids wait in lines.
+`;

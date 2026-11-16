@@ -231,7 +231,7 @@ export const GUIDES: Guide[] = [
       "Common 9v9 shapes are 3-3-2 and 3-2-3. Pick one and keep it simple.",
       "Keep playing time fair. Players who sit don't get better.",
       "Give each player one job to focus on, and check in with them at halftime.",
-      "US Soccer recommends no heading for 10-year-olds, and many U12 teams have both 10- and 11-year-olds. Follow your league's heading rule.",
+      "Heading isn't allowed in U11 games. U12 games allow it, and US Soccer limits heading practice to 30 minutes a week. Follow your league's heading rule.",
       "After the game, name one thing the team did well before talking about anything else.",
     ],
     mistakes: [
@@ -243,7 +243,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       { q: "How long should U12 soccer practice be?", a: "About 75 minutes, often twice a week on more competitive teams. Keep the time busy: a warm-up with the ball, two themed activities and a game." },
       { q: "How many players are on the field in U12 soccer?", a: `Nine per team, including a goalkeeper. That's US Soccer's 9v9 standard for U11 and U12. ${LEAGUE_NOTE}` },
-      { q: "Can U12 soccer players head the ball?", a: `US Soccer recommends no heading for players 10 and under, and limited heading practice after that. Because U12 teams often include 10-year-olds, follow your league's specific rule. ${LEAGUE_NOTE}` },
+      { q: "Can U12 soccer players head the ball?", a: `Not at U11: US Soccer doesn't allow heading in U11 games, and a header gives the other team an indirect free kick. U12 games allow heading, with heading practice limited to 30 minutes and 15 to 20 headers per player a week. ${LEAGUE_NOTE}` },
       { q: "What formation should a U12 9v9 team play?", a: "3-3-2 and 3-2-3 are the most common. Both give you three defenders and enough players to support the ball. Rotate players through the positions over the season." },
       { q: "What size ball do U12 soccer players use?", a: "Size 4. Players usually move up to a size 5 ball, the adult size, at U13." },
     ],
