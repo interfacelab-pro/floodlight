@@ -3,7 +3,7 @@ import Wordmark from "@/components/coach/Wordmark";
 const LINKS: [string, string][] = [
   ["/practice-plan", "Practice builder"],
   ["/drills", "Drills"],
-  ["/guides", "Age guides"],
+  ["/guides", "Guides"],
   ["/playing-time", "Playing time"],
   ["/first-season", "First season kit"],
   ["/my-team", "My team"],
@@ -21,7 +21,7 @@ export default function Nav() {
         </a>
         <nav className="flex items-center gap-1 sm:gap-2">
           <a href="/drills" className={`${linkClass} hidden md:inline-flex`}>Drills</a>
-          <a href="/guides" className={`${linkClass} hidden md:inline-flex`}>Age guides</a>
+          <a href="/guides" className={`${linkClass} hidden md:inline-flex`}>Guides</a>
           <a href="/playing-time" className={`${linkClass} hidden md:inline-flex`}>Playing time</a>
           <a
             href="/practice-plan"
