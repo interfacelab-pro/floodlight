@@ -17,7 +17,7 @@ export const rules4v4: Article = {
     alt: "Three young children racing after the ball in a small-sided soccer game",
     credit: "Quilia",
     creditUrl: "https://unsplash.com/photos/AvcBDbR-LWc",
-    focus: "50% 52%",
+    focus: "50% 44%",
   },
   answer:
     "Kids from U6 to U8 play 4v4: four players a side, no goalkeepers, four quarters of up to 10 minutes, with a size 3 ball on a field about 30 × 20 yards and goals no bigger than 4 × 6 feet. There's no offside, no penalty kicks and no heading. There's usually no referee either: the coaches run the game from the sideline.",

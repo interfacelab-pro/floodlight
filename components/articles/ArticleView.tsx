@@ -10,13 +10,21 @@ import FaqSection from "@/components/coach/FaqSection";
 import ArticleBody from "./ArticleBody";
 import ArticleCard from "./ArticleCard";
 import RichText from "./RichText";
+import TableOfContents from "./TableOfContents";
+
+/** The reading column: 720px of text, like the best article pages (Nike, REI, Healthline). */
+const COLUMN = "mx-auto w-full max-w-[768px] px-4 sm:px-6";
 
 /** The full page for one article in /guides/{slug}. */
 export default function ArticleView({ article: a }: { article: Article }) {
   const url = `${SITE_URL}/guides/${a.slug}`;
   const updated = a.updated ?? a.publishOn;
-  const headings = a.body.filter((b) => b.type === "h2").map((b) => (b as { text: string }).text);
+  const toc = a.body
+    .filter((b) => b.type === "h2")
+    .map((b) => (b as { text: string }).text)
+    .map((text) => ({ id: headingId(text), text: text.replace(/\*\*/g, "") }));
   const scheduled = !isLive(a);
+  const checked = !!a.sources?.length;
 
   const relatedArticles = a.related.map((s) => getArticle(s)).filter((r): r is Article => !!r && canShow(r));
   const relatedGuides = a.related.map((s) => GUIDES.find((g) => g.slug === s)).filter((g) => !!g);
@@ -56,67 +64,132 @@ export default function ArticleView({ article: a }: { article: Article }) {
         </div>
       )}
 
-      {/* ── Header ── */}
-      <header className="mx-auto max-w-6xl px-4 pt-8 sm:px-6 sm:pt-12">
+      {/*
+        Layout follows the best how-to pages (Nike, REI Expert Advice, Healthline, Figma, Ahrefs):
+        one reading column, title then byline then a big photo, the answer straight after,
+        and a contents list in the left margin on wide screens.
+      */}
+      <header className={`${COLUMN} pt-8 sm:pt-12`}>
         <nav aria-label="Breadcrumb" className="text-sm font-semibold text-[var(--muted)]">
-          <a href="/guides" className="hover:text-[var(--foreground)]">Coaching guides</a>
-          <span className="mx-2">/</span>
-          <span className="text-[var(--foreground)]">{a.eyebrow.split(" · ")[0]}</span>
+          <a href="/guides" className="hover:text-[var(--foreground)] hover:underline">Guides</a>
+          <span aria-hidden className="mx-2 text-[var(--line-strong)]">/</span>
+          <span>{a.eyebrow.split(" · ")[0]}</span>
         </nav>
-        <div className="mt-6 max-w-4xl">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">{a.eyebrow}</p>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-[40px] font-extrabold leading-[1.02] tracking-tight sm:text-6xl">{a.title}</h1>
-          <p className="mt-4 text-sm font-semibold text-[var(--muted)]">
-            By Floodlight · {a.updated ? "Updated" : "Published"} <time dateTime={updated}>{formatDate(updated)}</time> · {readMinutes(a)} min read
-          </p>
-        </div>
-      </header>
+        <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--cone-deep)]">{a.eyebrow}</p>
+        <h1 className="mt-3 text-balance font-[family-name:var(--font-display)] text-[34px] font-extrabold leading-[1.06] tracking-tight sm:text-[46px]">{a.title}</h1>
 
-      <div className="mx-auto mt-8 max-w-6xl px-4 sm:px-6">
-        {/* ── The short answer ── */}
-        <div className="grid gap-6 lg:grid-cols-[1.15fr_1fr] lg:items-stretch">
-          <div className="flex flex-col justify-center rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--pitch)]">The short answer</p>
-            <p className="mt-2 text-xl leading-relaxed sm:text-[22px]">
-              <RichText text={a.answer} />
+        <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div className="flex items-center gap-3">
+            <span aria-hidden className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)]">
+              <svg width="20" height="20" viewBox="0 0 26 26">
+                <path d="M13 2 L21.5 21 H4.5 Z" fill="var(--cone)" />
+                <path d="M9.6 12.5 h6.8 l1.3 3 H8.3 Z" fill="#fff" opacity="0.9" />
+                <rect x="2" y="21" width="22" height="3" rx="1.5" fill="var(--cone-deep)" />
+              </svg>
+            </span>
+            <p className="text-sm leading-snug">
+              <span className="font-bold">By Floodlight</span>
+              <span className="block text-[var(--muted)]">
+                {a.updated ? "Updated" : "Published"} <time dateTime={updated}>{formatDate(updated)}</time> · {readMinutes(a)} min read
+              </span>
             </p>
           </div>
-          <figure className="relative min-h-[240px] overflow-hidden rounded-3xl bg-[var(--pitch-deep)] sm:min-h-[320px]">
+          {checked && (
+            <a href="#sources" className="inline-flex items-center gap-1.5 rounded-full border border-[var(--pitch)]/30 bg-[var(--pitch-tint)] px-3 py-1.5 text-[13px] font-bold text-[var(--pitch)] hover:border-[var(--pitch)]">
+              <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" aria-hidden="true">
+                <path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+              Checked against U.S. Soccer rules
+            </a>
+          )}
+        </div>
+
+        <figure className="-mx-4 mt-8 sm:mx-0 lg:-mx-20">
+          <div className="relative aspect-[3/2] overflow-hidden bg-[var(--pitch-deep)] sm:rounded-2xl lg:aspect-[16/9]">
             <Image
               src={a.cover.src}
               alt={a.cover.alt}
               fill
               priority
-              sizes="(min-width: 1024px) 520px, 100vw"
+              sizes="(min-width: 1024px) 880px, 100vw"
               className="object-cover"
               style={{ objectPosition: a.cover.focus }}
             />
-            <figcaption className="absolute bottom-2 right-3 rounded-full bg-black/45 px-2.5 py-0.5 text-[11px] font-semibold text-white">
-              Photo: <a href={a.cover.creditUrl} target="_blank" rel="noopener" className="underline">{a.cover.credit}</a> / Unsplash
-            </figcaption>
-          </figure>
-        </div>
+          </div>
+          <figcaption className="mt-2 px-4 text-right text-xs text-[var(--muted)] sm:px-0">
+            Photo: <a href={a.cover.creditUrl} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-[var(--foreground)]">{a.cover.credit}</a> on Unsplash
+          </figcaption>
+        </figure>
+
+        {/* ── The short answer (Healthline's "Quick answer" box) ── */}
+        <section aria-label="The short answer" className="mt-8 rounded-2xl bg-[var(--pitch-tint)] px-5 py-5 sm:px-7 sm:py-6">
+          <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--pitch)]">The short answer</p>
+          <p className="mt-2 text-[18px] leading-[1.6] text-[var(--foreground)] sm:text-[19px]">
+            <RichText text={a.answer} />
+          </p>
+        </section>
 
         {a.facts && (
-          <dl className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--line)] sm:grid-cols-3 lg:grid-cols-6">
-            {a.facts.map((f) => (
-              <div key={f.label} className="bg-[var(--surface)] px-4 py-3">
-                <dt className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">{f.label}</dt>
-                <dd className="mt-1 font-bold leading-snug">{f.value}</dd>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-8">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[var(--muted)]">At a glance</p>
+            <dl className="mt-3 grid grid-cols-2 border-t-2 border-[var(--foreground)] sm:grid-cols-3">
+              {a.facts.map((f) => (
+                <div key={f.label} className="border-b border-[var(--line)] py-3 pr-4">
+                  <dt className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">{f.label}</dt>
+                  <dd className="mt-1 text-[16px] font-bold leading-snug sm:text-[17px]">{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         )}
-      </div>
 
-      {/* ── Body + side column ── */}
-      <div className="mx-auto mt-12 grid max-w-6xl gap-12 px-4 pb-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_300px]">
-        <article className="min-w-0 max-w-[700px]">
+        {/* Phones and tablets: a fold-out contents list instead of the side rail. */}
+        {toc.length > 2 && (
+          <details className="group mt-8 rounded-2xl border border-[var(--line)] bg-[var(--surface)] xl:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 [&::-webkit-details-marker]:hidden">
+              <span className="font-bold">On this page</span>
+              <span className="flex items-center gap-2 text-sm font-semibold text-[var(--muted)]">
+                {toc.length} sections
+                <svg viewBox="0 0 20 20" className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden="true">
+                  <path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+            </summary>
+            <ol className="border-t border-[var(--line)] px-5 py-3">
+              {toc.map((t, i) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`} className="flex gap-3 py-2 font-semibold leading-snug hover:text-[var(--pitch)]">
+                    <span className="tabular-nums text-[var(--line-strong)]">{String(i + 1).padStart(2, "0")}</span>
+                    {t.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </details>
+        )}
+      </header>
+
+      {/* ── Body, with the contents rail in the left margin on wide screens ── */}
+      <div className="mx-auto mt-12 pb-20 xl:grid xl:max-w-[1440px] xl:grid-cols-[minmax(0,1fr)_768px_minmax(0,1fr)]">
+        <aside className="hidden xl:block">
+          <div className="sticky top-28 ml-auto mr-8 w-[208px] space-y-8 2xl:mr-12 2xl:w-[240px]">
+            {toc.length > 2 && <TableOfContents items={toc} />}
+            <div className="rounded-2xl bg-[var(--pitch-deep)] p-5 text-white">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-white/70">Free coaching tool</p>
+              <p className="mt-2 font-[family-name:var(--font-display)] text-lg font-extrabold leading-tight">{a.cta.title}</p>
+              <a href={a.cta.href} className="mt-4 inline-flex rounded-full bg-[var(--cone)] px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5">
+                {a.cta.label} →
+              </a>
+            </div>
+          </div>
+        </aside>
+
+        <article className={`${COLUMN} min-w-0 xl:max-w-none`}>
           <ArticleBody blocks={a.body} />
 
           {a.sources && a.sources.length > 0 && (
-            <div className="mt-12 border-t border-[var(--line)] pt-6">
-              <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--muted)]">Sources</h2>
+            <div id="sources" className="mt-14 scroll-mt-24 border-t border-[var(--line)] pt-6">
+              <h2 className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--muted)]">Sources</h2>
               <ul className="mt-3 space-y-1.5 text-[15px]">
                 {a.sources.map((s) => (
                   <li key={s.href}>
@@ -130,31 +203,6 @@ export default function ArticleView({ article: a }: { article: Article }) {
             </div>
           )}
         </article>
-
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 space-y-4">
-            {headings.length > 2 && (
-              <nav aria-label="On this page" className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-5">
-                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[var(--muted)]">On this page</p>
-                <ul className="mt-3 space-y-2 text-[15px] font-semibold leading-snug">
-                  {headings.map((h) => (
-                    <li key={h}>
-                      <a href={`#${headingId(h)}`} className="text-[var(--foreground)] hover:text-[var(--pitch)] hover:underline">
-                        {h}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
-            <div className="rounded-3xl bg-[var(--pitch-deep)] p-5 text-white">
-              <p className="font-[family-name:var(--font-display)] text-xl font-extrabold leading-tight">{a.cta.title}</p>
-              <a href={a.cta.href} className="mt-4 inline-flex rounded-full bg-[var(--cone)] px-4 py-2.5 text-sm font-bold text-white shadow-[0_3px_0_var(--cone-deep)] hover:-translate-y-0.5">
-                {a.cta.label} →
-              </a>
-            </div>
-          </div>
-        </aside>
       </div>
 
       {/* ── The tool this article leads to ── */}
