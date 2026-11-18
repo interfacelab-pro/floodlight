@@ -2,13 +2,13 @@ import Image from "next/image";
 import type { Article } from "@/lib/articles/types";
 import { canShow, formatDate, getArticle, headingId, isLive, liveAt, readMinutes } from "@/lib/articles";
 import { GUIDES } from "@/lib/coaching/guides";
-import { getAgeGroup } from "@/lib/coaching/ages";
 import { faqJsonLd } from "@/lib/coaching/faq";
 import { SITE_URL } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import FaqSection from "@/components/coach/FaqSection";
 import ArticleBody from "./ArticleBody";
 import ArticleCard from "./ArticleCard";
+import GuideCard from "./GuideCard";
 import RichText from "./RichText";
 import TableOfContents from "./TableOfContents";
 
@@ -228,21 +228,13 @@ export default function ArticleView({ article: a }: { article: Article }) {
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Keep reading</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {relatedArticles.slice(0, 3).map((r) => (
+            {/* One row of three: up to two articles plus an age guide when there is one. */}
+            {relatedArticles.slice(0, relatedGuides.length ? 2 : 3).map((r) => (
               <ArticleCard key={r.slug} article={r} compact />
             ))}
-            {relatedGuides.slice(0, Math.max(1, 3 - relatedArticles.length)).map((g) => {
-              const ag = getAgeGroup(g.age);
-              return (
-                <a key={g.slug} href={`/guides/${g.slug}`} className="group flex flex-col justify-between rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 transition-transform hover:-translate-y-1">
-                  <span className="font-[family-name:var(--font-display)] text-5xl font-extrabold text-[var(--pitch)]">{ag.label}</span>
-                  <span>
-                    <span className="mt-6 block text-xs font-bold uppercase tracking-[0.16em] text-[var(--cone-deep)]">Age guide · {ag.years}</span>
-                    <span className="mt-1 block font-[family-name:var(--font-display)] text-xl font-extrabold leading-tight group-hover:underline">How to coach {ag.label} soccer</span>
-                  </span>
-                </a>
-              );
-            })}
+            {relatedGuides.slice(0, Math.max(1, 3 - relatedArticles.length)).map((g) => (
+              <GuideCard key={g.slug} guide={g} compact />
+            ))}
           </div>
         </section>
       )}

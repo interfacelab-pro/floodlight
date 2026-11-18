@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { pageMeta } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import { GUIDES, getGuide } from "@/lib/coaching/guides";
@@ -15,10 +16,11 @@ import { AFFILIATE_REL, GEAR, gearLink, type GearKey } from "@/lib/affiliate";
 import { ARTICLES, canShow, getArticle, liveAt, visibleArticles } from "@/lib/articles";
 import ArticleView from "@/components/articles/ArticleView";
 import ArticleCard from "@/components/articles/ArticleCard";
+import GuideCard from "@/components/articles/GuideCard";
 
 const BASE = "https://playfloodlight.com";
 const PUBLISHED = "2026-11-13";
-const UPDATED = "2026-11-15";
+const UPDATED = "2026-11-19";
 
 type Params = Promise<{ slug: string }>;
 
@@ -35,7 +37,15 @@ export const revalidate = 3600;
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const slug = (await params).slug;
   const g = getGuide(slug);
-  if (g) return pageMeta({ title: g.title, absoluteTitle: true, description: g.description, path: `/guides/${g.slug}`, type: "article" });
+  if (g)
+    return pageMeta({
+      title: g.title,
+      absoluteTitle: true,
+      description: g.description,
+      path: `/guides/${g.slug}`,
+      type: "article",
+      image: { url: g.photo.share, width: 1200, height: 630, alt: g.photo.alt },
+    });
   const a = getArticle(slug);
   if (!a || !canShow(a)) return {};
   return pageMeta({
@@ -92,7 +102,7 @@ export default async function GuidePage({ params }: { params: Params }) {
     description: g.description,
     datePublished: PUBLISHED,
     dateModified: UPDATED,
-    image: `${BASE}/opengraph-image`,
+    image: `${BASE}${g.photo.share}`,
     inLanguage: "en-US",
     mainEntityOfPage: url,
     author: { "@type": "Organization", name: "Floodlight", url: BASE },
@@ -122,16 +132,35 @@ export default async function GuidePage({ params }: { params: Params }) {
           <span className="mx-2">/</span>
           <span className="text-[var(--foreground)]">{age.label}</span>
         </nav>
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.3fr_1fr] lg:items-end">
-          <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">
-              {age.label} guide · {age.years}
-            </p>
-            <h1 className="mt-2 font-[family-name:var(--font-display)] text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl">
-              How to coach {age.label} soccer
-            </h1>
-            <p className="mt-5 max-w-2xl text-lg leading-relaxed">{g.quickAnswer}</p>
+        {/* Title, then a big photo, then the answer: the same order as the article pages. */}
+        <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">
+          {age.label} guide · {age.years}
+        </p>
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-[40px] font-extrabold leading-[1.02] tracking-tight sm:text-[56px]">
+          How to coach {age.label} soccer
+        </h1>
+        <figure className="-mx-4 mt-7 sm:mx-0">
+          <div className="relative aspect-[3/2] overflow-hidden bg-[var(--pitch-deep)] sm:aspect-[16/9] sm:rounded-3xl">
+            <Image
+              src={g.photo.src}
+              alt={g.photo.alt}
+              fill
+              priority
+              sizes="(min-width: 1152px) 1104px, 100vw"
+              className="object-cover"
+              style={{ objectPosition: g.photo.focus }}
+            />
           </div>
+          <figcaption className="mt-2 px-4 text-right text-xs text-[var(--muted)] sm:px-0">
+            Photo:{" "}
+            <a href={g.photo.creditUrl} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-[var(--foreground)]">
+              {g.photo.credit}
+            </a>{" "}
+            on Unsplash
+          </figcaption>
+        </figure>
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1.3fr_1fr] lg:items-start lg:gap-12">
+          <p className="max-w-2xl text-lg leading-relaxed sm:text-xl sm:leading-relaxed">{g.quickAnswer}</p>
           <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--line)]">
             {g.facts.map((f) => (
               <div key={f.label} className="bg-[var(--surface)] px-4 py-3">
@@ -302,17 +331,10 @@ export default async function GuidePage({ params }: { params: Params }) {
       {/* ── Other ages ── */}
       <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
         <h2 className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--muted)]">Other age groups</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
-          {others.map((o) => {
-            const oa = getAgeGroup(o.age);
-            return (
-              <a key={o.slug} href={`/guides/${o.slug}`} className="group rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-5 transition-transform hover:-translate-y-1">
-                <span className="font-[family-name:var(--font-display)] text-3xl font-extrabold text-[var(--pitch)]">{oa.label}</span>
-                <span className="ml-2 text-sm font-bold text-[var(--muted)]">{oa.years}</span>
-                <span className="mt-2 block font-bold group-hover:underline">How to coach {oa.label} soccer →</span>
-              </a>
-            );
-          })}
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {others.map((o) => (
+            <GuideCard key={o.slug} guide={o} compact />
+          ))}
         </div>
       </section>
     </div>

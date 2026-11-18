@@ -1,5 +1,10 @@
+import type { StaticImageData } from "next/image";
 import type { Age, Focus } from "./types";
 import type { Faq } from "./faq";
+import u6Photo from "@/public/photos/guides/guide-u6.webp";
+import u8Photo from "@/public/photos/guides/guide-u8.webp";
+import u10Photo from "@/public/photos/guides/guide-u10.webp";
+import u12Photo from "@/public/photos/guides/guide-u12.webp";
 
 /**
  * Age-group coaching guides (/guides/how-to-coach-u8-soccer etc.).
@@ -12,6 +17,17 @@ export interface Guide {
   /** Page title (Google shows ~60 characters) */
   title: string;
   description: string;
+  /** Shown on its card, at the top of its page and when the link is shared. Free Unsplash photos, graded by scripts/grade-photos.mjs. */
+  photo: {
+    src: StaticImageData;
+    /** The 1200 × 630 link-preview crop */
+    share: string;
+    alt: string;
+    credit: string;
+    creditUrl: string;
+    /** Focus point (x y) that keeps the kids in frame at every crop. Keep in step with scripts/grade-photos.mjs. */
+    focus: string;
+  };
   /** Opening paragraph: the direct answer to "how do I coach U8 soccer?" */
   quickAnswer: string;
   /** Recommended practice length for the builder link */
@@ -33,6 +49,14 @@ export const GUIDES: Guide[] = [
   {
     age: "u6",
     slug: "how-to-coach-u6-soccer",
+    photo: {
+      src: u6Photo,
+      share: "/photos/guides/guide-u6-share.jpg",
+      alt: "A bunch of four- and five-year-olds chasing the ball together in a game on grass",
+      credit: "Debra Brewster",
+      creditUrl: "https://unsplash.com/photos/AvGIpReokFM",
+      focus: "45% 55%",
+    },
     title: "How to Coach U6 Soccer: A First-Time Coach's Guide",
     description:
       "Coaching 4 and 5 year olds? How long U6 practice should be, what to work on, how games work (3v3 or 4v4, no goalkeepers), and the mistakes new coaches make.",
@@ -88,6 +112,14 @@ export const GUIDES: Guide[] = [
   {
     age: "u8",
     slug: "how-to-coach-u8-soccer",
+    photo: {
+      src: u8Photo,
+      share: "/photos/guides/guide-u8-share.jpg",
+      alt: "A young girl dribbling a blue soccer ball across a grass field during a game",
+      credit: "Quilia",
+      creditUrl: "https://unsplash.com/photos/O6YH7VuZT_A",
+      focus: "50% 55%",
+    },
     title: "How to Coach U8 Soccer: A First-Time Coach's Guide",
     description:
       "Coaching 6 and 7 year olds? How long U8 practice should be, what to teach (dribbling first), how 4v4 games work with no goalkeepers, and game-day tips.",
@@ -143,6 +175,14 @@ export const GUIDES: Guide[] = [
   {
     age: "u10",
     slug: "how-to-coach-u10-soccer",
+    photo: {
+      src: u10Photo,
+      share: "/photos/guides/guide-u10-share.jpg",
+      alt: "A young goalkeeper in gloves moving across his goal on a sunny evening",
+      credit: "Baylee Gramling",
+      creditUrl: "https://unsplash.com/photos/R5eoT-c-jkY",
+      focus: "55% 25%",
+    },
     title: "How to Coach U10 Soccer: A First-Time Coach's Guide",
     description:
       "Coaching 8 and 9 year olds? How U10 7v7 works (goalkeepers, build-out line, no heading), how long practice should be, what to teach, and game-day tips.",
@@ -198,6 +238,14 @@ export const GUIDES: Guide[] = [
   {
     age: "u12",
     slug: "how-to-coach-u12-soccer",
+    photo: {
+      src: u12Photo,
+      share: "/photos/guides/guide-u12-share.jpg",
+      alt: "A boy in a number 10 shirt running onto the ball during a youth match",
+      credit: "Alliance Football Club",
+      creditUrl: "https://unsplash.com/photos/2g7I-elXbl4",
+      focus: "42% 42%",
+    },
     title: "How to Coach U12 Soccer: A First-Time Coach's Guide",
     description:
       "Coaching 10 and 11 year olds? How U12 9v9 works, practice length, what to teach (passing, defending together, winning the ball back) and game-day tips.",

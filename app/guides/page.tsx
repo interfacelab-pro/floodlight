@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { pageMeta } from "@/lib/seo";
 import { GUIDES } from "@/lib/coaching/guides";
-import { getAgeGroup } from "@/lib/coaching/ages";
 import JsonLd from "@/components/JsonLd";
 import ArticleCard from "@/components/articles/ArticleCard";
+import GuideCard from "@/components/articles/GuideCard";
 import { isLive, visibleArticles } from "@/lib/articles";
 
 const BASE = "https://playfloodlight.com";
@@ -43,27 +43,10 @@ export default function GuidesPage() {
           coaches make. Ten minutes to read, and written for parents, not pro coaches.
         </p>
 
-        <div className="mt-10 grid gap-4 md:grid-cols-2">
-          {GUIDES.map((g) => {
-            const a = getAgeGroup(g.age);
-            return (
-              <a
-                key={g.slug}
-                href={`/guides/${g.slug}`}
-                className="group flex flex-col rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-6 transition-transform hover:-translate-y-1 sm:p-8"
-              >
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="font-[family-name:var(--font-display)] text-5xl font-extrabold text-[var(--pitch)]">{a.label}</span>
-                  <span className="text-sm font-bold text-[var(--muted)]">{a.years} · plays {a.gameFormat}</span>
-                </div>
-                <h2 className="mt-4 font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight group-hover:underline">
-                  How to coach {a.label} soccer
-                </h2>
-                <p className="mt-2 flex-1 text-[var(--muted)]">{g.quickAnswer.split(". ").slice(0, 2).join(". ")}.</p>
-                <span className="mt-5 font-bold text-[var(--pitch)]">Read the {a.label} guide →</span>
-              </a>
-            );
-          })}
+        <div className="mt-10 grid gap-5 md:grid-cols-2">
+          {GUIDES.map((g) => (
+            <GuideCard key={g.slug} guide={g} heading="h2" />
+          ))}
         </div>
 
         {articles.length > 0 && (
