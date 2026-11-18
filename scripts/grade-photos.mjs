@@ -36,6 +36,14 @@ const SETS = {
     ["brave-on-ball", 1600, [50, 40]],
     ["welcome-letter", 1600, [50, 50]],
   ],
+  // One photo per age guide (lib/coaching/guides.ts): its card on /guides, the top of its page
+  // and its link preview. Run with: ... public/photos/guides <preview.jpg> guides
+  guides: [
+    ["guide-u6", 1600, [45, 55]],
+    ["guide-u8", 1600, [50, 55]],
+    ["guide-u10", 1600, [55, 25]],
+    ["guide-u12", 1600, [42, 42]],
+  ],
 };
 const jobs = SETS[set];
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
