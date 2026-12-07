@@ -287,7 +287,7 @@ export default async function GuidePage({ params }: { params: Params }) {
       <section className="border-t border-[var(--line)] bg-[var(--surface-2)]">
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className={H2}>Favourite {age.label} drills</h2>
+            <h2 className={H2}>Favorite {age.label} drills</h2>
             <a href="/drills" className="font-bold text-[var(--pitch)] underline decoration-[var(--cone)] decoration-2 underline-offset-4">
               See all {DRILLS.length} drills
             </a>

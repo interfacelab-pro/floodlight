@@ -291,6 +291,37 @@ function Layout({ kind }: { kind: DiagramKind }) {
           <Arrow d="M152 45 L 106 44" kind="pass" />
         </Field>
       );
+    case "castle":
+      return (
+        <Field>
+          <circle cx="100" cy="65" r="34" fill="none" stroke="#fff" strokeOpacity="0.7" strokeDasharray="3 3" />
+          {([[100, 31], [134, 65], [100, 99], [66, 65]] as P[]).map((c, i) => <Cone key={i} at={c} size={4} />)}
+          <Cone at={[100, 66]} size={10} />
+          <circle cx="100" cy="54" r="2.6" fill="#fff" stroke="#16241b" strokeWidth="0.7" />
+          <Player at={[84, 80]} team="b" />
+          {([[38, 32], [162, 30], [34, 100], [166, 102]] as P[]).map((p, i) => (
+            <g key={i}>
+              <Player at={p} />
+              <Ball at={[p[0] + (p[0] < 100 ? 8 : -8), p[1] + 3]} />
+            </g>
+          ))}
+          <Arrow d="M48 36 L 90 58" kind="pass" />
+          <Arrow d="M156 33 C 140 40, 125 46, 110 58" />
+        </Field>
+      );
+    case "spots":
+      return (
+        <Field>
+          {corners(10).map((c, i) => <Cone key={i} at={c} />)}
+          {([[42, 34], [82, 28], [124, 36], [58, 70], [100, 64], [142, 72], [44, 102], [90, 100]] as P[]).map((p, i) => (
+            <g key={i}>
+              <Player at={p} />
+              <Ball at={[p[0] + 7, p[1] + 4]} />
+            </g>
+          ))}
+          <Player at={[166, 102]} team="coach" />
+        </Field>
+      );
     case "lines":
       return (
         <Field>

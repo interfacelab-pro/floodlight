@@ -18,6 +18,8 @@ export type DiagramKind =
   | "endzones"
   | "four-goals"
   | "targets"
+  | "castle"
+  | "spots"
   | "lines";
 
 export interface Drill {
