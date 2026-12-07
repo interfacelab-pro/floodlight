@@ -53,3 +53,6 @@ next-env.d.ts
 
 # Private analytics exports (never publish)
 /private-reports/
+
+# paid products built by scripts/season-pack (never commit or serve these)
+/products/
