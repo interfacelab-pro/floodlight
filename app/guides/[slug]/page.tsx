@@ -109,34 +109,16 @@ export default async function GuidePage({ params }: { params: Params }) {
     publisher: { "@id": `${BASE}/#organization` },
     about: `Coaching ${age.label} youth soccer (${age.years.toLowerCase()})`,
   };
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: BASE },
-      { "@type": "ListItem", position: 2, name: "Coaching guides", item: `${BASE}/guides` },
-      { "@type": "ListItem", position: 3, name: `How to coach ${age.label} soccer`, item: url },
-    ],
-  };
 
   return (
     <div className="paper-grain">
       <JsonLd data={article} />
-      <JsonLd data={breadcrumbs} />
       <JsonLd data={faqJsonLd(g.faqs)} />
 
       {/* ── Header ── */}
       <header className="mx-auto max-w-6xl px-4 pb-10 pt-8 sm:px-6 sm:pt-12">
-        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-[var(--muted)]">
-          <a href="/guides" className="hover:text-[var(--foreground)]">Coaching guides</a>
-          <span className="mx-2">/</span>
-          <span className="text-[var(--foreground)]">{age.label}</span>
-        </nav>
         {/* Title, then a big photo, then the answer: the same order as the article pages. */}
-        <p className="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">
-          {age.label} guide · {age.years}
-        </p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-[40px] font-extrabold leading-[1.02] tracking-tight sm:text-[56px]">
+        <h1 className="font-[family-name:var(--font-display)] text-[40px] font-extrabold leading-[1.02] tracking-tight sm:text-[56px]">
           How to coach {age.label} soccer
         </h1>
         <figure className="-mx-4 mt-7 sm:mx-0">
@@ -316,7 +298,7 @@ export default async function GuidePage({ params }: { params: Params }) {
         </div>
       </section>
 
-      <FaqSection faqs={g.faqs} title={`${age.label} soccer: common questions.`} eyebrow="Questions" />
+      <FaqSection faqs={g.faqs} title={`${age.label} soccer: common questions.`} />
 
       {/* ── Articles for this age ── */}
       {ageArticles.length > 0 && (

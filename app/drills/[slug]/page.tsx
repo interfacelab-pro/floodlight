@@ -22,7 +22,6 @@ import JsonLd from "@/components/JsonLd";
 import AffiliateNote from "@/components/AffiliateNote";
 import { AFFILIATE_REL, GEAR, gearForPackingList, gearLink } from "@/lib/affiliate";
 
-const BASE = "https://playfloodlight.com";
 
 type Params = Promise<{ slug: string }>;
 
@@ -62,7 +61,6 @@ export default async function DrillPage({ params }: { params: Params }) {
   const related = relatedDrills(d);
   const planLink = planLinkFor(d);
   const drillGear = gearForPackingList(d.equipment, d.ages.includes("u6") || d.ages.includes("u8") ? 3 : 4).filter((k) => k !== "pump");
-  const url = `${BASE}/drills/${d.slug}`;
 
   const facts: [string, string, string][] = [
     ["Ages", ageRange(d), yearsText(d)],
@@ -83,36 +81,17 @@ export default async function DrillPage({ params }: { params: Params }) {
       ...d.steps.map((s, i) => ({ "@type": "HowToStep", name: `Step ${i + 1}`, text: s })),
     ],
   };
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: BASE },
-      { "@type": "ListItem", position: 2, name: "Soccer drills", item: `${BASE}/drills` },
-      { "@type": "ListItem", position: 3, name: d.name, item: url },
-    ],
-  };
 
   return (
     <div className="paper-grain">
       <JsonLd data={howTo} />
-      <JsonLd data={breadcrumbs} />
       <JsonLd data={faqJsonLd(faqs)} />
 
       <div className="mx-auto max-w-6xl px-4 pb-14 pt-8 sm:px-6 sm:pt-12">
-        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-[var(--muted)] print:hidden">
-          <a href="/drills" className="hover:text-[var(--foreground)]">Soccer drills</a>
-          <span className="mx-2">/</span>
-          <span className="text-[var(--foreground)]">{d.name}</span>
-        </nav>
-
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.15fr_1fr]">
+        <div className="grid gap-10 lg:grid-cols-[1.15fr_1fr]">
           {/* ── Left: the drill ── */}
           <div>
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">
-              Youth soccer {PHASE_LABEL[d.phase].one}
-            </p>
-            <h1 className="mt-2 font-[family-name:var(--font-display)] text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl">
+            <h1 className="font-[family-name:var(--font-display)] text-5xl font-extrabold leading-[0.98] tracking-tight sm:text-6xl">
               {d.name}
             </h1>
             <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">{drillIntro(d)}</p>
@@ -227,7 +206,7 @@ export default async function DrillPage({ params }: { params: Params }) {
       </div>
 
       <div className="border-t border-[var(--line)] bg-[var(--surface-2)]">
-        <FaqSection faqs={faqs} title={`${d.name}: common questions.`} eyebrow="Questions" />
+        <FaqSection faqs={faqs} title={`${d.name}: common questions.`} />
       </div>
 
       <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 print:hidden">

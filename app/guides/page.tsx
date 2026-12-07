@@ -34,8 +34,7 @@ export default function GuidesPage() {
     <div className="paper-grain">
       <JsonLd data={itemList} />
       <div className="mx-auto max-w-6xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Coaching guides</p>
-        <h1 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+        <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
           Just said yes to coaching? Start with your age group.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">
@@ -51,8 +50,7 @@ export default function GuidesPage() {
 
         {articles.length > 0 && (
           <section className="mt-20">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Answers for new coaches</p>
-            <h2 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+            <h2 className="max-w-3xl font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
               Rules, positions and the problems every team has.
             </h2>
             <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">

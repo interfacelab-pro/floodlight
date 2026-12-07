@@ -54,8 +54,7 @@ export default function PlayingTimePage() {
       <JsonLd data={faqJsonLd(FAQS)} />
       <div className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
         <div className="print:hidden">
-          <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Playing time planner</p>
-          <h1 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+          <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
             Fair minutes for every kid, sorted before kick-off.
           </h1>
           <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">
@@ -68,7 +67,7 @@ export default function PlayingTimePage() {
         </div>
       </div>
       <div className="border-t border-[var(--line)] bg-[var(--surface-2)] print:hidden">
-        <FaqSection faqs={FAQS} title="Playing time, fairly." eyebrow="Questions" />
+        <FaqSection faqs={FAQS} title="Playing time, fairly." />
       </div>
     </div>
   );
