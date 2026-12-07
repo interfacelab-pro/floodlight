@@ -9,7 +9,7 @@ export default function DrillCard({ drill }: { drill: Drill }) {
       href={`/drills/${drill.slug}`}
       className="group flex flex-col overflow-hidden rounded-3xl border border-[var(--line)] bg-[var(--surface)] transition-transform hover:-translate-y-1"
     >
-      <DrillDiagram kind={drill.diagram} title={drill.name} />
+      <DrillDiagram slug={drill.slug} title={drill.name} />
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-[family-name:var(--font-display)] text-2xl font-extrabold tracking-tight group-hover:underline">
           {drill.name}

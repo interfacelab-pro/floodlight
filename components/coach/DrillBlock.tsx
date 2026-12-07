@@ -32,7 +32,7 @@ export default function DrillBlock({ drill, label, start, minutes, note, action 
       <div className="grid gap-5 p-5 md:grid-cols-[1fr_15rem] print:block print:px-0 print:after:clear-both print:after:block print:after:content-['']">
         {/* First in the page order: shows first on phones, floats right when printed, right column on desktop. */}
         <aside className="print-break-avoid space-y-3 md:col-start-2 md:row-start-1 print:float-right print:mb-2 print:ml-5 print:w-48">
-          <DrillDiagram kind={drill.diagram} title={drill.name} className="rounded-xl" />
+          <DrillDiagram slug={drill.slug} title={drill.name} className="rounded-xl" />
           <div className="text-sm">
             <p><span className="font-bold">Space:</span> {drill.space}</p>
             <p className="mt-1"><span className="font-bold">You need:</span> <span className="text-[var(--muted)]">{drill.equipment.join(", ")}</span></p>

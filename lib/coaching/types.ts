@@ -3,25 +3,6 @@ export type Focus = "dribbling" | "passing" | "shooting" | "defending" | "fun";
 export type Phase = "warmup" | "activity" | "game";
 export type SessionLength = 45 | 60 | 75;
 
-/** Which picture to draw for a drill. Each kind is a reusable field layout. */
-export type DiagramKind =
-  | "box"
-  | "gates"
-  | "halves"
-  | "lanes"
-  | "channels"
-  | "pairs"
-  | "circle"
-  | "triangle"
-  | "one-goal"
-  | "two-goals"
-  | "endzones"
-  | "four-goals"
-  | "targets"
-  | "castle"
-  | "spots"
-  | "lines";
-
 export interface Drill {
   slug: string;
   name: string;
@@ -39,7 +20,6 @@ export interface Drill {
   coachSays: string[];
   easier: string;
   harder: string;
-  diagram: DiagramKind;
 }
 
 export interface AgeGroup {

@@ -8,7 +8,16 @@
  */
 import { renderToStaticMarkup } from "react-dom/server";
 import { Fragment, type CSSProperties, type ReactNode } from "react";
-import DrillDiagram from "@/components/coach/DrillDiagram";
+import DrillDiagram, { hasScene } from "@/components/coach/DrillDiagram";
+import {
+  Ball,
+  Coach as DgCoach,
+  Cone as DgCone,
+  Move,
+  Player,
+  THEME_VARS,
+  type P,
+} from "@/components/coach/diagram-kit";
 import { DRILLS } from "@/lib/coaching/drills";
 import { FOCUS_OPTIONS, getAgeGroup } from "@/lib/coaching/ages";
 import {
@@ -30,20 +39,28 @@ import { SIDELINE, buildCheck } from "./sideline";
 
 // Stop the build if any drill is missing its short sideline wording or a line runs long.
 buildCheck();
+// Stop the build if any drill has no picture of its own.
+const noPicture = DRILLS.filter((d) => !hasScene(d.slug)).map((d) => d.slug);
+if (noPicture.length)
+  throw new Error(
+    `Drills with no picture in components/coach/drill-scenes.tsx: ${noPicture.join(", ")}`,
+  );
 
 export const AGES: Age[] = ["u6", "u8", "u10", "u12"];
 
 /** Typical roster used for the bag lists. */
 const ROSTER: Record<Age, number> = { u6: 8, u8: 8, u10: 12, u12: 14 };
-/** Squad sizes that get a ready-made playing-time chart, grouped by printed page. */
+/** Squad sizes that get a ready-made playing-time chart, grouped by printed page. Two to a page keeps the rows tall enough to write names in. */
 const CHART_PAGES: Record<Age, number[][]> = {
   u6: [
-    [5, 6, 7],
-    [8, 9, 10],
+    [5, 6],
+    [7, 8],
+    [9, 10],
   ],
   u8: [
-    [5, 6, 7],
-    [8, 9, 10],
+    [5, 6],
+    [7, 8],
+    [9, 10],
   ],
   u10: [
     [8, 9],
@@ -83,6 +100,15 @@ const SLOT_INK: Record<string, string> = {
   "Activity 2": "#5545c2",
   "Game time": "#b3304f",
   "Swap-in": "#1d5a34",
+};
+
+/** Pale shade of each slot color, behind the line to say. */
+const SLOT_TINT: Record<string, string> = {
+  "Warm-up": "#fdeadd",
+  "Activity 1": "#e2f3e7",
+  "Activity 2": "#ebe8fc",
+  "Game time": "#fbe4ea",
+  "Swap-in": "#e1ecd9",
 };
 
 const PHASE_LABEL: Record<Drill["phase"], string> = {
@@ -212,7 +238,7 @@ function Page({
   className?: string;
 }) {
   return (
-    <section className={`page ${className}`} data-page={n}>
+    <section className={`page ${className}`} data-page={n} id={`p${n}`}>
       <header className="ph">
         <span>{kicker}</span>
         <span>{section}</span>
@@ -221,21 +247,12 @@ function Page({
       <footer className="pf">
         <Wordmark size={8.5} />
         <span>
-          More practices and free coaching tools at playfloodlight.com
+          More practices and free coaching tools at{" "}
+          <a href="https://playfloodlight.com">playfloodlight.com</a>
         </span>
         <span className="pn">{n}</span>
       </footer>
     </section>
-  );
-}
-
-function Tag({ label, extra }: { label: string; extra?: string }) {
-  const c = SLOT_COLOR[label] ?? SLOT_COLOR["Swap-in"];
-  return (
-    <span className="tag" style={{ background: c.bg, color: c.fg }}>
-      {label}
-      {extra ? ` · ${extra}` : ""}
-    </span>
   );
 }
 
@@ -244,7 +261,11 @@ function NeedIcon({ text }: { text: string }) {
   const t = text.toLowerCase();
   const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.4 };
   let shape: ReactNode;
-  if (/yard|\byd\b|space|field|area|half|grid|channel|lane|box|triangle/.test(t))
+  const thing = /ball|cone|disc|marker|goal|net|pinnie/.test(t);
+  if (
+    /yard|\byd\b/.test(t) ||
+    (!thing && /space|field|area|half|grid|channel|lane|box|triangle/.test(t))
+  )
     shape = (
       <>
         <rect x="1.5" y="3" width="13" height="10" rx="1" {...stroke} />
@@ -279,12 +300,16 @@ function NeedIcon({ text }: { text: string }) {
   );
 }
 
+/** Letters that point at the parts of the example card on the "How it works" page. */
+const CALLOUTS = "ABCDEFGH";
+
 function DrillCard({
   drill,
   label,
   minutes,
   start,
   back,
+  callouts = false,
 }: {
   drill: Drill;
   label: string;
@@ -292,75 +317,117 @@ function DrillCard({
   start?: number;
   /** Week this drill first appeared, if the team has played it before. */
   back?: number;
+  /** Show the A–H letters used on the "How it works" page. */
+  callouts?: boolean;
 }) {
   const color = (SLOT_COLOR[label] ?? SLOT_COLOR["Swap-in"]).bg;
   const ink = SLOT_INK[label] ?? SLOT_INK["Swap-in"];
+  const tint = SLOT_TINT[label] ?? SLOT_TINT["Swap-in"];
   const timed = start != null && minutes != null;
   const side = SIDELINE[drill.slug];
+  const co = (i: number) =>
+    callouts ? <i className="co">{CALLOUTS[i]}</i> : null;
   return (
     <article
       className="drill"
-      style={{ "--slot": color, "--slot-ink": ink } as CSSProperties}
+      style={
+        { "--slot": color, "--slot-ink": ink, "--slot-tint": tint } as CSSProperties
+      }
     >
       <header className="dh">
         <div className="when">
+          {co(0)}
           <b className={timed ? undefined : "word"}>
             {timed ? clock(start) : PHASE_LABEL[drill.phase]}
           </b>
           <span>{timed ? label : "Swap-in"}</span>
           {timed ? <span>{minutes} min</span> : null}
         </div>
-        <div>
+        <div className="what">
+          {co(1)}
           <h3>
             {drill.name}
             {back ? <span className="again">Back from week {back}</span> : null}
           </h3>
           <p className="sum">{side.sum}</p>
         </div>
+        <p className="hit">
+          {co(7)}
+          <span className="box" />
+          Kids loved it
+        </p>
       </header>
       <div className="db">
         <div className="setup">
           <div className="diagram">
-            <DrillDiagram kind={drill.diagram} title={drill.name} />
+            {co(2)}
+            <DrillDiagram slug={drill.slug} title={drill.name} theme="paper" />
           </div>
-          <ul className="need">
-            {side.gear.map((e) => (
-              <li key={e}>
-                <NeedIcon text={e} />
-                {e}
-              </li>
-            ))}
-          </ul>
+          <div className="gear">
+            {co(3)}
+            <ul className="need">
+              {side.gear.map((e) => (
+                <li key={e}>
+                  <NeedIcon text={e} />
+                  {e}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div className="run">
-          <ol className="steps">
-            {side.steps.map((s, i) => (
-              <li key={i}>{s}</li>
-            ))}
-          </ol>
-          <dl className="adj">
-            <div className="say">
-              <dt>Say</dt>
-              <dd>“{side.say}”</dd>
-            </div>
-            <div>
-              <dt>Too hard?</dt>
-              <dd>{side.easier}</dd>
-            </div>
-            <div>
-              <dt>Too easy?</dt>
-              <dd>{side.harder}</dd>
-            </div>
-          </dl>
+          <div className="do">
+            {co(4)}
+            <ol className="steps">
+              {side.steps.map((s, i) => (
+                <li key={i}>{s}</li>
+              ))}
+            </ol>
+          </div>
+          <div className="say">
+            {co(5)}
+            <span>Say</span>
+            <p>“{side.say}”</p>
+          </div>
+          <div className="change">
+            {co(6)}
+            <dl className="adj">
+              <div>
+                <dt>Too hard?</dt>
+                <dd>{side.easier}</dd>
+              </div>
+              <div>
+                <dt>Too easy?</dt>
+                <dd>{side.harder}</dd>
+              </div>
+            </dl>
+          </div>
         </div>
       </div>
     </article>
   );
 }
 
+function Drop() {
+  return (
+    <svg className="drop" viewBox="0 0 12 14" aria-hidden="true">
+      <path
+        d="M6 1C6 1 1.6 6.2 1.6 9a4.4 4.4 0 0 0 8.8 0C10.4 6.2 6 1 6 1z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+const listOf = (xs: string[]) =>
+  xs.length > 1
+    ? `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`
+    : (xs[0] ?? "");
+
 function Timeline({ plan }: { plan: Plan }) {
   const total = plan.blocks.reduce((t, b) => t + b.minutes, 0);
-  const breaks = plan.blocks.filter((b) => b.type === "break");
+  const water = plan.blocks.filter((b) => b.label === "Water break");
+  const huddle = plan.blocks.find((b) => b.label === "Huddle");
   return (
     <div className="timeline">
       <div className="strip">
@@ -370,7 +437,7 @@ function Timeline({ plan }: { plan: Plan }) {
           return (
             <div
               key={i}
-              className="blk"
+              className={wide ? "blk" : "blk slim"}
               style={{ flex: b.minutes, background: c.bg, color: c.fg }}
             >
               {wide ? (
@@ -378,6 +445,8 @@ function Timeline({ plan }: { plan: Plan }) {
                   <b>{b.label}</b>
                   <span>{b.minutes} min</span>
                 </>
+              ) : b.label === "Water break" ? (
+                <Drop />
               ) : null}
             </div>
           );
@@ -392,9 +461,14 @@ function Timeline({ plan }: { plan: Plan }) {
         <span className="end">{clock(total)}</span>
       </div>
       <p className="tl-note">
-        {breaks
-          .map((b) => `${b.label} at ${clock(b.start)} (${b.minutes} min)`)
-          .join(" · ")}
+        {water.length ? (
+          <>
+            <Drop /> Water {water.length === 1 ? "break" : "breaks"} at{" "}
+            {listOf(water.map((b) => clock(b.start)))} ·{" "}
+          </>
+        ) : null}
+        {huddle ? `Huddle at ${clock(huddle.start)} · ` : ""}
+        Times count from the start of practice
       </p>
     </div>
   );
@@ -405,12 +479,125 @@ const drillBlocks = (plan: Plan) =>
     (b): b is Extract<PlanBlock, { type: "drill" }> => b.type === "drill",
   );
 
-function Lines({ n }: { n: number }) {
+/**
+ * Lines to write on. With `auto` the page adds as many as fit the room left
+ * (see the script in doc()), so a page never ends in a blank gap.
+ */
+function Lines({ n = 1, auto = false }: { n?: number; auto?: boolean }) {
   return (
-    <div className="lines">
-      {Array.from({ length: n }).map((_, i) => (
+    <div className={auto ? "lines auto" : "lines"}>
+      {Array.from({ length: auto ? 0 : n }).map((_, i) => (
         <div key={i} />
       ))}
+    </div>
+  );
+}
+
+/** A field with a label and a line to write on. */
+function Field({ label }: { label: string }) {
+  return (
+    <span>
+      {label} <i />
+    </span>
+  );
+}
+
+function KeySwatch({ w = 34, children }: { w?: number; children: ReactNode }) {
+  return (
+    <svg
+      className="ks"
+      viewBox={`0 0 ${w} 14`}
+      style={{ ...THEME_VARS.paper, width: `${w * 0.92}pt` }}
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+/** What the shapes and lines in the drill pictures mean. */
+function DiagramKey() {
+  const line: P[] = [
+    [1, 7],
+    [33, 7],
+  ];
+  return (
+    <div className="key">
+      <span className="label">Reading the pictures</span>
+      <ul>
+        <li>
+          <KeySwatch w={14}>
+            <Player at={[7, 7]} />
+          </KeySwatch>
+          <span>
+            <b>Your players</b>
+          </span>
+        </li>
+        <li>
+          <KeySwatch w={14}>
+            <Player at={[7, 7]} team="b" />
+          </KeySwatch>
+          <span>
+            <b>The other team</b>, a defender or a tagger
+          </span>
+        </li>
+        <li>
+          <KeySwatch w={14}>
+            <Player at={[7, 7]} team="c" />
+          </KeySwatch>
+          <span>
+            <b>A third team</b>, or players waiting
+          </span>
+        </li>
+        <li>
+          <KeySwatch w={14}>
+            <DgCoach at={[7, 7]} />
+          </KeySwatch>
+          <span>
+            <b>You</b>, the coach
+          </span>
+        </li>
+        <li>
+          <KeySwatch w={14}>
+            <DgCone at={[7, 8]} />
+          </KeySwatch>
+          <span>
+            <b>Cone</b>
+          </span>
+        </li>
+        <li>
+          <KeySwatch w={14}>
+            <Ball at={[7, 7]} />
+          </KeySwatch>
+          <span>
+            <b>Ball</b>
+          </span>
+        </li>
+        <li>
+          <KeySwatch>
+            <Move pts={line} />
+          </KeySwatch>
+          <span>
+            <b>Dribble</b>: moving with the ball
+          </span>
+        </li>
+        <li>
+          <KeySwatch>
+            <Move kind="pass" pts={line} />
+          </KeySwatch>
+          <span>
+            <b>Pass or shot</b>: the ball travels
+          </span>
+        </li>
+        <li>
+          <KeySwatch>
+            <Move kind="run" pts={line} />
+          </KeySwatch>
+          <span>
+            <b>Run</b>: moving without the ball
+          </span>
+        </li>
+      </ul>
     </div>
   );
 }
@@ -496,36 +683,37 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
   const guide = guideFor(age);
   const { weeks, swapIns } = seasonPlans(age);
   const kicker = `${g.label} Season Pack`;
+  const years = g.years.toLowerCase();
   const pages: PageDef[] = [];
 
-  // 2. Start here
+  // Start here
   pages.push({
     toc: "Start here",
     render: (n, ctx) => (
       <Page n={n} kicker={kicker} section="Start here">
         <h1>You said yes. Here’s your season.</h1>
         <p className="lede">
-          This pack covers the whole season for {g.label} (
-          {g.years.toLowerCase()}): what to do before the first practice, eight
-          ready-to-run practices, and what to bring on game day. You don’t need
-          to know soccer. Follow the page.
+          This pack covers the whole season for {g.label} ({years}): what to do
+          before the first practice, eight ready-to-run practices, and what to
+          bring on game day. You don’t need to know soccer. Follow the page.
         </p>
         <div className="steps3">
           <div>
             <span className="num">1</span>
             <h3>Before the season</h3>
             <p>
-              Read about your players on page {ctx.pageOf("Your players")}, tick
-              off the checklist on page {ctx.pageOf("Checklist")} and send the
-              parent email on page {ctx.pageOf("Parent email")}.
+              Read about your players on page {ctx.pageOf("Your players")}, work
+              through the checklist on page {ctx.pageOf("Checklist")} and send
+              the parent email on page {ctx.pageOf("Parent email")}.
             </p>
           </div>
           <div>
             <span className="num">2</span>
             <h3>Every week</h3>
             <p>
-              Print that week’s two pages the night before. Arrive 15 minutes
-              early, set out the cones, and follow the times on the page.
+              Print that week’s two pages on one sheet, front and back. Arrive
+              15 minutes early, set out the cones, and follow the times on the
+              page.
             </p>
           </div>
           <div>
@@ -543,16 +731,20 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
           {[
             [
               "Your players",
-              `What ${g.years.toLowerCase().replace("ages ", "")}-year-olds are like, and what to teach`,
+              `What ${years.replace("ages ", "")}-year-olds are like, and what to teach`,
             ],
-            ["Season at a glance", "The eight weeks on one page"],
+            [
+              "Season at a glance",
+              "The eight weeks, your game schedule and the games they loved",
+            ],
             [
               "Checklist",
               "Before the season, before practice one, before game one",
             ],
+            ["How it works", "How to read a practice page, and how to print it"],
             ...weeks.map((w) => [
               `Week ${w.week.week}`,
-              `${w.week.theme}: ${w.week.idea}`,
+              `${w.week.theme}${/[?!]$/.test(w.week.theme) ? "" : ":"} ${w.week.idea}`,
             ]),
             [
               "Swap-in games",
@@ -562,7 +754,8 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             ["Playing time", "Fair subs, already worked out"],
             ["Game day sheet", "Fill in one per game"],
             ["Roster", "Players and parent contacts"],
-            ["Parent email", "Copy, fill in the blanks, send"],
+            ["Snack sign-up", "One family per game, and a helper at practice"],
+            ["Parent email", "A welcome email and two texts, ready to send"],
             ["What if", "Fixes for the moments that go wrong"],
             ["Blank practice plan", "Make your own"],
             ["Awards", "End-of-season ideas and a certificate"],
@@ -570,9 +763,11 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             .filter(([t]) => ctx.has(t))
             .map(([t, d]) => (
               <li key={t}>
-                <span className="t">{t}</span>
-                <span className="d">{d}</span>
-                <span className="p">{ctx.pageOf(t)}</span>
+                <a href={`#p${ctx.pageOf(t)}`}>
+                  <span className="t">{t}</span>
+                  <span className="d">{d}</span>
+                  <span className="p">{ctx.pageOf(t)}</span>
+                </a>
               </li>
             ))}
         </ol>
@@ -580,13 +775,15 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
     ),
   });
 
-  // 3. Your players
+  // Your players
   pages.push({
     toc: "Your players",
     render: (n) => (
-      <Page n={n} kicker={kicker} section="Your players">
-        <h1>Coaching {g.label}</h1>
-        <p className="lede">{guide.quickAnswer}</p>
+      <Page n={n} kicker={kicker} section="Your players" className="spread">
+        <div>
+          <h1>Coaching {g.label}</h1>
+          <p className="lede">{guide.quickAnswer}</p>
+        </div>
         <div className="facts">
           {guide.facts.map((f) => (
             <div key={f.label}>
@@ -599,7 +796,7 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
           <span className="label">The big idea</span>
           <p>{g.bigIdea}</p>
         </div>
-        <div className="two">
+        <div className="two players">
           <div>
             <h3>What they’re like</h3>
             <ul className="dots">
@@ -626,133 +823,178 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             </dl>
           </div>
         </div>
-        <h3 className="mt-s">Mistakes almost every new coach makes</h3>
-        <dl className="mistakes">
-          {guide.mistakes.map((m) => (
-            <div key={m.title}>
-              <dt>{m.title}</dt>
-              <dd>{m.body}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mistakes-box">
+          <h3>Mistakes almost every new coach makes</h3>
+          <dl className="mistakes">
+            {guide.mistakes.map((m) => (
+              <div key={m.title}>
+                <dt>{m.title}</dt>
+                <dd>{m.body}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </Page>
     ),
   });
 
-  // 4. Season at a glance
+  // Season at a glance
   pages.push({
     toc: "Season at a glance",
     render: (n, ctx) => (
       <Page n={n} kicker={kicker} section="Season at a glance">
         <h1>Eight weeks on one page</h1>
         <p className="lede">
-          Each week builds on the last. Write your practice dates in, then stick
-          this page inside your coach bag. Week 8 brings back the games your
-          team liked best, so make a note when a game is a hit.
+          Each week builds on the last. Write in your practice dates and your
+          games, and keep this page at the front of your binder. Week 8 brings
+          back the games your team liked best, so note the hits as you go.
         </p>
-        <table className="season">
-          <thead>
-            <tr>
-              <th>Week</th>
-              <th>Date</th>
-              <th>Theme</th>
-              <th>What it’s about</th>
-              <th>Page</th>
-            </tr>
-          </thead>
-          <tbody>
-            {weeks.map((w) => (
-              <tr key={w.week.week}>
-                <td className="wk">{w.week.week}</td>
-                <td className="blank" />
-                <td>
-                  <b>{w.week.theme}</b>
-                  <span className="focus">{focusLabel(w.week.focus)}</span>
-                </td>
-                <td>
-                  {w.week.idea}
-                  <span className="games">
-                    {drillBlocks(w.plan)
-                      .map((b) => b.drill.name)
-                      .join(" · ")}
-                  </span>
-                </td>
-                <td className="pg">{ctx.pageOf(`Week ${w.week.week}`)}</td>
+        <div className="grow col season-wrap">
+          <table className="season">
+            <thead>
+              <tr>
+                <th>Week</th>
+                <th>Date</th>
+                <th>Theme</th>
+                <th>What it’s about</th>
+                <th>Page</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <div className="note-box">
-          <span className="label">Games they loved</span>
-          <Lines n={3} />
+            </thead>
+            <tbody>
+              {weeks.map((w) => (
+                <tr key={w.week.week}>
+                  <td className="wk">{w.week.week}</td>
+                  <td className="blank">
+                    <i />
+                  </td>
+                  <td className="th">
+                    <b>{w.week.theme}</b>
+                    <span className="focus">{focusLabel(w.week.focus)}</span>
+                  </td>
+                  <td>
+                    {w.week.idea}
+                    <span className="games">
+                      {drillBlocks(w.plan)
+                        .map((b) => b.drill.name)
+                        .join(" · ")}
+                    </span>
+                  </td>
+                  <td className="pg">
+                    <a href={`#p${ctx.pageOf(`Week ${w.week.week}`)}`}>
+                      {ctx.pageOf(`Week ${w.week.week}`)}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="under">
+          <div>
+            <span className="label">Our games</span>
+            <table className="grid sched">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Opponent</th>
+                  <th>Field</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Array.from({ length: 8 }).map((_, i) => (
+                  <tr key={i}>
+                    <td />
+                    <td />
+                    <td />
+                    <td />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="col">
+            <span className="label">Games they loved</span>
+            <Lines auto />
+          </div>
         </div>
       </Page>
     ),
   });
 
-  // 5. Checklist + bag
+  // Checklist + bag
   pages.push({
     toc: "Checklist",
     render: (n, ctx) => (
       <Page n={n} kicker={kicker} section="Checklist">
         <h1>Before the first whistle</h1>
-        <div className="two">
-          <div>
-            <h3>Before the season</h3>
-            <ul className="checks">
-              <Check>
-                Find your league’s rules: game format, game length, sub rules
-                and heading rule.
-              </Check>
-              <Check>
-                Get your roster and every parent’s contact details from the
-                league. Fill in page {ctx.pageOf("Roster")}.
-              </Check>
-              <Check>
-                Finish any background check or safety course your league needs.
-              </Check>
-              <Check>
-                Ask one parent to be your assistant coach. You’ll want a second
-                adult at every practice.
-              </Check>
-              <Check>
-                Send the welcome email to parents (page{" "}
-                {ctx.pageOf("Parent email")}).
-              </Check>
-            </ul>
-            <h3 className="mt-s">Before practice one</h3>
-            <ul className="checks">
-              <Check>Pack your coach bag (list on the right).</Check>
-              <Check>
-                Print week 1 (page {ctx.pageOf("Week 1")}) and read it once.
-              </Check>
-              <Check>
-                Check where you’re practicing and how much space you get.
-              </Check>
-              <Check>
-                Learn names. Masking tape on shirts works on day one.
-              </Check>
-              <Check>Plan to arrive 15 minutes early to set out cones.</Check>
-            </ul>
-            <h3 className="mt-s">Before game one</h3>
-            <ul className="checks">
-              <Check>
-                Print the playing-time charts (page {ctx.pageOf("Playing time")}
-                ) and a game day sheet.
-              </Check>
-              <Check>
-                Confirm kit colors, game time, field and arrival time with
-                parents.
-              </Check>
-              <Check>Pick a 10-minute warm-up the kids already know.</Check>
-              <Check>Sort out a snack rota, if your league does snacks.</Check>
-              <Check>
-                Choose one simple goal for the team, like “Try a move to beat
-                someone.”
-              </Check>
-            </ul>
+        <div className="two grow checklist">
+          <div className="col spread">
+            <div>
+              <h3>Before the season</h3>
+              <ul className="checks">
+                <Check>
+                  Find your league’s rules: game format, game length, sub rules
+                  and heading rule.
+                </Check>
+                <Check>
+                  Get your roster and every parent’s contact details from the
+                  league. Fill in page {ctx.pageOf("Roster")}.
+                </Check>
+                <Check>
+                  Finish any background check or safety course your league
+                  needs.
+                </Check>
+                <Check>
+                  Ask one parent to be your assistant coach. You’ll want a
+                  second adult at every practice.
+                </Check>
+                <Check>
+                  Send the welcome email to parents (page{" "}
+                  {ctx.pageOf("Parent email")}).
+                </Check>
+              </ul>
+            </div>
+            <div>
+              <h3>Before practice one</h3>
+              <ul className="checks">
+                <Check>Pack your coach bag (list on the right).</Check>
+                <Check>
+                  Print week 1 (page {ctx.pageOf("Week 1")}) and read it once.
+                </Check>
+                <Check>
+                  Check where you’re practicing and how much space you get.
+                </Check>
+                <Check>
+                  Learn names. Masking tape on shirts works on day one.
+                </Check>
+                <Check>Plan to arrive 15 minutes early to set out cones.</Check>
+              </ul>
+            </div>
+            <div>
+              <h3>Before game one</h3>
+              <ul className="checks">
+                <Check>
+                  Print the playing-time charts (page{" "}
+                  {ctx.pageOf("Playing time")}) and a game day sheet.
+                </Check>
+                <Check>
+                  Confirm uniform colors, game time, field and arrival time
+                  with parents.
+                </Check>
+                <Check>Pick a 10-minute warm-up the kids already know.</Check>
+                <Check>
+                  Pass around the snack sign-up (page{" "}
+                  {ctx.pageOf("Snack sign-up")}), if your league does snacks.
+                </Check>
+                <Check>
+                  Choose one simple goal for the team, like “Try a move to beat
+                  someone.”
+                </Check>
+              </ul>
+            </div>
           </div>
-          <div className="bag">
+          <div className="bag col">
             <h3>The coach bag</h3>
             <ul className="checks">
               <Check>
@@ -763,8 +1005,8 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
                 <b>Disc cones.</b> At least 20, in two colors if you can.
               </Check>
               <Check>
-                <b>Pinnies (bibs).</b> Enough for half the team, in a color that
-                clashes with your kit.
+                <b>Pinnies.</b> Enough for half the team, in a color that
+                stands out from your uniforms.
               </Check>
               <Check>
                 <b>Ball pump and needle.</b> A soft ball ruins a drill.
@@ -781,7 +1023,10 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
                 <b>Water.</b> Spare bottles for the kid who forgets theirs.
               </Check>
               <Check>
-                <b>This week’s plan,</b> printed or on your phone.
+                <b>A watch or phone timer.</b> The plans run on minutes.
+              </Check>
+              <Check>
+                <b>This week’s plan</b> on a clipboard, with a pen for notes.
               </Check>
             </ul>
             <div className="tip">
@@ -793,11 +1038,122 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             </div>
           </div>
         </div>
+        <div className="band">
+          <p className="band-head">
+            <b className="label">No laps. No lines. No lectures.</b> A rule of
+            thumb youth coaches swear by. When a practice feels flat, one of
+            these is usually why.
+          </p>
+          <div className="band-cols three">
+            <div>
+              <h3>No laps</h3>
+              <p>
+                Warm up with a ball at every foot. Running laps teaches nothing
+                and bores them.
+              </p>
+            </div>
+            <div>
+              <h3>No lines</h3>
+              <p>
+                Kids standing in line aren’t playing. More than two waiting?
+                Make a second group.
+              </p>
+            </div>
+            <div>
+              <h3>No lectures</h3>
+              <p>
+                Explain in 30 seconds, show it once, then say “Go!” They learn
+                by playing.
+              </p>
+            </div>
+          </div>
+        </div>
       </Page>
     ),
   });
 
-  // 6–21. Weeks
+  // How it works. Sits on an even page so each week starts on a right-hand page
+  // and prints as one sheet, front and back.
+  const example = drillBlocks(weeks[0].plan)[0];
+  pages.push({
+    toc: "How it works",
+    render: (n, ctx) => (
+      <Page n={n} kicker={kicker} section="How it works" className="how-page spread">
+        <div>
+          <h1>How a practice page works</h1>
+          <p className="lede">
+            Every practice is two pages with four games, in the order you’ll
+            run them. Each game is one card. Here is the first card from week
+            1, with a letter on each part.
+          </p>
+        </div>
+        <DrillCard
+          drill={example.drill}
+          label={example.label}
+          minutes={example.minutes}
+          start={example.start}
+          callouts
+        />
+        <ol className="parts">
+          {[
+            [
+              "When",
+              "Minutes from the start of practice, and how long to play. 0:15 means 15 minutes in.",
+            ],
+            ["What", "The name of the game and what it is, in one line."],
+            ["The picture", "How to set it up, seen from above."],
+            [
+              "What you need",
+              "Space first, then gear. Set it out before the kids arrive.",
+            ],
+            ["Do this", "Three short steps. Say them, show them, then “Go!”"],
+            ["Say this", "One line to call out while they play."],
+            [
+              "Change it",
+              "Too hard or too easy? Change one thing and keep playing.",
+            ],
+            [
+              "Kids loved it",
+              "Check the box when a game is a hit. Week 8 is for favorites.",
+            ],
+          ].map(([t, d], i) => (
+            <li key={t}>
+              <i className="co">{CALLOUTS[i]}</i>
+              <span>
+                <b>{t}.</b> {d}
+              </span>
+            </li>
+          ))}
+        </ol>
+        <div className="how-two">
+          <DiagramKey />
+          <div className="tip print">
+            <span className="label">Printing</span>
+            <ul>
+              <li>
+                Use US Letter paper and print at 100%, or “Actual size.”
+              </li>
+              <li>
+                Print double-sided and each practice is one sheet: the plan on
+                the front, the last two games and your notes on the back.
+              </li>
+              <li>Black and white is fine. Nothing depends on color.</li>
+              <li>
+                To save ink, skip page 1 (the cover) and page {ctx.total}.
+              </li>
+              <li>The margins leave room for a three-hole punch.</li>
+              <li>
+                On a phone or tablet? Tap any line on page{" "}
+                {ctx.pageOf("Start here")} to jump to it.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </Page>
+    ),
+  });
+
+  // Weeks: two pages each
   weeks.forEach((w) => {
     const blocks = drillBlocks(w.plan);
     const huddle = w.plan.blocks.find((b) => b.label === "Huddle");
@@ -805,21 +1161,40 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
     pages.push({
       toc: `Week ${w.week.week}`,
       render: (n) => (
-        <Page n={n} kicker={kicker} section={section}>
+        <Page n={n} kicker={kicker} section={section} className="wk">
           <div className="wk-head">
-            <div>
-              <p className="wk-num">
-                Week {w.week.week} · {focusLabel(w.week.focus)} ·{" "}
-                {w.plan.input.length} minutes
-              </p>
-              <h1>{w.week.theme}</h1>
+            <div className="wk-badge" aria-hidden="true">
+              <span>Week</span>
+              <b>{w.week.week}</b>
+            </div>
+            <div className="wk-title">
+              <h1>
+                <span className="vh">Week {w.week.week}: </span>
+                {w.week.theme}
+              </h1>
               <p className="lede">{w.week.idea}</p>
             </div>
-            <p className="date">
-              Date <i />
-            </p>
+            <div className="wk-meta">
+              <p className="date">
+                Date <i />
+              </p>
+              <p className="wk-num">
+                {focusLabel(w.week.focus)} · {w.plan.input.length} minutes
+              </p>
+            </div>
           </div>
           <Timeline plan={w.plan} />
+          <div className="bring">
+            <b>Bring</b>
+            <ul>
+              {w.plan.equipment.map((e) => (
+                <li key={e}>
+                  <NeedIcon text={e} />
+                  {e}
+                </li>
+              ))}
+            </ul>
+          </div>
           {blocks.slice(0, 2).map((b) => (
             <DrillCard
               key={b.slot}
@@ -835,7 +1210,12 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
     });
     pages.push({
       render: (n) => (
-        <Page n={n} kicker={kicker} section={`${section} · continued`}>
+        <Page
+          n={n}
+          kicker={kicker}
+          section={`${section} · continued`}
+          className="wk"
+        >
           {blocks.slice(2).map((b) => (
             <DrillCard
               key={b.slot}
@@ -847,29 +1227,30 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             />
           ))}
           <div className="wk-foot">
-            <div>
-              <p className="wl">Pack the bag</p>
-              <ul className="need">
-                {w.plan.equipment.map((e) => (
-                  <li key={e}>
-                    <NeedIcon text={e} />
-                    {e}
-                  </li>
-                ))}
-              </ul>
+            <div className="col">
+              {huddle ? (
+                <div className="huddle">
+                  <div className="when">
+                    <b>{clock(huddle.start)}</b>
+                    <span>Huddle</span>
+                    <span>{huddle.minutes} min</span>
+                  </div>
+                  <p>{huddle.type === "break" ? huddle.note : ""}</p>
+                </div>
+              ) : null}
+              <div className="tip">
+                <span className="label">Coach tip</span>
+                <p>{COACH_TIPS[(w.week.week - 1) % COACH_TIPS.length]}</p>
+              </div>
               <p className="small">
-                For a team of {w.plan.input.players}. {w.plan.gameNote}
+                <b>Teams for the game, with {w.plan.input.players} players:</b>{" "}
+                {w.plan.gameNote}
               </p>
             </div>
-            <div>
-              <p className="wl">Huddle · {huddle?.minutes} min</p>
-              <p>{huddle?.type === "break" ? huddle.note : ""}</p>
-              <p className="wl mt-xs">Coach tip</p>
-              <p>{COACH_TIPS[(w.week.week - 1) % COACH_TIPS.length]}</p>
-            </div>
-            <div>
-              <p className="wl">How did it go?</p>
-              <Lines n={6} />
+            <div className="col after">
+              <span className="label">After practice</span>
+              <p className="q">How did it go? What would you change?</p>
+              <Lines auto />
             </div>
           </div>
         </Page>
@@ -883,17 +1264,54 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
     pages.push({
       toc: i === 0 ? "Swap-in games" : undefined,
       render: (n) => (
-        <Page n={n} kicker={kicker} section="Swap-in games">
+        <Page n={n} kicker={kicker} section="Swap-in games" className="swap">
           {i === 0 ? (
-            <p className="lede intro">
-              Got a game the kids don’t like, or want something new? Swap one of
-              these in. Warm-ups replace warm-ups, activities replace
-              activities, and games replace the end-of-practice game.
-            </p>
+            <>
+              <h1>Swap-in games</h1>
+              <p className="lede">
+                Got a game the kids don’t like, or want something new? Swap one
+                of these in: a warm-up for a warm-up, an activity for an
+                activity, a game for the end-of-practice game.
+              </p>
+            </>
           ) : null}
           {pair.map((d) => (
             <DrillCard key={d.slug} drill={d} label="Swap-in" />
           ))}
+          {i === 0 ? (
+            <div className="band">
+              <p className="band-head">
+                <b className="label">Change any game in ten seconds.</b> Coaches
+                call it STEP. Too hard, too easy or going flat? Change one of
+                these and play on.
+              </p>
+              <div className="band-cols four step">
+                <div>
+                  <h3>Space</h3>
+                  <p>Bigger is easier. Smaller is harder.</p>
+                </div>
+                <div>
+                  <h3>Task</h3>
+                  <p>A new rule: a time limit, or other foot only.</p>
+                </div>
+                <div>
+                  <h3>Equipment</h3>
+                  <p>More balls or goals keep more kids busy.</p>
+                </div>
+                <div>
+                  <h3>People</h3>
+                  <p>Change the numbers: 3v2 helps the attackers.</p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div className="col grow notes">
+              <span className="label">
+                Tried one? Note the week and how it went
+              </span>
+              <Lines auto />
+            </div>
+          )}
         </Page>
       ),
     });
@@ -910,7 +1328,7 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
           size {BALL[age]} ball. Your league sets the exact rules, so check them
           once before game one.
         </p>
-        <ol className="routine">
+        <ol className="routine grow">
           <li>
             <b>30 minutes before</b>
             <span>
@@ -935,14 +1353,15 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
           <li>
             <b>During the game</b>
             <span>
-              Sub from your chart at every line. Cheer effort and brave choices,
-              not just goals.
+              Sub from your chart when each block of minutes ends. Cheer effort
+              and brave choices, not just goals.
             </span>
           </li>
           <li>
-            <b>Half time</b>
+            <b>Halftime</b>
             <span>
-              Water, a snack, one encouraging sentence. That’s plenty.
+              Water first. Then one thing they did well and one thing to try.
+              Keep it under a minute.
             </span>
           </li>
           <li>
@@ -953,42 +1372,75 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             </span>
           </li>
         </ol>
-        <h3 className="mt">From the {g.label} guide</h3>
-        <ul className="dots">
-          {guide.gameDay.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-        <div className="tip mt">
-          <span className="label">Before your first game</span>
-          <p>
-            Print the chart for each squad size you might have (pages{" "}
-            {ctx.pageOf("Playing time")}–{ctx.pageOf("Game day sheet") - 1}).
-            Kids get sick and arrive late, so having the next size down saves
-            you doing math on the sideline.
-          </p>
+        <div className="two sideline">
+          <div>
+            <h3>Rules of thumb for {g.label}</h3>
+            <ul className="dots">
+              {guide.gameDay.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="col">
+            <div className="shout">
+              <h3>On the sideline</h3>
+              <p>
+                Kids can’t play and listen at the same time. Cheer what they
+                just did. Let them decide what to do next.
+              </p>
+              <div className="shout-two">
+                <div>
+                  <span className="label">Cheer</span>
+                  <p>“Great try!”</p>
+                  <p>“So brave!”</p>
+                  <p>“Go again!”</p>
+                </div>
+                <div className="no">
+                  <span className="label">Skip</span>
+                  <p>“Pass it!”</p>
+                  <p>“Shoot!”</p>
+                  <p>“Get rid of it!”</p>
+                </div>
+              </div>
+            </div>
+            <div className="tip">
+              <span className="label">Before your first game</span>
+              <p>
+                Print the chart for each squad size you might have (pages{" "}
+                {ctx.pageOf("Playing time")}–{ctx.pageOf("Game day sheet") - 1}
+                ). Kids get sick and arrive late, so the next size down saves
+                you doing math on the sideline.
+              </p>
+            </div>
+          </div>
         </div>
       </Page>
     ),
   });
 
-  // Playing time charts
-  CHART_PAGES[age].forEach((pair, i) => {
+  // Playing time charts. Rows are as tall as the page allows, so names are easy to write and to read mid-game.
+  CHART_PAGES[age].forEach((group, i) => {
+    const rows = group.reduce((t, c) => t + c, 0);
+    const room = 672 - (i === 0 ? 104 : 0) - group.length * 64;
+    const row = Math.max(17, Math.min(40, Math.floor((room / rows) * 2) / 2));
     pages.push({
       toc: i === 0 ? "Playing time" : undefined,
       render: (n) => (
-        <Page n={n} kicker={kicker} section="Playing time">
+        <Page n={n} kicker={kicker} section="Playing time" className="charts spread">
           {i === 0 ? (
-            <p className="lede intro">
-              Fair playing time, already worked out for {formatLabel(age)}.
-              Write your players’ names next to the numbers. A filled square
-              means on the field
-              {FORMAT_PRESETS[age].goalkeeper ? ", GK means in goal" : ""}. Sub
-              at every line.
-            </p>
+            <div>
+              <h1>Fair playing time</h1>
+              <p className="lede">
+                Already worked out for {formatLabel(age)}. Count the kids who
+                showed up and use that chart. Write names next to the numbers,
+                in a new order each game. A filled square means on the field
+                {FORMAT_PRESETS[age].goalkeeper ? ", GK means in goal" : ""}.
+                Each column is a block of minutes: sub when it ends.
+              </p>
+            </div>
           ) : null}
-          {pair.map((count) => (
-            <RotationChart key={count} age={age} count={count} />
+          {group.map((count) => (
+            <RotationChart key={count} age={age} count={count} row={row} />
           ))}
         </Page>
       ),
@@ -1007,43 +1459,108 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
     render: (n) => (
       <Page n={n} kicker={kicker} section="Roster">
         <h1>Team roster</h1>
-        <div className="form-row">
-          <span>
-            Team name <i />
-          </span>
-          <span>
-            Assistant coach <i />
-          </span>
-          <span>
-            Phone <i />
-          </span>
+        <div className="form-grid">
+          {[
+            "Team name",
+            "Practice day and time",
+            "Practice field",
+            "Assistant coach",
+            "Phone",
+            "League contact",
+          ].map((f) => (
+            <Field key={f} label={f} />
+          ))}
         </div>
-        <table className="grid roster">
-          <thead>
-            <tr>
-              <th>#</th>
-              <th>Player</th>
-              <th>Parent or guardian</th>
-              <th>Phone</th>
-              <th>Allergies, medical, notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            {Array.from({ length: 16 }).map((_, i) => (
-              <tr key={i}>
-                <td>{i + 1}</td>
-                <td />
-                <td />
-                <td />
-                <td />
+        <div className="grow col tbl">
+          <table className="grid roster">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Parent or guardian</th>
+                <th>Phone</th>
+                <th>Allergies, medical, notes</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <p className="small mt-xs">
+            </thead>
+            <tbody>
+              {Array.from({ length: 16 }).map((_, i) => (
+                <tr key={i}>
+                  <td>{i + 1}</td>
+                  <td />
+                  <td />
+                  <td />
+                  <td />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="small">
           Keep this page in your bag with the first-aid kit. It’s the one you’ll
           need if a child gets hurt.
         </p>
+      </Page>
+    ),
+  });
+
+  // Snacks and helpers
+  pages.push({
+    toc: "Snack sign-up",
+    render: (n, ctx) => (
+      <Page n={n} kicker={kicker} section="Snack sign-up">
+        <h1>Snacks and helpers</h1>
+        <p className="lede">
+          Pass this around at the first practice, or text parents a photo of
+          it. One family brings the snack for each game, and one extra adult at
+          practice makes your job much easier.
+        </p>
+        <div className="grow col tbl">
+          <table className="grid snack">
+            <thead>
+              <tr>
+                <th>Game</th>
+                <th>Date</th>
+                <th>Snack family</th>
+                <th>Phone</th>
+                <th>Helper at practice that week</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Array.from({ length: 10 }).map((_, i) => (
+                <tr key={i}>
+                  <td>{i + 1}</td>
+                  <td />
+                  <td />
+                  <td />
+                  <td />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="band">
+          <p className="band-head">
+            <b className="label">Snacks that work.</b> Simple, not sticky, and
+            fine after an hour in a warm car.
+          </p>
+          <div className="band-cols three">
+            <div>
+              <h3>Easy wins</h3>
+              <p>Orange slices, apple slices, pretzels or cheese sticks.</p>
+            </div>
+            <div>
+              <h3>Drinks</h3>
+              <p>Water. Kids this age don’t need sports drinks.</p>
+            </div>
+            <div>
+              <h3>Check first</h3>
+              <p>
+                Read the allergy column on your roster (page{" "}
+                {ctx.pageOf("Roster")}). Skip anything with nuts.
+              </p>
+            </div>
+          </div>
+        </div>
       </Page>
     ),
   });
@@ -1059,7 +1576,7 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
           [brackets]. It answers the questions parents would otherwise text you
           one at a time, and it asks for an assistant coach.
         </p>
-        <div className="letter">
+        <div className="letter grow">
           <p>
             <b>Subject:</b> Welcome to [Team name]!
           </p>
@@ -1105,6 +1622,20 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             [Your phone number]
           </p>
         </div>
+        <div className="texts">
+          <span className="label">Two texts to copy</span>
+          <div>
+            <p>
+              <b>The night before a game.</b> Game tomorrow! [Time] at [Field].
+              Please arrive by [Time]. We’re wearing [Color]. Bring a ball, shin
+              guards and a full water bottle. See you there!
+            </p>
+            <p>
+              <b>When practice is rained out.</b> No practice today because of
+              the weather. Stay dry, and see you [Day] at [Time]!
+            </p>
+          </div>
+        </div>
       </Page>
     ),
   });
@@ -1118,7 +1649,7 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
         <p className="lede">
           Every coach hits these. None of them mean you’re doing it wrong.
         </p>
-        <dl className="whatif">
+        <dl className="whatif grow">
           {whatIfs(age).map(([q, a]) => (
             <div key={q}>
               <dt>{q}</dt>
@@ -1136,36 +1667,52 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
     render: (n) => (
       <Page n={n} kicker={kicker} section="Blank practice plan">
         <h1>My practice plan</h1>
-        <div className="form-row">
-          <span>
-            Date <i />
-          </span>
-          <span>
-            Focus <i />
-          </span>
-          <span>
-            Players <i />
-          </span>
+        <div className="form-grid">
+          {["Date", "Focus", "Players"].map((f) => (
+            <Field key={f} label={f} />
+          ))}
         </div>
         {["Warm-up", "Activity 1", "Activity 2", "Game time"].map((label) => (
-          <div key={label} className="blank-block">
+          <div
+            key={label}
+            className="blank-block"
+            style={
+              {
+                "--slot": SLOT_COLOR[label].bg,
+                "--slot-ink": SLOT_INK[label],
+              } as CSSProperties
+            }
+          >
             <div className="bb-left">
-              <Tag label={label} extra="___ min" />
+              <p className="bb-tag">
+                <b>{label}</b>
+                <span>
+                  Minutes <i />
+                </span>
+              </p>
               <div className="sketch" />
             </div>
             <div className="bb-right">
-              <span className="label">Game</span>
-              <Lines n={1} />
-              <span className="label">How it works</span>
-              <Lines n={3} />
-              <span className="label">Say this</span>
-              <Lines n={1} />
+              <p className="wline">
+                <span>Game</span>
+                <i />
+              </p>
+              <p className="wline">
+                <span>How it works</span>
+                <i />
+              </p>
+              <Lines n={2} />
+              <p className="wline">
+                <span>Say</span>
+                <i />
+              </p>
             </div>
           </div>
         ))}
         <p className="small">
-          Water breaks after Activity 1 and before the game. End with a 3-minute
-          huddle.
+          Draw the setup in each box: triangles for cones, circles for players.
+          Water breaks go after Activity 1 and before the game. End with a
+          3-minute huddle.
         </p>
       </Page>
     ),
@@ -1174,14 +1721,14 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
   // Awards
   pages.push({
     toc: "Awards",
-    render: (n) => (
+    render: (n, ctx) => (
       <Page n={n} kicker={kicker} section="Awards">
         <h1>End-of-season awards</h1>
         <p className="lede">
           Give every player an award, said out loud in front of the team. Pick
           one that’s true and specific. Kids remember these for years.
         </p>
-        <div className="awards">
+        <div className="awards grow">
           {AWARDS.map(([t, d]) => (
             <div key={t}>
               <b>{t}</b>
@@ -1189,23 +1736,34 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             </div>
           ))}
         </div>
-        <div className="tip mt">
+        <div className="tip">
           <span className="label">How to run it</span>
           <p>
             Last practice or last game. Everyone sits in a circle. Call each
             name, say the award and one sentence about a moment you saw, then
-            hand over the certificate on the next page. Print one per player.
+            hand over the certificate. It’s on page {ctx.pageOf("Awards") + 1}:
+            print one per player.
           </p>
         </div>
       </Page>
     ),
   });
-  pages.push({ render: () => <Certificate age={age} /> });
+  pages.push({ render: (n) => <Certificate age={age} n={n} /> });
 
   return { pages, weeks };
 }
 
-function RotationChart({ age, count }: { age: Age; count: number }) {
+function RotationChart({
+  age,
+  count,
+  row,
+}: {
+  age: Age;
+  count: number;
+  /** Height of each player's row, in points. */
+  row: number;
+}) {
+
   const s = FORMAT_PRESETS[age];
   const r = buildRotation(count, s);
   const mins = r.players.map((p) => p.minutes);
@@ -1215,7 +1773,7 @@ function RotationChart({ age, count }: { age: Age; count: number }) {
     r.segments.filter((seg) => seg.period === p),
   );
   return (
-    <div className="chart">
+    <div className="chart" style={{ "--row": `${row}pt` } as CSSProperties}>
       <div className="chart-head">
         <h2>{count} players</h2>
         <span>
@@ -1293,53 +1851,55 @@ function GameSheet({
   return (
     <Page n={n} kicker={kicker} section="Game day sheet">
       <h1>Game day sheet</h1>
-      <div className="form-grid">
+      <div className="form-grid four">
         {[
           "Opponent",
           "Date",
-          "Kick-off",
+          "Kickoff",
           "Arrive by",
           "Field",
           "Our color",
+          "Snacks",
+          "Final score",
         ].map((f) => (
-          <span key={f}>
-            {f} <i />
-          </span>
+          <Field key={f} label={f} />
         ))}
       </div>
       <div className="goal-box">
         <span className="label">Today’s one goal for the team</span>
         <Lines n={1} />
       </div>
-      <table className="grid sheet">
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Player</th>
-            {cols.map((c) => (
-              <th key={c}>{c}</th>
-            ))}
-            <th>Something they did well</th>
-          </tr>
-        </thead>
-        <tbody>
-          {Array.from({ length: SQUADS[age][SQUADS[age].length - 1] }).map(
-            (_, i) => (
-              <tr key={i}>
-                <td>{i + 1}</td>
-                <td />
-                {cols.map((c) => (
-                  <td key={c} />
-                ))}
-                <td />
-              </tr>
-            ),
-          )}
-        </tbody>
-      </table>
-      <div className="two mt-xs">
+      <div className="grow col tbl">
+        <table className="grid sheet">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Player</th>
+              {cols.map((c) => (
+                <th key={c}>{c}</th>
+              ))}
+              <th>Something they did well</th>
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: SQUADS[age][SQUADS[age].length - 1] }).map(
+              (_, i) => (
+                <tr key={i}>
+                  <td>{i + 1}</td>
+                  <td />
+                  {cols.map((c) => (
+                    <td key={c} />
+                  ))}
+                  <td />
+                </tr>
+              ),
+            )}
+          </tbody>
+        </table>
+      </div>
+      <div className="two notes2">
         <div>
-          <span className="label">Half time: one thing to say</span>
+          <span className="label">Halftime: one thing to say</span>
           <Lines n={4} />
         </div>
         <div>
@@ -1351,10 +1911,11 @@ function GameSheet({
   );
 }
 
-function Certificate({ age }: { age: Age }) {
+function Certificate({ age, n }: { age: Age; n: number }) {
   const g = getAgeGroup(age);
   return (
-    <section className="page cert">
+    <section className="page cert" id={`p${n}`}>
+
       <div className="cert-in">
         <Cone size={54} />
         <p className="cert-kicker">{g.label} Soccer · Season Award</p>
@@ -1392,11 +1953,15 @@ const AWARDS: [string, string][] = [
   ["Super stopper", "Won the ball back again and again"],
   ["Loudest cheerleader", "Cheered from the bench every game"],
   ["Sharpshooter", "Always looking for the goal"],
-  ["Best listener", "Heard it once, tried it straight away"],
+  ["Best listener", "Heard it once, tried it right away"],
   ["Ball magnet", "Somehow always near the ball"],
   ["Biggest smile", "Made practice more fun for everyone"],
   ["Fearless defender", "Stood up to the fastest attackers"],
   ["Coach’s helper", "Carried cones without being asked"],
+  ["Speedy feet", "First to every loose ball"],
+  ["Kindest player", "Looked after every new teammate"],
+  ["Trick master", "Tried every new move we learned"],
+  ["Best passer", "Always found a teammate"],
 ];
 
 function whatIfs(age: Age): [string, string][] {
@@ -1441,12 +2006,25 @@ function whatIfs(age: Age): [string, string][] {
     ],
     [
       "Thunder or lightning",
-      "Everyone off the field and into cars or a building straight away. Follow your league’s weather rule for when it’s safe to go back.",
+      "Everyone off the field and into cars or a building right away. Follow your league’s weather rule for when it’s safe to go back.",
     ],
     [
       "You run out of time",
       "Cut an activity short, never the end game. The game is the part they’ll remember and come back for.",
     ],
+    [
+      "A child cries or wants to go home",
+      "Let them sit with their parent and watch. No fuss, no pressure. Invite them back for the next game. Most rejoin once it looks fun.",
+    ],
+    young
+      ? [
+          "You lose every game",
+          "Many leagues don’t even keep score at this age. Give the team a goal they can hit whatever the result, like five brave dribbles, and celebrate that.",
+        ]
+      : [
+          "You lose every game",
+          "Scores swing wildly at this age. Give the team a goal they can hit whatever the result, like ten passes in a row, and celebrate that.",
+        ],
   ];
 }
 
@@ -1454,186 +2032,300 @@ function whatIfs(age: Age): [string, string][] {
 
 const CSS = String.raw`
 @page { size: 8.5in 11in; margin: 0; }
-:root { --pitch:#1d5a34; --pitch-deep:#123a22; --pitch-tint:#e1ecd9; --grass:#cfe2c3; --cone:#f26a21; --cone-deep:#b9460c; --cone-tint:#fde4d3; --ink:#16241b; --muted:#56645a; --line:#ddd5c2; --paper:#f6f3ea; }
+:root { --pitch:#1d5a34; --pitch-deep:#123a22; --pitch-tint:#e1ecd9; --grass:#cfe2c3; --cone:#f26a21; --cone-deep:#b9460c; --cone-tint:#fde4d3; --ink:#16241b; --muted:#56645a; --line:#ddd5c2; --rule:#b3a88e; --paper:#f6f3ea; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
-body { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; color: var(--ink); font-size: 9pt; line-height: 1.34; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.page { width: 8.5in; height: 11in; padding: 0.42in 0.5in 0.36in; display: flex; flex-direction: column; break-after: page; overflow: hidden; position: relative; background: #fff; }
+body { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; color: var(--ink); font-size: 9.5pt; line-height: 1.36; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+a { color: inherit; text-decoration: none; }
+/* Side margins leave room for a three-hole punch on either edge, so double-sided prints work too. */
+.page { width: 8.5in; height: 11in; padding: 0.42in 0.62in 0.36in; display: flex; flex-direction: column; break-after: page; overflow: hidden; position: relative; background: #fff; }
 .page:last-child { break-after: auto; }
-.ph { display: flex; justify-content: space-between; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; border-bottom: 1.5px solid var(--ink); padding-bottom: 5pt; }
-.pb { flex: 1; min-height: 0; overflow: hidden; padding-top: 12pt; }
-.pf { display: flex; justify-content: space-between; align-items: center; gap: 12pt; font-size: 7pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 5pt; }
-.pn { font-weight: 700; color: var(--ink); font-size: 8pt; min-width: 18pt; text-align: right; }
+.ph { display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 700; border-bottom: 1.5px solid var(--ink); padding-bottom: 5pt; }
+/* Each page is a column. Anything marked "grow" stretches, so the page ends at the bottom margin instead of in a gap. */
+.pb { flex: 1; min-height: 0; overflow: hidden; padding: 12pt 0 5pt; display: flex; flex-direction: column; }
+.pb > * { flex-shrink: 0; }
+.pf { display: flex; justify-content: space-between; align-items: center; gap: 12pt; font-size: 7.5pt; color: var(--muted); border-top: 1px solid var(--line); padding-top: 5pt; }
+.pf a { font-weight: 700; color: var(--ink); }
+.pn { font-weight: 700; color: var(--ink); font-size: 8.5pt; min-width: 18pt; text-align: right; }
 .wordmark { display: inline-flex; align-items: center; gap: .3em; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
 h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; margin: 0; letter-spacing: -0.015em; line-height: 1.05; }
 h1 { font-size: 27pt; font-weight: 800; }
 h2 { font-size: 16pt; font-weight: 800; }
-h3 { font-size: 11.5pt; font-weight: 800; margin-bottom: 4pt; }
+h3 { font-size: 12pt; font-weight: 800; margin-bottom: 4pt; }
 p { margin: 0; }
-.lede { font-size: 10.5pt; line-height: 1.42; color: #2d3a31; margin-top: 6pt; max-width: 6.6in; }
-.lede.intro { margin: 0 0 10pt; }
-.label { font-family: "Bricolage Grotesque", sans-serif; font-size: 9.5pt; font-weight: 800; color: var(--pitch); }
-.small { font-size: 8pt; color: var(--muted); margin-top: 4pt; }
-.mt { margin-top: 16pt; } .mt-s { margin-top: 12pt; } .mt-xs { margin-top: 8pt; display: block; }
+/* Printed too small to see, so bookmarks and copied text read "Week 1: Lots of touches". */
+.vh { position: absolute; margin-left: -5pt; font-size: 1pt; line-height: 1; color: #fff; white-space: pre; }
+.lede { font-size: 11pt; line-height: 1.42; color: #2d3a31; margin-top: 6pt; max-width: 6.8in; }
+.label { font-family: "Bricolage Grotesque", sans-serif; font-size: 10pt; font-weight: 800; color: var(--pitch); }
+.small { font-size: 8.5pt; line-height: 1.35; color: var(--muted); margin-top: 6pt; }
+.small b { color: var(--ink); }
+.mt { margin-top: 16pt; } .mt-s { margin-top: 12pt; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20pt; margin-top: 14pt; }
-ul.dots { margin: 0; padding-left: 12pt; } ul.dots li { margin: 3.5pt 0; font-size: 9.5pt; line-height: 1.38; } ul.dots.tight li { margin: 1pt 0; }
-.lines > div { border-bottom: 1px solid var(--line-strong, #c4baa2); height: 17pt; }
+.col { display: flex; flex-direction: column; }
+.col.spread { justify-content: space-between; }
+.grow { flex: 1 0 auto; min-height: 0; }
+.col > table { flex: 1; height: 100%; }
+.spread .pb { justify-content: space-between; }
+ul.dots { margin: 0; padding-left: 12pt; } ul.dots li { margin: 4pt 0; font-size: 10pt; line-height: 1.38; }
+.lines > div { border-bottom: 1px solid var(--rule); height: 22pt; }
+.lines.auto { flex: 1 0 22pt; display: flex; flex-direction: column; }
+.lines.auto > div { flex: 1; height: auto; }
 .tip { background: var(--cone-tint); border-radius: 8pt; padding: 9pt 11pt; margin-top: 12pt; }
 .tip .label { color: var(--cone-deep); }
-.tip p { font-size: 9.5pt; }
-.tip p { margin-top: 2pt; }
+.tip p { font-size: 10pt; margin-top: 2pt; }
+.box { flex: 0 0 auto; width: 11pt; height: 11pt; border: 1.4px solid var(--ink); border-radius: 2.5pt; }
 
 /* Start here */
 .steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12pt; margin-top: 16pt; }
 .steps3 > div { background: var(--pitch-tint); border-radius: 10pt; padding: 12pt; }
+.steps3 p { font-size: 10pt; }
 .steps3 .num { display: inline-grid; place-items: center; width: 20pt; height: 20pt; border-radius: 50%; background: var(--pitch); color: #fff; font-weight: 700; font-size: 10pt; margin-bottom: 6pt; }
-ol.toc { list-style: none; margin: 8pt 0 0; padding: 0; }
-ol.toc li { display: grid; grid-template-columns: 1.55in 1fr 0.4in; gap: 8pt; padding: 4.2pt 0; border-bottom: 1px solid var(--line); align-items: baseline; }
-ol.toc .t { font-weight: 700; } ol.toc .d { color: var(--muted); font-size: 8.5pt; } ol.toc .p { text-align: right; font-weight: 700; }
+ol.toc { list-style: none; margin: 8pt 0 0; padding: 0; flex: 1 0 auto; display: flex; flex-direction: column; }
+ol.toc li { flex: 1; display: flex; border-bottom: 1px solid var(--line); }
+ol.toc a { flex: 1; display: grid; grid-template-columns: 1.5in 1fr 0.35in; gap: 8pt; align-items: center; padding: 2pt 0; }
+ol.toc .t { font-weight: 700; font-size: 10pt; } ol.toc .d { color: var(--muted); font-size: 9pt; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } ol.toc .p { text-align: right; font-weight: 700; }
 
 /* Your players */
 .facts { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6pt; margin-top: 14pt; }
 .facts > div { border: 1.2px solid var(--line); border-radius: 8pt; padding: 7pt 8pt; display: flex; flex-direction: column; gap: 2pt; }
+.facts .label { font-size: 9pt; }
 .facts b { font-size: 10pt; line-height: 1.15; }
 .big-idea { margin-top: 12pt; background: var(--pitch); color: #fff; border-radius: 10pt; padding: 11pt 14pt; }
 .big-idea .label { color: var(--grass); }
 .big-idea p { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 15pt; line-height: 1.15; margin-top: 2pt; }
+.two.players { margin-top: 0; }
+.two.players ul.dots li, dl.work dd { font-size: 10.5pt; }
 .skip { display: flex; flex-wrap: wrap; gap: 4pt; }
 .skip span { border: 1.2px solid var(--line); border-radius: 99pt; padding: 2pt 8pt; text-decoration: line-through; text-decoration-color: var(--cone); color: var(--muted); }
 dl { margin: 0; } dt { font-weight: 700; } dd { margin: 1pt 0 0; color: #2d3a31; }
 dl.work > div { margin-bottom: 8pt; }
-dl.work dd, dl.mistakes dd { font-size: 9.5pt; line-height: 1.38; }
-dl.mistakes { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 20pt; }
+dl.work dd, dl.mistakes dd { font-size: 10pt; line-height: 1.38; }
+.mistakes-box { border-top: 1.5px solid var(--ink); padding-top: 9pt; margin-top: 4pt; }
+dl.mistakes { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 20pt; margin-top: 4pt; }
 
 /* Season */
 table { border-collapse: collapse; width: 100%; }
-table.season { margin-top: 14pt; }
-table.season th { text-align: left; font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); padding: 0 6pt 5pt; border-bottom: 1.5px solid var(--ink); }
-table.season td { padding: 10pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
-table.season .wk { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 18pt; color: var(--pitch); width: 0.45in; line-height: 1; }
-table.season .blank { width: 0.9in; border-bottom: 1px solid var(--line); }
-table.season td b { display: block; font-size: 10pt; }
-table.season .focus { display: inline-block; margin-top: 2pt; font-size: 7pt; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--cone-deep); }
-table.season .games { display: block; margin-top: 3pt; font-size: 8.5pt; color: var(--muted); }
-table.season .pg { text-align: right; font-weight: 700; width: 0.4in; }
-.note-box { margin-top: 14pt; }
+.season-wrap { margin-top: 12pt; }
+table.season th { height: 1pt; text-align: left; font-size: 8pt; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); padding: 0 6pt 5pt; border-bottom: 1.5px solid var(--ink); }
+table.season td { padding: 3pt 6pt; border-bottom: 1px solid var(--line); vertical-align: middle; font-size: 10pt; line-height: 1.28; }
+table.season .wk { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 19pt; color: var(--pitch); width: 0.42in; line-height: 1; }
+table.season .blank { width: 0.75in; vertical-align: bottom; padding-bottom: 8pt; }
+table.season .blank i { display: block; border-bottom: 1px solid var(--rule); }
+table.season .th { width: 1.32in; }
+table.season td b { display: block; font-size: 10.5pt; }
+table.season .focus { display: inline-block; margin-top: 2pt; font-size: 8pt; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--cone-deep); }
+table.season .games { display: block; margin-top: 1.5pt; font-size: 8.5pt; color: var(--muted); }
+table.season .pg { text-align: right; font-weight: 700; width: 0.34in; }
+.under { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20pt; margin-top: 12pt; }
+table.grid th, table.grid td { border: 1px solid #cfc7b3; }
+table.sched { margin-top: 4pt; }
+table.sched th, table.roster th, table.sheet th, table.snack th { font-size: 8pt; text-transform: uppercase; letter-spacing: .07em; color: #fff; background: var(--pitch); border-color: var(--pitch); padding: 4pt 5pt; text-align: left; height: 1pt; }
+table.sched td { height: 18.5pt; }
+table.sched th:nth-child(1) { width: 18%; } table.sched th:nth-child(2) { width: 16%; }
+.under .label { display: block; }
+.under .col .lines { margin-top: 0; }
 
 /* Checklist */
 ul.checks { list-style: none; margin: 0; padding: 0; }
-li.check { display: grid; grid-template-columns: 14pt 1fr; gap: 6pt; margin: 6.5pt 0; font-size: 10pt; line-height: 1.38; }
-li.check .box { width: 11pt; height: 11pt; border: 1.4px solid var(--ink); border-radius: 2.5pt; margin-top: 1pt; }
-.bag { background: #faf8f2; border: 1.2px solid var(--line); border-radius: 10pt; padding: 12pt; align-self: start; }
+li.check { display: grid; grid-template-columns: 14pt 1fr; gap: 6pt; margin: 6pt 0; font-size: 10pt; line-height: 1.36; }
+li.check .box { margin-top: 1pt; }
+.checklist { margin-top: 12pt; }
+.bag { background: #faf8f2; border: 1.2px solid var(--line); border-radius: 10pt; padding: 12pt; }
+.bag ul.checks { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.bag li.check { margin: 3pt 0; }
+.bag .tip { margin-top: 8pt; }
+/* A tinted band with a one-line idea and three or four short columns under it. */
+.band { margin-top: 12pt; background: var(--pitch-tint); border-radius: 10pt; padding: 10pt 14pt 11pt; }
+.band-head { font-size: 10pt; line-height: 1.36; }
+.band-head .label { font-size: 12.5pt; margin-right: 3pt; }
+.band-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14pt; margin-top: 8pt; }
+.band-cols.four { grid-template-columns: repeat(4, 1fr); gap: 12pt; }
+.band-cols > div { border-top: 1.5px solid rgba(29,90,52,.3); padding-top: 5pt; }
+.band-cols h3 { font-size: 11.5pt; margin: 0; }
+.band-cols p { font-size: 9.5pt; line-height: 1.33; margin-top: 2pt; }
+.band-cols.step h3::first-letter { color: var(--cone-deep); font-size: 15pt; }
+
+/* How it works */
+.how-page .drill { margin-top: 12pt; padding-left: 20pt; }
+.how-page .db { grid-template-columns: 2.85in 1fr; column-gap: 22pt; }
+.how-page .dh { column-gap: 22pt; }
+ol.parts { list-style: none; margin: 12pt 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 20pt; }
+ol.parts li { display: grid; grid-template-columns: 14pt 1fr; gap: 7pt; font-size: 10pt; line-height: 1.34; }
+ol.parts .co { position: static; margin-top: 1pt; }
+.how-two { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16pt; margin-top: 12pt; }
+.key { border: 1.2px solid var(--line); border-radius: 10pt; padding: 10pt 12pt; }
+.key ul { list-style: none; margin: 5pt 0 0; padding: 0; }
+.key li { display: grid; grid-template-columns: 34pt 1fr; gap: 8pt; align-items: center; font-size: 10pt; line-height: 1.25; padding: 3.2pt 0; }
+.key li + li { border-top: 1px solid var(--line); }
+.key .ks { height: 12.9pt; justify-self: center; display: block; }
+.tip.print { margin-top: 0; }
+.tip.print ul { margin: 4pt 0 0; padding-left: 13pt; }
+.tip.print li { font-size: 10pt; line-height: 1.34; margin-top: 3.5pt; }
 
 /* Week */
-.wk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16pt; }
-.wk-num { font-size: 9.5pt; font-weight: 700; color: var(--pitch); margin-bottom: 3pt; }
-.date { display: flex; align-items: flex-end; gap: 5pt; font-size: 9pt; font-weight: 700; color: var(--muted); margin-bottom: 2pt; }
-.date i { width: 1.1in; height: 12pt; border-bottom: 1px solid #b8ae96; }
-.wk-head h1 { font-size: 26pt; }
-.wk-head .lede { margin-top: 3pt; font-size: 10pt; }
-.chips { display: flex; flex-direction: column; gap: 3pt; align-items: flex-end; flex-shrink: 0; }
-.chips span { font-size: 8pt; font-weight: 700; border: 1.2px solid var(--line); border-radius: 99pt; padding: 2pt 8pt; white-space: nowrap; }
-.timeline { margin: 8pt 0 8pt; }
-.strip { display: flex; height: 24pt; border-radius: 6pt; overflow: hidden; gap: 1.5pt; }
-.blk { display: flex; flex-direction: column; justify-content: center; padding: 0 5pt; font-size: 7pt; line-height: 1.1; overflow: hidden; white-space: nowrap; }
-.blk b { font-size: 7.5pt; }
-.ticks { display: flex; font-size: 6.5pt; color: var(--muted); margin-top: 2pt; }
+.wk-head { display: grid; grid-template-columns: auto 1fr auto; gap: 12pt; align-items: center; }
+.wk-badge { width: 46pt; height: 46pt; border-radius: 10pt; background: var(--pitch); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.wk-badge span { font-size: 7pt; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; opacity: .9; }
+.wk-badge b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 25pt; letter-spacing: -0.03em; margin-top: 1pt; }
+.wk-title h1 { font-size: 25pt; }
+.wk-title .lede { margin-top: 3pt; font-size: 10.5pt; line-height: 1.3; }
+.wk-meta { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding: 2pt 0; }
+.date { display: flex; align-items: flex-end; gap: 5pt; font-size: 9pt; font-weight: 700; color: var(--muted); }
+.date i { width: 1in; height: 15pt; border-bottom: 1px solid var(--rule); }
+.wk-num { font-size: 9pt; font-weight: 700; color: var(--pitch); white-space: nowrap; }
+.timeline { margin-top: 9pt; }
+.strip { display: flex; height: 27pt; border-radius: 6pt; overflow: hidden; gap: 1.5pt; }
+.blk { display: flex; flex-direction: column; justify-content: center; padding: 0 6pt; font-size: 8pt; line-height: 1.12; overflow: hidden; white-space: nowrap; }
+.blk b { font-size: 8.5pt; }
+.blk.slim { padding: 0; align-items: center; }
+.drop { width: 7pt; height: 8.2pt; display: inline-block; vertical-align: -1pt; }
+.ticks { display: flex; font-size: 8pt; font-weight: 700; color: var(--ink); margin-top: 2.5pt; line-height: 1.2; }
 .ticks span { overflow: visible; white-space: nowrap; }
-.ticks .end { flex: 0 0 auto; margin-left: -14pt; }
-.tl-note { font-size: 7.5pt; color: var(--muted); margin-top: 2pt; }
-.drill { border: 1.2px solid var(--line); border-left: 4.5pt solid var(--slot); border-radius: 9pt; padding: 9pt 13pt 9pt 12pt; break-inside: avoid; overflow: hidden; }
-.drill + .drill { margin-top: 8pt; }
-.dh { display: grid; grid-template-columns: 0.8in 1fr; gap: 10pt; align-items: start; }
+.ticks .end { flex: 0 0 auto; margin-left: -16pt; }
+.tl-note { font-size: 8.5pt; color: var(--muted); margin-top: 1.5pt; }
+.tl-note .drop { color: #5aa7d6; }
+.bring { display: flex; align-items: center; gap: 12pt; margin-top: 7pt; background: var(--paper); border-radius: 7pt; padding: 5.5pt 10pt; }
+.bring > b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 10.5pt; color: var(--pitch); }
+.bring ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2pt 14pt; font-size: 9.5pt; line-height: 1.25; }
+.bring li { display: inline-flex; align-items: center; gap: 4pt; }
+
+/* Drill card */
+.drill { position: relative; border: 1.2px solid var(--line); border-left: 4.5pt solid var(--slot); border-radius: 9pt; padding: 10pt 11pt; display: flex; flex-direction: column; overflow: hidden; break-inside: avoid; }
+.pb > .drill { margin-top: 8pt; }
+.pb > .drill:first-child { margin-top: 0; }
+.wk .pb > .drill { flex: 1 0 auto; }
+.dh { display: grid; grid-template-columns: 0.8in 1fr auto; gap: 10pt; align-items: start; }
+.when, .what, .hit, .diagram, .gear, .do, .say, .change { position: relative; }
+.hit { display: flex; align-items: center; gap: 5pt; font-size: 8.5pt; font-weight: 700; color: var(--muted); white-space: nowrap; padding-top: 2pt; }
+.hit .box { width: 10.5pt; height: 10.5pt; border-color: var(--muted); }
+.hit .co { left: -17pt; top: 1.5pt; }
 .when b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 20pt; line-height: .95; letter-spacing: -0.03em; color: var(--slot-ink); }
-.when span { display: block; margin-top: 2pt; font-size: 8pt; font-weight: 700; line-height: 1.15; color: var(--slot-ink); }
+.when span { display: block; margin-top: 2pt; font-size: 8.5pt; font-weight: 700; line-height: 1.15; color: var(--slot-ink); }
 .when b.word { font-size: 13pt; line-height: 1.05; letter-spacing: -0.01em; padding-top: 2pt; }
 .when span + span { margin-top: 0; font-weight: 400; color: var(--muted); }
 .dh h3 { margin: 0; font-size: 15pt; line-height: 1.05; }
-.again { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); border-radius: 99pt; padding: 1pt 6pt; margin-left: 7pt; vertical-align: 3pt; white-space: nowrap; }
+.again { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 8pt; font-weight: 700; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); border-radius: 99pt; padding: 1pt 6pt; margin-left: 7pt; vertical-align: 3pt; white-space: nowrap; }
 .sum { color: var(--muted); margin-top: 3pt; font-size: 10.5pt; line-height: 1.3; }
-.db { display: grid; grid-template-columns: 2.95in 1fr; gap: 18pt; margin-top: 9pt; align-items: start; }
+.db { flex: 1; display: grid; grid-template-columns: 3.05in 1fr; gap: 14pt; margin-top: 9pt; }
+.setup { display: flex; flex-direction: column; justify-content: space-between; }
 .diagram svg { width: 100%; height: auto; display: block; border-radius: 5pt; }
-ul.need { list-style: none; margin: 5pt 0 0; padding: 0; font-size: 9pt; line-height: 1.25; }
-ul.need li { display: grid; grid-template-columns: 11pt 1fr; gap: 5pt; align-items: start; margin-top: 2.5pt; }
-.ni { width: 11pt; height: 11pt; color: var(--pitch); margin-top: .5pt; }
-.setup ul.need { display: grid; grid-template-columns: 1fr 1fr; gap: 3pt 10pt; margin-top: 7pt; font-size: 9.5pt; }
-.setup ul.need li { display: inline-flex; align-items: center; gap: 4pt; margin: 0; }
-.setup ul.need .ni { margin: 0; }
+ul.need { list-style: none; margin: 0; padding: 0; }
+/* The bottom row of every card: what you need on the left, how to change it on the right. */
+.gear, .change { border-top: 1px solid var(--line); padding-top: 6pt; min-height: 37pt; }
+.gear ul.need { display: grid; grid-template-columns: 1fr 1fr; gap: 3pt 10pt; font-size: 9.5pt; line-height: 1.25; }
+.gear ul.need li { display: inline-flex; align-items: center; gap: 4pt; }
+.ni { flex: 0 0 auto; width: 11pt; height: 11pt; color: var(--pitch); }
+.run { display: flex; flex-direction: column; justify-content: space-between; gap: 8pt; }
 ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
-ol.steps li { counter-increment: s; position: relative; padding-left: 23pt; font-size: 11.5pt; line-height: 1.3; margin-bottom: 7pt; }
-ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0.5pt; width: 15pt; height: 15pt; border-radius: 50%; background: var(--slot); color: #fff; font-size: 8.5pt; font-weight: 700; line-height: 15pt; text-align: center; }
-.adj { margin: 9pt 0 0; border-top: 1px solid var(--line); padding-top: 6pt; }
-.adj > div { display: grid; grid-template-columns: 0.72in 1fr; gap: 8pt; font-size: 10.5pt; line-height: 1.3; margin-top: 4pt; align-items: baseline; }
-.adj .say dd { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 12pt; line-height: 1.2; color: var(--slot-ink); }
-.adj dt { font-weight: 700; color: var(--ink); }
-.adj dd { margin: 0; color: #2d3a31; }
-.pb:has(> .wk-foot) { display: flex; flex-direction: column; padding-bottom: 10pt; }
-.wk-foot { display: grid; grid-template-columns: 1.15fr 1.35fr 1fr; gap: 16pt; margin-top: auto; padding-top: 12pt; }
-.wk-foot > div { border-top: 2pt solid var(--pitch); padding-top: 6pt; }
-.wk-foot p { font-size: 9pt; line-height: 1.3; }
-.wk-foot .small { font-size: 8pt; margin-top: 4pt; }
-.wl { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 10pt; color: var(--pitch); margin-bottom: 2pt; }
-.wl.mt-xs { margin-top: 7pt; }
-.wk-foot .lines > div { height: 16pt; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 22pt; font-size: 11pt; line-height: 1.3; }
+ol.steps li + li { margin-top: 7.5pt; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 15pt; height: 15pt; border-radius: 50%; background: var(--slot); color: #fff; font-size: 8.5pt; font-weight: 700; line-height: 15pt; text-align: center; }
+.say { background: var(--slot-tint); border-radius: 7pt; padding: 6pt 10pt 7pt; }
+.say > span { display: block; font-size: 7.5pt; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--slot-ink); }
+.say p { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 13pt; line-height: 1.15; margin-top: 1pt; }
+dl.adj > div { display: grid; grid-template-columns: 0.7in 1fr; gap: 6pt; font-size: 10pt; line-height: 1.3; align-items: baseline; }
+dl.adj > div + div { margin-top: 3.5pt; }
+dl.adj dd { margin: 0; color: #2d3a31; }
+.co { position: absolute; left: -15.5pt; top: 0; z-index: 2; width: 12pt; height: 12pt; border-radius: 3pt; background: var(--ink); color: #fff; font-style: normal; font-weight: 700; font-size: 8pt; line-height: 12pt; text-align: center; font-family: "Atkinson Hyperlegible", sans-serif; }
+.what .co { left: -16pt; top: 2.5pt; }
+.run .co { left: -17pt; top: 1.5pt; }
+.gear .co { top: 6pt; left: -15.5pt; }
+.change .co { top: 7pt; left: -17pt; }
+
+/* Week, page two */
+.wk-foot { display: grid; grid-template-columns: 1.32fr 1fr; gap: 18pt; margin-top: 10pt; }
+.huddle { --slot-ink: #7a5800; display: grid; grid-template-columns: 0.8in 1fr; gap: 10pt; border-left: 4.5pt solid #ffd166; padding: 1pt 0 1pt 10.5pt; }
+.huddle p { font-size: 10.5pt; line-height: 1.34; }
+.wk-foot .tip { margin-top: 9pt; padding: 7pt 10pt 8pt; }
+.wk-foot .tip p { font-size: 10pt; line-height: 1.34; }
+.after .q { font-size: 9.5pt; color: var(--muted); margin-top: 1pt; }
+.after .lines.auto { flex-basis: 88pt; }
+
+/* Swap-in games */
+.swap .lede { margin-bottom: 2pt; }
+.swap .band { margin-top: 8pt; padding: 8pt 14pt 9pt; }
+.notes { margin-top: 12pt; }
 
 /* Game day */
-ol.routine { list-style: none; margin: 14pt 0 0; padding: 0; border-left: 3pt solid var(--pitch); }
-ol.routine li { display: grid; grid-template-columns: 1.5in 1fr; gap: 10pt; padding: 11pt 0 11pt 12pt; border-bottom: 1px solid var(--line); font-size: 10pt; line-height: 1.4; }
-ol.routine b { font-family: "Bricolage Grotesque", sans-serif; font-size: 12pt; }
+ol.routine { list-style: none; margin: 14pt 0 0; padding: 0; border-left: 3pt solid var(--pitch); display: flex; flex-direction: column; }
+ol.routine li { flex: 1; display: grid; grid-template-columns: 1.85in 1fr; gap: 10pt; align-items: center; padding: 7pt 0 7pt 12pt; border-bottom: 1px solid var(--line); font-size: 10.5pt; line-height: 1.38; }
+ol.routine b { font-family: "Bricolage Grotesque", sans-serif; font-size: 12.5pt; }
+.sideline { margin-top: 14pt; }
+.shout { border: 1.2px solid var(--line); border-radius: 10pt; padding: 10pt 12pt; }
+.shout > p { font-size: 10pt; line-height: 1.36; }
+.shout-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 7pt; }
+.shout-two p { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 11.5pt; line-height: 1.3; }
+.shout-two .no .label { color: var(--cone-deep); }
+.shout-two .no p { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--cone); }
+.sideline .tip { margin-top: 10pt; }
 
 /* Rotation charts */
-.chart { margin-bottom: 14pt; break-inside: avoid; }
+.chart { break-inside: avoid; margin-top: 10pt; }
 .chart-head { display: flex; align-items: baseline; gap: 10pt; margin-bottom: 5pt; }
-.chart-head span { color: var(--muted); font-size: 8.5pt; }
-table.grid th, table.grid td { border: 1px solid #cfc7b3; }
-table.rot th { font-size: 7pt; font-weight: 700; color: var(--muted); padding: 2.5pt 2pt; text-align: center; }
+.chart-head span { color: var(--muted); font-size: 9pt; }
+table.rot th { font-size: 8pt; font-weight: 700; color: var(--muted); padding: 3pt 2pt; text-align: center; }
 table.rot th.period { background: var(--pitch); color: #fff; text-transform: uppercase; letter-spacing: .06em; border-color: var(--pitch); }
-table.rot th.win { font-weight: 400; }
-table.rot td { height: 15pt; text-align: center; font-size: 7pt; font-weight: 700; }
+table.rot th.win { font-weight: 400; color: var(--ink); }
+table.rot td { height: var(--row, 20pt); text-align: center; font-size: 8pt; font-weight: 700; }
 table.rot td.on { background: #4fb36b; }
 table.rot td.gk { background: var(--cone); color: #fff; }
 table.rot .ps { border-left: 2px solid var(--ink); }
-table.rot td.name { width: 2in; text-align: left; padding: 0 6pt; }
-table.rot td.name b { display: inline-block; width: 14pt; }
-table.rot td.name i { display: inline-block; width: 1.55in; border-bottom: 1px solid #cfc7b3; height: 9pt; vertical-align: bottom; }
+table.rot td.name { width: 2in; text-align: left; padding: 0 6pt; white-space: nowrap; }
+table.rot td.name b { display: inline-block; width: 15pt; font-size: 9.5pt; }
+table.rot td.name i { display: inline-block; width: 1.5in; border-bottom: 1px solid var(--rule); height: 10pt; vertical-align: -3pt; }
 table.rot th.name { text-align: left; padding-left: 6pt; width: 2in; }
-table.rot .mins { width: 0.45in; font-weight: 700; color: var(--ink); }
+table.rot .mins { width: 0.45in; font-weight: 700; font-size: 9.5pt; color: var(--ink); }
 
 /* Forms */
-.form-row, .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8pt 16pt; margin-top: 12pt; }
-.form-row span, .form-grid span { display: flex; align-items: flex-end; gap: 5pt; font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); white-space: nowrap; }
-.form-row i, .form-grid i { flex: 1; border-bottom: 1px solid #b8ae96; height: 14pt; }
-table.roster, table.sheet { margin-top: 12pt; }
-table.roster th, table.sheet th { font-size: 7pt; text-transform: uppercase; letter-spacing: .07em; color: #fff; background: var(--pitch); border-color: var(--pitch); padding: 4pt 5pt; text-align: left; }
-table.roster td, table.sheet td { height: 28pt; padding: 0 5pt; font-size: 8pt; color: var(--muted); }
-table.roster td:first-child, table.sheet td:first-child { width: 0.3in; text-align: center; font-weight: 700; color: var(--ink); }
-table.sheet td { height: 27pt; }
-table.sheet th:nth-child(2) { width: 1.9in; }
-.goal-box { margin-top: 12pt; background: var(--cone-tint); border-radius: 8pt; padding: 8pt 11pt 4pt; }
+.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6pt 16pt; margin-top: 10pt; }
+.form-grid.four { grid-template-columns: repeat(4, 1fr); }
+.form-grid span { display: flex; align-items: flex-end; gap: 5pt; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.form-grid i { flex: 1; border-bottom: 1px solid var(--rule); height: 21pt; }
+.tbl { margin-top: 12pt; }
+table.roster td, table.sheet td, table.snack td { height: 24pt; padding: 0 5pt; font-size: 9pt; color: var(--muted); }
+table.roster td:first-child, table.sheet td:first-child, table.snack td:first-child { width: 0.3in; text-align: center; font-weight: 700; color: var(--ink); }
+table.roster th:nth-child(2) { width: 22%; } table.roster th:nth-child(3) { width: 22%; } table.roster th:nth-child(4) { width: 17%; }
+table.sheet th:nth-child(2) { width: 1.8in; }
+table.snack th:nth-child(1) { width: 0.6in; text-align: center; } table.snack th:nth-child(2) { width: 1.05in; } table.snack th:nth-child(3) { width: 1.95in; } table.snack th:nth-child(4) { width: 1.35in; }
+table.sheet th:not(:nth-child(2)):not(:last-child) { text-align: center; width: 0.5in; }
+table.sheet th:first-child { width: 0.3in; }
+.goal-box { margin-top: 10pt; background: var(--cone-tint); border-radius: 8pt; padding: 8pt 11pt 6pt; }
 .goal-box .label { color: var(--cone-deep); }
+.goal-box .lines > div { border-color: #d9a07c; }
+.notes2 { margin-top: 10pt; }
 
 /* Letter */
-.letter { margin-top: 14pt; border: 1.2px solid var(--line); border-radius: 10pt; padding: 18pt 22pt; font-size: 11pt; line-height: 1.5; background: #fcfbf7; }
-.letter p { margin: 0 0 9pt; }
-.letter ul { margin: 0 0 8pt; padding-left: 16pt; }
+.letter { margin-top: 12pt; border: 1.2px solid var(--line); border-radius: 10pt; padding: 16pt 20pt; font-size: 11pt; line-height: 1.46; background: #fcfbf7; display: flex; flex-direction: column; justify-content: space-between; }
+.letter p, .letter ul { margin: 0; }
+.letter ul { padding-left: 16pt; }
+.texts { margin-top: 10pt; background: var(--pitch-tint); border-radius: 10pt; padding: 10pt 14pt 11pt; }
+.texts > div { display: grid; grid-template-columns: 1.45fr 1fr; gap: 16pt; margin-top: 3pt; }
+.texts p { font-size: 10pt; line-height: 1.4; }
+.texts p + p { border-left: 1.5px solid rgba(29,90,52,.3); padding-left: 14pt; }
 
 /* What if */
-dl.whatif { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt 24pt; margin-top: 18pt; }
-dl.whatif > div { border-top: 1.5px solid var(--ink); padding-top: 6pt; }
-dl.whatif dt { font-family: "Bricolage Grotesque", sans-serif; font-size: 12.5pt; font-weight: 800; }
-dl.whatif dd { margin-top: 4pt; font-size: 10pt; line-height: 1.42; }
+dl.whatif { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24pt; margin-top: 12pt; align-content: space-between; }
+dl.whatif > div { border-top: 1.5px solid var(--ink); padding: 7pt 0 8pt; }
+dl.whatif dt { font-family: "Bricolage Grotesque", sans-serif; font-size: 14pt; font-weight: 800; line-height: 1.1; }
+dl.whatif dd { margin-top: 4pt; font-size: 11pt; line-height: 1.42; }
 
 /* Blank plan */
-.blank-block { display: grid; grid-template-columns: 2.6in 1fr; gap: 14pt; margin-top: 12pt; padding-top: 10pt; border-top: 1.5px solid var(--ink); }
-.sketch { margin-top: 6pt; height: 1.45in; border-radius: 8pt; border: 1.4px solid #b8ae96; background: repeating-linear-gradient(90deg, #f4f8f1 0 22pt, #fff 22pt 44pt); }
-.bb-right .lines > div { height: 16pt; }
-.bb-right .label { display: block; margin-top: 4pt; }
+.blank-block { flex: 1 0 auto; display: grid; grid-template-columns: 2.5in 1fr; gap: 16pt; margin-top: 10pt; padding-top: 9pt; border-top: 2pt solid var(--slot); }
+.bb-left, .bb-right { display: flex; flex-direction: column; }
+.bb-tag { display: flex; justify-content: space-between; align-items: flex-end; }
+.bb-tag b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 13pt; line-height: 1; color: var(--slot-ink); }
+.bb-tag span, .wline span { display: flex; align-items: flex-end; gap: 5pt; font-size: 8.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
+.bb-tag i { width: 0.5in; border-bottom: 1px solid var(--rule); height: 12pt; }
+.sketch { flex: 1; min-height: 1.15in; margin-top: 6pt; border-radius: 7pt; border: 1.2px solid rgba(29,90,52,.35); background: repeating-linear-gradient(90deg, #eef5e9 0 20pt, #f6faf3 20pt 40pt); }
+.bb-right { justify-content: space-between; }
+.wline { display: flex; align-items: flex-end; gap: 6pt; height: 22pt; }
+.wline i { flex: 1; border-bottom: 1px solid var(--rule); height: 22pt; }
 
 /* Awards */
-.awards { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; margin-top: 16pt; }
-.awards > div { border: 1.2px solid var(--line); border-radius: 10pt; padding: 10pt 12pt; display: flex; flex-direction: column; gap: 2pt; }
-.awards b { font-family: "Bricolage Grotesque", sans-serif; font-size: 12pt; }
-.awards span { color: var(--muted); }
+.awards { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 7pt 10pt; margin-top: 14pt; }
+.awards > div { border: 1.2px solid var(--line); border-radius: 10pt; padding: 6pt 12pt; display: flex; flex-direction: column; justify-content: center; gap: 1pt; }
+.awards b { font-family: "Bricolage Grotesque", sans-serif; font-size: 12.5pt; }
+.awards span { color: var(--muted); font-size: 10pt; }
 
 /* Certificate */
 .page.cert { padding: 0.4in; }
@@ -1645,7 +2337,7 @@ dl.whatif dd { margin-top: 4pt; font-size: 10pt; line-height: 1.42; }
 .cert-line.thin { height: 28pt; border-bottom-width: 1px; }
 .cert-sign { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18pt; width: 5.6in; margin-top: 46pt; }
 .cert-sign .cert-line { width: 100%; }
-.cert-sign span { display: block; font-size: 8pt; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 4pt; }
+.cert-sign span { display: block; font-size: 8.5pt; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-top: 4pt; }
 
 /* Cover */
 .page.cover { background: var(--pitch-deep); color: #fff; padding: 0.6in; }
@@ -1662,47 +2354,103 @@ dl.whatif dd { margin-top: 4pt; font-size: 10pt; line-height: 1.42; }
 .cover-foot { margin-top: 16pt; font-size: 9pt; color: #a9c4a0; letter-spacing: .04em; }
 
 /* Back */
-.page.back { background: var(--paper); justify-content: center; padding: 0.8in; }
-.back h1 { font-size: 30pt; max-width: 5.5in; }
-.back .tools { display: grid; gap: 10pt; margin-top: 22pt; }
-.back .tools div { background: #fff; border: 1.2px solid var(--line); border-radius: 10pt; padding: 12pt 14pt; }
-.back .tools b { font-family: "Bricolage Grotesque", sans-serif; font-size: 13pt; display: block; }
-.back .fine { margin-top: auto; font-size: 7.5pt; color: var(--muted); line-height: 1.45; }
+.page.back { background: var(--paper); padding: 0.7in 0.8in 0.55in; }
+.back h1 { font-size: 30pt; max-width: 5.5in; white-space: pre-wrap; }
+.back .tools { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-top: 20pt; }
+.back .tools a { display: flex; flex-direction: column; background: #fff; border: 1.2px solid var(--line); border-radius: 10pt; padding: 13pt 15pt 12pt; font-size: 10.5pt; line-height: 1.42; }
+.back .tools b { font-family: "Bricolage Grotesque", sans-serif; font-size: 14.5pt; line-height: 1.1; display: block; margin-bottom: 4pt; }
+.back .tools span { margin-top: auto; padding-top: 10pt; font-weight: 700; font-size: 9.5pt; color: var(--pitch); }
+.back .ages { margin-top: 18pt; background: var(--pitch-deep); color: #fff; border-radius: 12pt; padding: 17pt 18pt 18pt; }
+.back .ages h3 { margin: 0; font-size: 16pt; color: #fff; }
+.back .ages p { margin-top: 4pt; font-size: 10.5pt; color: #dcebd5; }
+.back .ages ul { list-style: none; margin: 13pt 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8pt; }
+.back .ages li { border: 1px solid rgba(255,255,255,.3); border-radius: 8pt; padding: 9pt 11pt 8pt; }
+.back .ages li b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 22pt; line-height: 1; letter-spacing: -0.02em; }
+.back .ages li span { display: block; margin-top: 3pt; font-size: 9pt; color: #dcebd5; }
+.back .ages li.me { background: #fff; border-color: #fff; color: var(--ink); }
+.back .ages li.me span { color: var(--cone-deep); font-weight: 700; }
+.back .favor { margin-top: 12pt; background: var(--cone-tint); border-radius: 12pt; padding: 14pt 18pt; display: grid; grid-template-columns: 1.1in 1fr; gap: 16pt; align-items: center; }
+.back .favor svg { width: 100%; display: block; }
+.back .favor p { margin: 0; font-size: 11pt; line-height: 1.42; }
+.back .favor b { font-family: "Bricolage Grotesque", sans-serif; font-size: 12.5pt; }
+.back .fine { margin-top: auto; padding-top: 14pt; font-size: 8pt; color: var(--muted); line-height: 1.45; }
 `;
 
-function backCover(): ReactNode {
+function backCover(age: Age): ReactNode {
+  const tools: [string, string, string][] = [
+    [
+      "Practice plan builder",
+      "Pick your age group, team size and what to work on. Get a timed plan in two minutes.",
+      "/practice-plan",
+    ],
+    [
+      "Playing-time planner",
+      "Type in tonight’s players and get fair subs for your exact game format.",
+      "/playing-time",
+    ],
+    [
+      "Drill library",
+      `${DRILLS.length} games with pictures, sorted by age and by skill.`,
+      "/drills",
+    ],
+    [
+      "The Monday email",
+      "A ready-made practice for your age group, every week of the season.",
+      "",
+    ],
+  ];
   return (
     <section className="page back">
       <Wordmark size={16} />
-      <h1 style={{ marginTop: "0.5in" }}>Your season doesn’t stop at week 8</h1>
+      <h1 style={{ marginTop: "0.42in" }}>Your season doesn’t stop at week 8</h1>
       <p className="lede">
         When you need a ninth practice, a rainy-day plan or subs for a different
         number of kids, these free tools on our website pick up where the pack
         leaves off. No account needed.
       </p>
       <div className="tools">
-        <div>
-          <b>Practice plan builder</b>
-          Pick your age group, team size and what to work on. Get a timed plan
-          in two minutes.
-        </div>
-        <div>
-          <b>Playing-time planner</b>
-          Type in tonight’s players and get fair subs for your exact game
-          format.
-        </div>
-        <div>
-          <b>Drill library</b>
-          40 games with field diagrams, sorted by age.
-        </div>
-        <div>
-          <b>The Monday email</b>A ready-made practice for your age group every
-          week of the season.
-        </div>
+        {tools.map(([name, text, path]) => (
+          <a key={name} href={`https://playfloodlight.com${path}`}>
+            <b>{name}</b>
+            {text}
+            <span>playfloodlight.com{path}</span>
+          </a>
+        ))}
       </div>
-      <p className="lede" style={{ marginTop: "18pt", fontWeight: 700 }}>
-        playfloodlight.com
-      </p>
+      <div className="ages">
+        <h3>Coaching a different age next season?</h3>
+        <p>
+          There’s a Season Pack for each age group, built the same way, and a
+          bundle with all four.
+        </p>
+        <ul>
+          {AGES.map((a) => {
+            const g = getAgeGroup(a);
+            return (
+              <li key={a} className={a === age ? "me" : undefined}>
+                <b>{g.label}</b>
+                <span>{a === age ? "This pack" : g.years}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className="favor">
+        <svg viewBox="0 0 86 16" aria-hidden="true">
+          {[0, 1, 2, 3, 4].map((k) => (
+            <path
+              key={k}
+              transform={`translate(${k * 17.5} 0)`}
+              d="M8 1.2l2.1 4.3 4.7.7-3.4 3.3.8 4.7L8 12l-4.2 2.2.8-4.7L1.2 6.2l4.7-.7z"
+              fill="var(--cone)"
+            />
+          ))}
+        </svg>
+        <p>
+          <b>Did the pack help?</b> A short review on Etsy takes a minute and
+          helps the next volunteer coach find it. Thank you for coaching.
+        </p>
+      </div>
       <p className="fine">
         For personal and team use. Please don’t resell or share this file. If
         another coach in your league wants a copy, point them to our shop.
@@ -1716,12 +2464,89 @@ function backCover(): ReactNode {
   );
 }
 
-function doc(body: ReactNode, extraCss = "", check = false): string {
+/**
+ * Scripts that run in the page before it is printed.
+ *
+ * FILL_LINES: write-on areas marked "auto" get as many lines as fit the room left on their page,
+ * never tighter than 22pt, so no page ends in a blank gap.
+ *
+ * CHECKS (only in the build's test pass): reports anything that runs off a page, any page that
+ * stops well short of the bottom margin, and any drill-card line that wraps onto a second line.
+ */
+/** Keeps the PDF's bookmark panel to one entry per page: only page titles count as headings. */
+const OUTLINE = `document.querySelectorAll('h2,h3,h4,.cover h1').forEach(function(el){el.setAttribute('role','presentation');});`;
+const FILL_LINES = `document.querySelectorAll('.lines.auto').forEach(function(el){var n=Math.max(1,Math.floor(el.clientHeight/(22*96/72)));el.innerHTML=new Array(n+1).join('<div></div>');});`;
+const CHECKS = `
+var pbs=[].slice.call(document.querySelectorAll('.pb'));
+var bad=pbs.filter(function(b){return b.scrollHeight>b.clientHeight+1}).map(function(b){return b.parentElement.dataset.page+':'+(b.scrollHeight-b.clientHeight)});
+document.body.setAttribute('data-overflow',bad.join(',')||'none');
+var short=pbs.map(function(b){var r=b.getBoundingClientRect(),m=r.top;[].forEach.call(b.children,function(c){m=Math.max(m,c.getBoundingClientRect().bottom)});return [b.parentElement.dataset.page,Math.round(r.bottom-m)]}).filter(function(x){return x[1]>40}).map(function(x){return x.join(':')});
+document.body.setAttribute('data-short',short.join(',')||'none');
+document.body.setAttribute('data-pages',document.querySelectorAll('.page').length);
+var wrap=[].slice.call(document.querySelectorAll('.drill ol.steps li,.drill .adj dd,.drill .say p')).filter(function(e){return e.getBoundingClientRect().height>parseFloat(getComputedStyle(e).lineHeight)*1.5}).map(function(e){return e.textContent.trim()});
+document.body.setAttribute('data-wrapped',encodeURIComponent(JSON.stringify(wrap.filter(function(t,i){return wrap.indexOf(t)===i}))));
+`;
+
+/**
+ * The ink-saver copy of a pack: the same pages in black and white, with outlines where the color
+ * copy has filled boxes. Home printers and school copiers are why this exists: color fills are the
+ * most common complaint about printables.
+ *
+ * INK_CSS handles the parts that need a different drawing (pictures, charts, the cover).
+ * INK_SCRIPT then walks every element: any filled background becomes white with an outline, and
+ * every color becomes a gray of the same darkness. Nothing changes size, so page numbers match.
+ */
+const INK_CSS = String.raw`
+body.ink * { background-image: none !important; }
+body.ink ol.steps li::before { background: #fff; color: #111; box-shadow: inset 0 0 0 1pt #333; }
+body.ink .cert-in { outline-color: #8a8a8a; }
+body.ink .cover-field { display: none; }
+body.ink .page svg { --dg-field: #fff !important; --dg-stripe: transparent !important; --dg-edge: #8a8a8a !important; --dg-line: #5c5c5c !important; --dg-zone: rgba(0,0,0,.09) !important; }
+body.ink table.rot td.on::after { content: ""; display: inline-block; vertical-align: middle; width: 9pt; height: 9pt; border-radius: 1.5pt; background: #2b2b2b; }
+body.ink table.rot td.gk { font-size: 9pt; }
+body.ink .sketch { border-color: #8a8a8a; }
+`;
+const INK_SCRIPT = `
+(function(){
+function parse(c){var m=/rgba?\\(([^)]+)\\)/.exec(c||'');if(!m)return null;var p=m[1].split(',').map(parseFloat);return{r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1};}
+function lum(c){return(0.2126*c.r+0.7152*c.g+0.0722*c.b)/255;}
+function gray(v,a){v=Math.round(Math.max(0,Math.min(1,v))*255);return'rgba('+v+','+v+','+v+','+a+')';}
+var todo=[];
+[].forEach.call(document.querySelectorAll('.page, .page *'),function(el){
+  if(el.classList.contains('vh'))return;
+  var cs=getComputedStyle(el),set=[];
+  if(el instanceof SVGElement){
+    ['fill','stroke'].forEach(function(k){var v=parse(cs[k]);if(v&&v.a>0)set.push([k,gray(lum(v),v.a)]);});
+  }else{
+    var bg=parse(cs.backgroundColor);
+    if(bg&&bg.a>0&&!(bg.r>250&&bg.g>250&&bg.b>250)){
+      set.push(['background-color',el.tagName==='TD'||el.tagName==='TH'?'transparent':'#fff']);
+      var bordered=['Top','Right','Bottom','Left'].some(function(s){return parseFloat(cs['border'+s+'Width'])>0;});
+      if(!bordered&&!el.classList.contains('page')&&el.tagName!=='TD'&&el.tagName!=='TH')set.push(['box-shadow','inset 0 0 0 0.75pt #8a8a8a']);
+    }
+    var col=parse(cs.color);
+    if(col){var L=lum(col);set.push(['color',L>0.6?'#111':gray(Math.min(L,0.3),1)]);}
+    ['Top','Right','Bottom','Left'].forEach(function(s){
+      var bc=parse(cs['border'+s+'Color']);
+      if(bc&&bc.a>0&&parseFloat(cs['border'+s+'Width'])>0)set.push(['border-'+s.toLowerCase()+'-color',gray(Math.min(lum(bc),0.6),bc.a)]);
+    });
+  }
+  if(set.length)todo.push([el,set]);
+});
+todo.forEach(function(t){t[1].forEach(function(kv){t[0].style.setProperty(kv[0],kv[1],'important');});});
+})();
+`;
+
+function doc(
+  body: ReactNode,
+  extraCss = "",
+  check = false,
+  title = "Floodlight Season Pack",
+  ink = false,
+): string {
   const html = renderToStaticMarkup(<>{body}</>);
-  const script = check
-    ? `<script>document.fonts.ready.then(()=>{const bad=[...document.querySelectorAll('.pb')].filter(b=>b.scrollHeight>b.clientHeight+1).map(b=>b.parentElement.dataset.page+':'+(b.scrollHeight-b.clientHeight));document.body.setAttribute('data-overflow',bad.join(',')||'none');document.body.setAttribute('data-pages',document.querySelectorAll('.page').length);const wrap=[...document.querySelectorAll('.drill ol.steps li,.drill .adj dd')].filter(e=>e.getBoundingClientRect().height>parseFloat(getComputedStyle(e).lineHeight)*1.5).map(e=>e.textContent.trim());document.body.setAttribute('data-wrapped',encodeURIComponent(JSON.stringify([...new Set(wrap)])));});</script>`
-    : "";
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Floodlight Season Pack</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${CSS}${extraCss}</style></head><body>${html}${script}</body></html>`;
+  const script = `<script>document.fonts.ready.then(function(){${OUTLINE}${FILL_LINES}${ink ? INK_SCRIPT : ""}${check ? CHECKS : ""}});</script>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>${title}</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${CSS}${extraCss}${ink ? INK_CSS : ""}</style></head><body${ink ? ' class="ink"' : ""}>${html}${script}</body></html>`;
 }
 
 /** Every page of one pack, in order, as React nodes. */
@@ -1745,12 +2570,20 @@ export function packNodes(age: Age): ReactNode[] {
   return [
     <Fragment key="cover">{cover(age, total)}</Fragment>,
     ...pages.map((p, i) => <Fragment key={i}>{p.render(i + 2, ctx)}</Fragment>),
-    <Fragment key="back">{backCover()}</Fragment>,
+    <Fragment key="back">{backCover(age)}</Fragment>,
   ];
 }
 
-export function packHtml(age: Age, check = false): string {
-  return doc(packNodes(age), "", check);
+export function packHtml(age: Age, check = false, ink = false): string {
+  const g = getAgeGroup(age);
+  // The title shows in the PDF reader's tab and in a phone's file list.
+  return doc(
+    packNodes(age),
+    "",
+    check,
+    `${g.label} Soccer Season Pack${ink ? " (ink-saver)" : ""}: 8 Practice Plans | Floodlight`,
+    ink,
+  );
 }
 
 export function pageCount(age: Age): number {
@@ -1932,7 +2765,10 @@ export function listingImages(age: Age): { name: string; html: string }[] {
           <span className="n">1</span>
           <div>
             <b>Download it right after you buy</b>
-            <span>One PDF, {total} pages, US Letter size.</span>
+            <span>
+              {total} pages, US Letter size, in full color and in an ink-saver
+              copy.
+            </span>
           </div>
         </div>
         <div>
@@ -1957,10 +2793,20 @@ export function listingImages(age: Age): { name: string; html: string }[] {
         <div>
           <span className="n">4</span>
           <div>
-            <b>Game day is sorted too</b>
+            <b>Game day is covered too</b>
             <span>
               Subs, a game-day sheet and a routine from arrival to the final
               whistle.
+            </span>
+          </div>
+        </div>
+        <div>
+          <span className="n">5</span>
+          <div>
+            <b>Easy on your printer</b>
+            <span>
+              The ink-saver copy is black and white, with outlines instead of
+              filled boxes.
             </span>
           </div>
         </div>
@@ -2053,6 +2899,9 @@ const TAG_10: Record<Age, string> = {
 const weekList = () =>
   SEASON.map((w) => `Week ${w.week}: ${w.theme}`).join("\n");
 
+/** The bundle's four ink-saver PDFs travel as one zip: Etsy takes five files per listing. */
+export const INK_ZIP = "floodlight-ink-saver-all-ages.zip";
+
 const goodToKnow = [
   "GOOD TO KNOW",
   "• Instant download from your Etsy Purchases page.",
@@ -2071,21 +2920,24 @@ function singleListing(age: Age, n: number): EtsyListing {
   const years = g.years.toLowerCase();
   const items = [
     `• 8 timed practices (${guide.practiceLength} minutes each), two pages per practice`,
-    "• Every drill on one card: a field drawing, 3 short steps and one line to say",
-    "• An easier and a harder version of every drill",
+    "• Every game on one card: a picture of the setup, 3 short steps and one line to say",
+    "• An easier and a harder version of every game",
+    "• A one-page guide to reading a practice page, with a key to the pictures",
     ...(swapIns.length
-      ? [`• ${swapIns.length} swap-in games for when a drill isn't working`]
+      ? [`• ${swapIns.length} swap-in games for when a game isn't working`]
       : []),
     `• What ${g.label} players are like, and what to work on with them`,
     "• Season at a glance: one theme a week, building from simple to harder",
     `• ${charts} playing-time charts for ${squads[0]} to ${squads[squads.length - 1]} players (${fmt})`,
     "• Game-day routine and a game-day sheet",
-    "• Team roster",
-    "• Parent welcome email, ready to copy and send",
+    "• Team roster, and a snack and helper sign-up sheet",
+    "• Parent welcome email and two texts, ready to copy and send",
     `• “What if…” fixes for the ${whatIfs(age).length} things that go wrong at practice`,
     "• First-week checklist and coach bag list",
     "• Blank practice plan for your own ideas",
     `• ${AWARDS.length} end-of-season award ideas and a player certificate`,
+    "• Each practice prints on one sheet, front and back",
+    "• Tap-to-jump contents and bookmarks, so it works on a phone at the field",
   ];
   const total = pageCount(age);
   const description = [
@@ -2094,17 +2946,20 @@ function singleListing(age: Age, n: number): EtsyListing {
     "This is a digital download. Nothing will be shipped.",
     "",
     "WHAT YOU GET",
-    `One PDF, ${total} pages, US Letter size (8.5 × 11 in).`,
+    `Two PDFs of the same ${total} pages, US Letter size (8.5 × 11 in):`,
+    "• Full color, for your phone, tablet or a color printer",
+    "• Ink-saver, in black and white with outlines instead of filled boxes, for home printers",
     "",
+    "INSIDE",
     ...items,
     "",
     "WHO IT'S FOR",
     `New and volunteer coaches of ${g.label} teams (${years}) in rec leagues, community programs and school clubs. No soccer experience needed.`,
     "",
     "HOW IT WORKS",
-    "1. Buy, then download the PDF straight away from your Etsy Purchases page.",
+    "1. Buy, then download the PDFs right away from your Etsy Purchases page.",
     "2. Print the week you need, or open it on your phone at the field.",
-    "3. Run practice, then jot notes in the “How did it go?” lines.",
+    "3. Run practice, then jot notes in the “After practice” lines.",
     "",
     "THE 8 WEEKS",
     weekList(),
@@ -2134,7 +2989,10 @@ function singleListing(age: Age, n: number): EtsyListing {
       "volunteer coach",
     ],
     description,
-    pdfs: [`floodlight-${age}-season-pack.pdf`],
+    pdfs: [
+      `floodlight-${age}-season-pack.pdf`,
+      `floodlight-${age}-season-pack-ink-saver.pdf`,
+    ],
     photos: [
       `${age}-1-hero`,
       `${age}-2-inside`,
@@ -2160,16 +3018,17 @@ function bundleListing(): EtsyListing {
     "This is a digital download. Nothing will be shipped.",
     "",
     "WHAT YOU GET",
-    `Four PDFs, ${total} pages in all, US Letter size (8.5 × 11 in).`,
+    `Four full-color PDFs, ${total} pages in all, US Letter size (8.5 × 11 in), plus a zip file with an ink-saver (black and white) copy of each pack for home printers.`,
     "",
     ...lines,
     "",
     "EVERY PACK INCLUDES",
-    "• 8 timed practices, two pages each, with a field diagram for every drill",
-    "• “Say this” lines, plus an easier and a harder version of every drill",
+    "• 8 timed practices, two pages each, with a picture of the setup for every game",
+    "• “Say this” lines, plus an easier and a harder version of every game",
     "• Playing-time charts so every child gets fair minutes",
-    "• Game-day routine, game-day sheet and team roster",
+    "• Game-day routine, game-day sheet, team roster and snack sign-up",
     "• Parent welcome email, “What if…” fixes and a first-week checklist",
+    "• A guide to reading a practice page, tap-to-jump contents and bookmarks",
     "• End-of-season award ideas and a player certificate",
     "",
     "WHO IT'S FOR",
@@ -2204,7 +3063,7 @@ function bundleListing(): EtsyListing {
       "volunteer coach",
     ],
     description,
-    pdfs: AGES.map((a) => `floodlight-${a}-season-pack.pdf`),
+    pdfs: [...AGES.map((a) => `floodlight-${a}-season-pack.pdf`), INK_ZIP],
     photos: [
       "bundle-1-hero",
       ...AGES.map((a) => `${a}-1-hero`),

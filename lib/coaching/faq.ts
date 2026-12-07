@@ -40,7 +40,7 @@ export const HOME_FAQ: Faq[] = [
   },
   {
     q: "What equipment do I need to coach youth soccer?",
-    a: "One ball per player plus two spares, 8 to 20 disc cones, pinnies (bibs) for half the team, and two small goals or cones to make them. Floodlight's packing list works out the exact numbers for your team size.",
+    a: "One ball per player plus two spares, 8 to 20 disc cones, pinnies for half the team, and two small goals or cones to make them. Floodlight's packing list works out the exact numbers for your team size.",
   },
   {
     q: "How do I stop kids standing in lines at soccer practice?",

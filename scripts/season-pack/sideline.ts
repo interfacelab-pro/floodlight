@@ -7,7 +7,7 @@ import { DRILLS } from "@/lib/coaching/drills";
 export interface Sideline {
   /** What the game is, in one line. */
   sum: string;
-  /** Space first, then kit. Short chips, not sentences. */
+  /** Space first, then gear. Short chips, not sentences. */
   gear: string[];
   /** Up to three things to do, in order. */
   steps: string[];
@@ -260,7 +260,7 @@ export const SIDELINE: Record<string, Sideline> = {
     sum: "Call a number. Two players race out and battle.",
     gear: ["25 × 20 yd", "2 small goals", "1 ball + spares"],
     steps: [
-      "Teams on opposite sides. Give everyone a number.",
+      "Two teams on opposite sides. Number everyone.",
       "Call a number. Both run out. Win it, score.",
       "Call two numbers, or “Everyone!” to finish.",
     ],
@@ -345,7 +345,7 @@ export const SIDELINE: Record<string, Sideline> = {
     gear: ["30 × 20 yd", "5 yd end zones", "8 cones", "1 ball, pinnies"],
     steps: [
       "Two teams, no keepers. First to 5 wins.",
-      "Score: a teammate controls your pass in the zone.",
+      "To score, pass to a teammate in the end zone.",
       "No waiting in the zone. Run onto the pass.",
     ],
     say: "Look forward first!",
@@ -356,7 +356,7 @@ export const SIDELINE: Record<string, Sideline> = {
     sum: "Attacker vs defender. Race to get a shot off.",
     gear: ["20 × 15 yd", "1 goal", "Spare balls", "4 cones"],
     steps: [
-      "Attackers 20 yards out. Defenders beside the goal.",
+      "Attackers 20 yards out. Defenders by the goal.",
       "Defender passes out, then runs to defend.",
       "Attacker tries to score. Then swap lines.",
     ],
@@ -392,7 +392,7 @@ export const SIDELINE: Record<string, Sideline> = {
     sum: "Two attackers vs one defender. Pass or dribble?",
     gear: ["25 × 20 yd", "1 goal", "Balls", "Pinnies"],
     steps: [
-      "Two attacker lines 25 yards out. Defenders by goal.",
+      "Two lines of attackers 25 yards from the goal.",
       "Defender passes out, steps up. Go 2v1!",
       "Defender wins it? Dribble over halfway. Rotate.",
     ],
@@ -406,7 +406,7 @@ export const SIDELINE: Record<string, Sideline> = {
     steps: [
       "Show it: knees bent, side-on, arm's length away.",
       "Attacker dribbles at the defender to the far line.",
-      "Defender slows them and pushes wide. Then swap.",
+      "Defender slows them, pushes wide. Then swap.",
     ],
     say: "Get low. Don't dive in!",
     easier: "Attacker walks. Practice the stance.",
@@ -464,9 +464,9 @@ export const SIDELINE: Record<string, Sideline> = {
     sum: "Shots from outside the cone line count double.",
     gear: ["Your field", "2 goals", "4 cones", "1 ball, pinnies"],
     steps: [
-      "Mark a line 15 yards from each goal.",
+      "Cones mark a shooting line in each half.",
       "Goals from outside the line count 2.",
-      "Keeper saves count 1 for their team.",
+      "Teams keep their own score out loud.",
     ],
     say: "See the goal? Shoot!",
     easier: "Move the line closer.",

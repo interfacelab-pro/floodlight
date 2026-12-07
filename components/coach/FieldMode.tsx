@@ -158,7 +158,7 @@ export default function FieldMode({ blocks, title, age, onClose }: Props) {
             <>
               <h2 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-tight">{b.drill.name}</h2>
               <div className="mt-4 overflow-hidden rounded-2xl bg-white">
-                <DrillDiagram kind={b.drill.diagram} title={b.drill.name} />
+                <DrillDiagram slug={b.drill.slug} title={b.drill.name} />
               </div>
               <ol className="mt-5 space-y-3">
                 {b.drill.steps.map((s, n) => (
