@@ -28,7 +28,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Small touches, keep it close!", "Sole of the foot on top to stop.", "Eyes up, not on your shoes."],
     easier: "Let them stop the ball with any body part, even a hand.",
     harder: "Add \"yellow light\" for slow-motion dribbling, and \"purple light\" to dribble backwards.",
-    diagram: "lines",
   },
   {
     slug: "body-part-dribble",
@@ -51,7 +50,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Find the empty space!", "Little taps, like the ball is glued to you.", "How fast can you stop it?"],
     easier: "Stick to three body parts: foot, knee, hand.",
     harder: "Call two body parts at once, or call a number and they make groups of that size with their balls.",
-    diagram: "box",
   },
   {
     slug: "copy-the-coach",
@@ -74,7 +72,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Gentle taps, the ball is sleeping.", "Use both feet!", "Who can show me a new trick?"],
     easier: "Do the moves standing still with no dribbling in between.",
     harder: "Add a turn: drag the ball back and go the other way.",
-    diagram: "spots",
   },
   {
     slug: "toe-taps-and-tick-tocks",
@@ -97,7 +94,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Stay on your toes.", "Light touches, quick feet.", "Count your taps. Beat your score!"],
     easier: "Go slower and let them hold their arms out for balance.",
     harder: "Do each move while looking at you, not the ball. Call out a color you're holding up.",
-    diagram: "spots",
   },
   {
     slug: "ball-tag",
@@ -120,7 +116,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Keep the ball close so you can escape!", "Change direction fast.", "Look where the taggers are."],
     easier: "Use only one tagger and a bigger square.",
     harder: "Tagged players hold the ball above their head until a teammate dribbles through their legs.",
-    diagram: "box",
   },
   {
     slug: "hungry-hippos",
@@ -143,7 +138,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Feet only, no hands!", "Dribble, don't kick it away!", "Quick, the next hippo is waiting!"],
     easier: "Two groups instead of four, and no stealing.",
     harder: "Players must use their weaker foot only.",
-    diagram: "box",
   },
   {
     slug: "pairs-passing-warmup",
@@ -166,7 +160,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Ankle locked, toe up.", "Pass it to their feet.", "Open your body before the ball arrives."],
     easier: "Move the cones closer and allow as many touches as they need.",
     harder: "One-touch passing only, and count how many in a row.",
-    diagram: "pairs",
   },
   {
     slug: "pass-and-follow",
@@ -189,7 +182,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Pass, then move!", "Call your teammate's name.", "First touch out of your feet."],
     easier: "Use one ball only.",
     harder: "Add a third ball and play two-touch only.",
-    diagram: "box",
   },
   {
     slug: "dynamic-warmup",
@@ -212,7 +204,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Arms moving too!", "Stay light on your feet.", "Chat to the person next to you."],
     easier: "Fewer moves, more jogging.",
     harder: "Finish each lap with a sprint for the last 5 yards.",
-    diagram: "lanes",
   },
   {
     slug: "juggling-challenge",
@@ -235,7 +226,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Toe pointed, ankle locked.", "Kick it no higher than your belly.", "Beat your own score, not your friend's."],
     easier: "Let the ball bounce once between every kick.",
     harder: "Alternate feet, or add thighs.",
-    diagram: "spots",
   },
   {
     slug: "rondo-4v1",
@@ -258,7 +248,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Move to help the player with the ball.", "Don't pass to someone who is hidden.", "Defender: go fast, close it down!"],
     easier: "Make the square bigger and allow three touches.",
     harder: "Two-touch only, then one-touch.",
-    diagram: "circle",
   },
 
   // ─────────────────────────────── ACTIVITIES ───────────────────────────────
@@ -283,7 +272,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Keep the ball close when a shark is near.", "Change speed to get past!", "Sharks: stay on your feet, no sliding."],
     easier: "Sharks walk, or freeze knocked-out minnows instead of turning them into sharks.",
     harder: "Minnows must cross through a cone gate in the middle.",
-    diagram: "box",
   },
   {
     slug: "gates-dribbling",
@@ -306,7 +294,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Look up for an empty gate!", "Slow down to go through, speed up after.", "Turn and find the next one."],
     easier: "Make the gates wider and allow the same gate twice.",
     harder: "Add one defender who can block a gate by standing in it.",
-    diagram: "gates",
   },
   {
     slug: "pirate-ship",
@@ -329,7 +316,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Hide the treasure with your body!", "Turn away from the pirate.", "Arrr, I'm coming for that ball!"],
     easier: "The pirate hops on one leg.",
     harder: "Add more pirates, or make the ship smaller.",
-    diagram: "box",
   },
   {
     slug: "dribble-relay",
@@ -352,7 +338,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Stop it, don't kick it to your teammate!", "Tiny touches around the cone.", "Cheer for your team!"],
     easier: "Shorter distance, any part of the foot.",
     harder: "Weave through three cones on the way out.",
-    diagram: "lanes",
   },
   {
     slug: "clean-your-room",
@@ -375,7 +360,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Use the inside of your foot to aim.", "Low and hard!", "Find the ball nobody is near."],
     easier: "Allow any kind of kick.",
     harder: "Balls must go through a cone gate on the halfway line to count.",
-    diagram: "halves",
   },
   {
     slug: "hit-the-coach",
@@ -398,7 +382,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Get close before you pass!", "Inside of the foot to aim.", "Oh no, not again!"],
     easier: "Stand still or walk.",
     harder: "Only weaker-foot passes count.",
-    diagram: "box",
   },
   {
     slug: "knock-down-the-cones",
@@ -421,7 +404,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Laces for power, inside for aim.", "Plant your other foot next to the ball.", "Look at the target, then at the ball."],
     easier: "Move the shooting line closer.",
     harder: "Weaker foot only, or must take a touch first.",
-    diagram: "targets",
   },
   {
     slug: "defend-the-castle",
@@ -444,7 +426,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Defender: stay between the ball and the castle.", "Attackers: move the ball to find a gap.", "Quick shot before the defender gets there!"],
     easier: "Make the circle bigger.",
     harder: "Two castles, one defender.",
-    diagram: "castle",
   },
   {
     slug: "steal-the-bacon",
@@ -464,10 +445,9 @@ export const DRILLS: Drill[] = [
       "Play until a goal or the ball goes out, then send them back.",
       "Call two numbers for 2v2, or \"Everyone!\" for a mad finish.",
     ],
-    coachSays: ["First to the ball, then look at the goal.", "If you don't win it, defend straight away!", "Shoot early!"],
+    coachSays: ["First to the ball, then look at the goal.", "If you don't win it, defend right away!", "Shoot early!"],
     easier: "Play to cone gates and allow hands to stop the ball as keepers.",
     harder: "Add a second ball when two numbers are called.",
-    diagram: "two-goals",
   },
   {
     slug: "one-v-one-to-line",
@@ -490,7 +470,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Attack the defender with speed!", "Use a fake: look one way, go the other.", "Defender: be patient, wait for a heavy touch."],
     easier: "Wider channel, defender starts 2 seconds late.",
     harder: "Narrower channel, attacker has 6 seconds to score.",
-    diagram: "channels",
   },
   {
     slug: "turn-and-burn",
@@ -513,7 +492,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Slow down before you turn.", "After the turn, explode away!", "Try it with your other foot."],
     easier: "Only the pull-back, walking pace.",
     harder: "Add a chasing defender who starts from the turn cone.",
-    diagram: "lanes",
   },
   {
     slug: "gates-passing",
@@ -536,7 +514,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Talk to your partner: which gate next?", "Move to get an angle.", "Pass with the inside of the foot, firm."],
     easier: "Bigger gates and more time.",
     harder: "Add two defenders who try to intercept.",
-    diagram: "gates",
   },
   {
     slug: "keep-away-4v2",
@@ -559,7 +536,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Spread out! Make the box big.", "Show for the ball. Find space.", "Defenders: work together, one goes, one covers."],
     easier: "4v1 instead of 4v2.",
     harder: "Two-touch only.",
-    diagram: "box",
   },
   {
     slug: "rondo-5v2",
@@ -582,7 +558,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Can we split them?", "Check your shoulder before the ball comes.", "Defenders: close the middle first."],
     easier: "Make the square bigger.",
     harder: "Two-touch, then one-touch.",
-    diagram: "circle",
   },
   {
     slug: "triangle-passing",
@@ -605,7 +580,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Open up your body.", "First touch sets up the next pass.", "Be on your toes before it arrives."],
     easier: "Stay at your cone, no following.",
     harder: "One-touch, and call the name of who you're passing to.",
-    diagram: "triangle",
   },
   {
     slug: "end-zone-game",
@@ -628,7 +602,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Look forward first!", "Make a run, then pass it ahead of them.", "Defenders: stay between the ball and the zone."],
     easier: "Allow a player to wait in the end zone.",
     harder: "Max three touches per player.",
-    diagram: "endzones",
   },
   {
     slug: "one-v-one-to-goal",
@@ -651,7 +624,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Attack fast before the defender gets set.", "Shoot early if you see the goal!", "Defender: slow them down, push them wide."],
     easier: "Defender starts from behind the attacker.",
     harder: "Attacker has 5 seconds to shoot.",
-    diagram: "one-goal",
   },
   {
     slug: "two-touch-finishing",
@@ -674,7 +646,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Touch it out of your feet, not straight ahead.", "Hit the corners, keep it low.", "Head over the ball."],
     easier: "Let them take as many touches as they need.",
     harder: "Add a defender who chases from behind.",
-    diagram: "one-goal",
   },
   {
     slug: "world-cup-game",
@@ -697,7 +668,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Work with your partner!", "Shoot whenever you see the goal.", "Knocked out? You're my ball collectors!"],
     easier: "Nobody gets knocked out. Just count goals.",
     harder: "Goals only count with the weaker foot.",
-    diagram: "one-goal",
   },
   {
     slug: "two-v-one-attack",
@@ -720,7 +690,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Make the defender choose.", "If the defender comes to you, pass. If not, go!", "Defender: get in the middle, delay them."],
     easier: "Defender starts 3 seconds late.",
     harder: "Add a second defender after 3 seconds (2v2).",
-    diagram: "one-goal",
   },
   {
     slug: "one-v-one-defending-channel",
@@ -743,7 +712,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Get low like a goalkeeper.", "Don't dive in! Wait for the mistake.", "Show them the sideline."],
     easier: "Attacker walks and the defender just practices the stance.",
     harder: "Defender has to win the ball, not just slow them down.",
-    diagram: "channels",
   },
 
   // ─────────────────────────────── GAMES ───────────────────────────────
@@ -768,7 +736,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Great try!", "Spread out!", "What did we practice today? Try it!"],
     easier: "Bigger goals, smaller field.",
     harder: "Smaller goals, or a touch limit.",
-    diagram: "two-goals",
   },
   {
     slug: "dribble-in-to-score",
@@ -791,7 +758,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Be brave, take them on!", "Run with the ball into space.", "Defenders: stop them getting to the line!"],
     easier: "Make the field wider.",
     harder: "Score through cone gates on the end line only.",
-    diagram: "endzones",
   },
   {
     slug: "three-pass-scrimmage",
@@ -814,7 +780,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Count them out!", "Get open, give them an option.", "Look up before you get the ball."],
     easier: "Two passes.",
     harder: "Three passes and every player must touch it.",
-    diagram: "two-goals",
   },
   {
     slug: "four-goal-game",
@@ -837,7 +802,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Where's the open goal?", "Switch it!", "Defenders: who's guarding the other goal?"],
     easier: "Bigger goals.",
     harder: "Goals only count with a pass, not a dribble.",
-    diagram: "four-goals",
   },
   {
     slug: "long-shot-bonus",
@@ -850,17 +814,16 @@ export const DRILLS: Drill[] = [
     summary: "A scrimmage where shots from outside a cone line are worth double.",
     space: "Your age group's field size",
     equipment: ["2 goals", "1 ball", "pinnies", "4 cones for shooting lines"],
-    setup: "Normal game. Mark a shooting line with cones about 15 yards from each goal.",
+    setup: "Normal game. Mark a shooting line with cones about 15 yards from each goal (10 yards at U8).",
     steps: [
       "Normal goals count as 1.",
       "Goals shot from outside the line count as 2.",
-      "Saves by the keeper count as 1 point for their team too.",
+      "Playing with goalkeepers? A save counts as 1 point for their team too.",
       "Players keep their own team's score out loud.",
     ],
     coachSays: ["See the goal? Shoot!", "Hit the target, make the keeper work.", "Follow your shot in for the rebound."],
     easier: "Move the shooting line closer.",
     harder: "Only first-time shots get the bonus.",
-    diagram: "two-goals",
   },
   {
     slug: "win-it-and-score",
@@ -883,7 +846,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Lost it? Win it back NOW!", "Closest player presses, everyone else squeezes in.", "Go forward fast after you win it."],
     easier: "Count to 15.",
     harder: "Count to 6.",
-    diagram: "two-goals",
   },
   {
     slug: "king-of-the-court",
@@ -906,7 +868,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Quick! Score first and stay on!", "Waiting team: be my ball crew!", "What's your team's plan?"],
     easier: "Fixed rotation every 2 minutes, no winners.",
     harder: "The winning team defends a smaller goal next game.",
-    diagram: "two-goals",
   },
   {
     slug: "gates-scrimmage",
@@ -929,7 +890,6 @@ export const DRILLS: Drill[] = [
     coachSays: ["Look for the open gate!", "Switch to a gate nobody's guarding.", "Defend the gate closest to the ball."],
     easier: "Wider gates.",
     harder: "Must pass through, not dribble.",
-    diagram: "gates",
   },
 ];
 

@@ -144,7 +144,7 @@ export default function Home() {
                     ))}
                   </ol>
                   <div className="mt-4 overflow-hidden rounded-xl">
-                    <DrillDiagram kind={hero.diagram} title={hero.name} />
+                    <DrillDiagram slug={hero.slug} title={hero.name} />
                   </div>
                   <p className="mt-3 rounded-lg border-2 border-dashed border-[var(--cone)] bg-[var(--cone-tint)]/60 px-3 py-2 text-sm font-bold">
                     &ldquo;{hero.coachSays[0]}&rdquo;

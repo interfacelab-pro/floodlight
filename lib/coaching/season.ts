@@ -9,7 +9,7 @@ export const SEASON: { week: number; focus: Focus; theme: string; idea: string }
   { week: 5, focus: "passing", theme: "First passes", idea: "Short passes along the ground, and moving into space to get the ball." },
   { week: 6, focus: "defending", theme: "Win it back", idea: "One player pressures the ball, the nearest teammate helps." },
   { week: 7, focus: "passing", theme: "Pass or dribble?", idea: "Space ahead? Dribble. Teammate free? Pass. Let them choose." },
-  { week: 8, focus: "fun", theme: "Favorite games week", idea: "Their favorite games, then a big match to finish." },
+  { week: 8, focus: "fun", theme: "Favorite games week", idea: "Their favorite games, then a big game to finish." },
 ];
 
 /** One short, practical tip per week. Rotates with the weekly email. */

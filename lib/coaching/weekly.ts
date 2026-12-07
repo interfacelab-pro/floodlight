@@ -145,7 +145,7 @@ export function weeklyEmailHtml(e: WeeklyEmail, unsubLink: string): string {
           </td></tr>
 
           <tr><td style="padding:20px 4px;font-size:14px;line-height:1.6;color:#56645a;">
-            Game this weekend? <a href="${BASE_URL}/playing-time" style="color:#1d5a34;font-weight:700;">Plan fair playing time</a> before kick-off.
+            Game this weekend? <a href="${BASE_URL}/playing-time" style="color:#1d5a34;font-weight:700;">Plan fair playing time</a> before kickoff.
           </td></tr>
 
           <tr><td style="padding:12px 4px 0;border-top:1px solid #ddd5c2;font-size:12px;line-height:1.6;color:#8a948c;">

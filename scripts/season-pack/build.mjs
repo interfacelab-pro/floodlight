@@ -1,4 +1,5 @@
-// Builds the Floodlight Season Pack PDFs, Etsy listing photos and an Etsy upload kit into products/season-pack/.
+// Builds the Floodlight Season Pack PDFs (full color and ink-saver), Etsy listing photos and an Etsy
+// upload kit into products/season-pack/.
 // Usage: node scripts/season-pack/build.mjs [u6 u8 u10 u12] [--no-images]
 // Needs Google Chrome (set CHROME=/path/to/chrome if it isn't in /Applications) and an internet
 // connection for the fonts. The output folder is git-ignored: these are paid products.
@@ -76,6 +77,12 @@ for (const age of ages) {
     problems++;
     console.log(`✗ ${age}: text runs off page(s) ${overflow} (page:pixels)`);
   }
+  // Every page should end at the bottom margin, not in a blank gap.
+  const short = dom.match(/data-short="([^"]*)"/)?.[1] ?? "unknown";
+  if (short !== "none") {
+    problems++;
+    console.log(`✗ ${age}: page(s) that stop short of the bottom: ${short} (page:pixels)`);
+  }
   // Drill card lines are meant to be read at a glance: each step and adjustment fits on one line.
   const wrapped = JSON.parse(
     decodeURIComponent(dom.match(/data-wrapped="([^"]*)"/)?.[1] ?? "%5B%5D"),
@@ -90,10 +97,32 @@ for (const age of ages) {
   const htmlFile = path.join(tmp, `${age}.html`);
   writeFileSync(htmlFile, r.packHtml(age));
   const pdf = path.join(out, `floodlight-${age}-season-pack.pdf`);
-  chrome(["--no-pdf-header-footer", `--print-to-pdf=${pdf}`], htmlFile);
+  // The outline flag gives the PDF bookmarks (a sidebar list of sections) in readers that show them.
+  chrome(
+    [
+      "--no-pdf-header-footer",
+      "--generate-pdf-document-outline",
+      `--print-to-pdf=${pdf}`,
+    ],
+    htmlFile,
+  );
   console.log(
     `✓ ${age}: ${pages} pages, ${(statSync(pdf).size / 1024 / 1024).toFixed(1)} MB → ${path.relative(root, pdf)}`,
   );
+
+  // 2b. The ink-saver copy: the same pages in black and white, with outlines instead of fills.
+  const inkFile = path.join(tmp, `${age}-ink.html`);
+  writeFileSync(inkFile, r.packHtml(age, false, true));
+  const inkPdf = path.join(out, `floodlight-${age}-season-pack-ink-saver.pdf`);
+  chrome(
+    [
+      "--no-pdf-header-footer",
+      "--generate-pdf-document-outline",
+      `--print-to-pdf=${inkPdf}`,
+    ],
+    inkFile,
+  );
+  console.log(`  ink-saver → ${path.relative(root, inkPdf)}`);
 
   // 3. Listing photos.
   if (!noImages) {
@@ -132,6 +161,14 @@ if (!noImages && !only.length) {
 }
 // 4. The Etsy upload kit: one folder per listing with its PDF(s), photos in upload order and listing text.
 if (!noImages && !only.length) {
+  // The bundle's ink-saver copies go in one zip, because Etsy takes at most five files per listing.
+  const inkZip = path.join(out, r.INK_ZIP);
+  rmSync(inkZip, { force: true });
+  execFileSync(
+    "zip",
+    ["-qj", inkZip, ...r.AGES.map((a) => `floodlight-${a}-season-pack-ink-saver.pdf`)],
+    { cwd: out },
+  );
   const kit = path.join(out, "etsy-upload-kit");
   rmSync(kit, { recursive: true, force: true });
   for (const l of r.etsyListings()) {

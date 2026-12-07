@@ -171,7 +171,7 @@ export function packingList(drills: Drill[], players: number): string[] {
   }
   list.push(`About ${Math.max(8, Math.ceil(cones / 4) * 4)} cones`);
 
-  if (items.some((i) => i.includes("pinnie"))) list.push(`${Math.ceil(players / 2)} pinnies (bibs)`);
+  if (items.some((i) => i.includes("pinnie"))) list.push(`${Math.ceil(players / 2)} pinnies`);
   if (items.some((i) => i.includes("goal"))) {
     list.push(items.some((i) => i.includes("4 small goals")) ? "4 small goals (or 8 cones for gates)" : "2 small goals (or cones for gates)");
   }

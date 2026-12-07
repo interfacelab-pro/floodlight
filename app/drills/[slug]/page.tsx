@@ -180,7 +180,7 @@ export default async function DrillPage({ params }: { params: Params }) {
           {/* ── Right: diagram + plan CTA, sticky on big screens ── */}
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="rounded-3xl border border-[var(--line)] bg-[var(--surface)] p-4 shadow-[0_2px_0_var(--line)]">
-              <DrillDiagram kind={d.diagram} title={d.name} className="rounded-2xl" />
+              <DrillDiagram slug={d.slug} title={d.name} className="rounded-2xl" />
               <div className="mt-3 px-1">
                 <DiagramLegend />
               </div>

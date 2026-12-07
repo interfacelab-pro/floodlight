@@ -223,7 +223,7 @@ export const GUIDES: Guide[] = [
       { title: "Locking kids into positions", body: "A nine-year-old who only plays defense never learns to attack. Rotate across the season." },
       { title: "Booting it long", body: "Long kicks win a few games at U10 and lose the skills kids need later. Encourage passing out from the keeper." },
       { title: "Talking during play", body: "Constant instructions stop kids from thinking for themselves. Save it for breaks." },
-      { title: "Forgetting the fun", body: "Skills improve fastest in games kids want to play. Keep score in activities and finish every practice with a match." },
+      { title: "Forgetting the fun", body: "Skills improve fastest in games kids want to play. Keep score in activities and finish every practice with a game." },
     ],
     faqs: [
       { q: "How long should U10 soccer practice be?", a: "Between 60 and 75 minutes. Eight- and nine-year-olds can handle a bit more, especially if most of it is games rather than standing and listening." },
