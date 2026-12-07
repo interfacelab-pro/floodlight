@@ -57,7 +57,7 @@ export const FOCUS_OPTIONS: { id: Focus; label: string; hint: string }[] = [
   { id: "passing", label: "Passing", hint: "Short passes, moving to get open" },
   { id: "shooting", label: "Shooting", hint: "Finishing and getting shots off" },
   { id: "defending", label: "Defending", hint: "Winning the ball back" },
-  { id: "fun", label: "Just have fun", hint: "A mix of their favourite games" },
+  { id: "fun", label: "Just have fun", hint: "A mix of their favorite games" },
 ];
 
 export const HUDDLE_QUESTIONS: Record<Focus, string> = {
@@ -65,7 +65,7 @@ export const HUDDLE_QUESTIONS: Record<Focus, string> = {
   passing: "When was the best time to pass instead of dribble?",
   shooting: "Where in the goal is the hardest place for a keeper to reach?",
   defending: "What did you do when an attacker ran at you?",
-  fun: "What was your favourite game today, and why?",
+  fun: "What was your favorite game today, and why?",
 };
 
 export function isAge(v: unknown): v is Age {

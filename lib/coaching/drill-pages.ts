@@ -8,7 +8,7 @@ import type { Drill, Focus, Phase } from "./types";
 
 export const PHASE_LABEL: Record<Phase, { one: string; many: string; blurb: string }> = {
   warmup: { one: "warm-up", many: "Warm-ups", blurb: "Get every kid moving with a ball in the first ten minutes." },
-  activity: { one: "skill activity", many: "Skill activities", blurb: "Short, busy games that practise one skill without anyone waiting in line." },
+  activity: { one: "skill activity", many: "Skill activities", blurb: "Short, busy games that practice one skill without anyone waiting in line." },
   game: { one: "small-sided game", many: "Games", blurb: "Real soccer with a twist, to finish practice the way kids love." },
 };
 

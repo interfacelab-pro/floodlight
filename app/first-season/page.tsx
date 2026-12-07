@@ -113,7 +113,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "How do I plan a whole youth soccer season?",
-    a: "Give each week one theme and build from simple to harder: dribbling first, then turns, shooting, passing and defending, with a fun week to start and finish. Repeat favourite games so kids get better at them. There's an 8-week plan on this page.",
+    a: "Give each week one theme and build from simple to harder: dribbling first, then turns, shooting, passing and defending, with a fun week to start and finish. Repeat favorite games so kids get better at them. There's an 8-week plan on this page.",
   },
   {
     q: "How do I handle parents who coach from the sideline?",
@@ -227,7 +227,7 @@ export default function FirstSeasonPage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <h2 className={H2}>An 8-week season plan</h2>
           <p className="mt-3 max-w-2xl text-lg text-white/80">
-            One theme a week, simple to harder. Tap a week to build that practice for your team. Repeat favourite games: kids get better at
+            One theme a week, simple to harder. Tap a week to build that practice for your team. Repeat favorite games: kids get better at
             games they already know.
           </p>
           <SeasonPlan />

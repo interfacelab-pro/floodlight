@@ -38,7 +38,7 @@ Floodlight is built for first-time coaches, usually a parent, with no coaching b
 - [Partner Passing](https://playfloodlight.com/drills/pairs-passing-warmup): Partners pass back and forth to get the first good touches in. Ages U8, U10, U12.
 - [Pass & Follow Square](https://playfloodlight.com/drills/pass-and-follow): Pass to the next cone, then run where you passed. Ages U10, U12.
 - [Moving Warm-Up](https://playfloodlight.com/drills/dynamic-warmup): Skips, side shuffles and jogs with the ball. Gets bodies ready at any age. Ages U10, U12.
-- [Juggling Challenge](https://playfloodlight.com/drills/juggling-challenge): Everyone tries to beat their own keepy-uppy record. Ages U10, U12.
+- [Juggling Challenge](https://playfloodlight.com/drills/juggling-challenge): Everyone tries to beat their own juggling record. Ages U10, U12.
 - [Rondo 4v1](https://playfloodlight.com/drills/rondo-4v1): Four players keep the ball from one defender in the middle. Ages U10, U12.
 
 ### Skill activities

@@ -26,6 +26,10 @@ import {
 import { COACH_TIPS, SEASON } from "@/lib/coaching/season";
 import { GUIDES } from "@/lib/coaching/guides";
 import type { Age, Drill } from "@/lib/coaching/types";
+import { SIDELINE, buildCheck } from "./sideline";
+
+// Stop the build if any drill is missing its short sideline wording or a line runs long.
+buildCheck();
 
 export const AGES: Age[] = ["u6", "u8", "u10", "u12"];
 
@@ -72,7 +76,7 @@ const SLOT_COLOR: Record<string, { bg: string; fg: string }> = {
   "Swap-in": { bg: "#1d5a34", fg: "#fff" },
 };
 
-/** Darker shade of each slot colour, for text on white. */
+/** Darker shade of each slot color, for text on white. */
 const SLOT_INK: Record<string, string> = {
   "Warm-up": "#b9460c",
   "Activity 1": "#2c7343",
@@ -103,7 +107,7 @@ export interface Week {
   back: Record<number, number>;
 }
 
-/** Eight practices for one age group. Each week uses fresh drills where it can; week 8 brings back their favourites. */
+/** Eight practices for one age group. Each week uses fresh drills where it can; week 8 brings back their favorites. */
 export function seasonPlans(age: Age): { weeks: Week[]; swapIns: Drill[] } {
   const length = guideFor(age).practiceLength;
   const players = ROSTER[age];
@@ -240,7 +244,7 @@ function NeedIcon({ text }: { text: string }) {
   const t = text.toLowerCase();
   const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.4 };
   let shape: ReactNode;
-  if (/yard|space|field|area|half|grid|channel/.test(t))
+  if (/yard|\byd\b|space|field|area|half|grid|channel|lane|box|triangle/.test(t))
     shape = (
       <>
         <rect x="1.5" y="3" width="13" height="10" rx="1" {...stroke} />
@@ -257,6 +261,14 @@ function NeedIcon({ text }: { text: string }) {
   else if (/cone|disc|marker/.test(t))
     shape = <path d="M8 2.5L12.5 13h-9z" {...stroke} />;
   else if (/goal|net/.test(t)) shape = <path d="M2 13V4h12v9" {...stroke} />;
+  else if (/^groups? of|players|pairs? of/.test(t))
+    shape = (
+      <>
+        <circle cx="5.5" cy="5.5" r="2.2" {...stroke} />
+        <circle cx="11" cy="5.5" r="2.2" {...stroke} />
+        <path d="M1.8 13c.4-2.6 1.8-4 3.7-4s3.3 1.4 3.7 4M8.6 11.2c.5-1.4 1.3-2.2 2.4-2.2 1.9 0 3.2 1.4 3.6 4" {...stroke} />
+      </>
+    );
   else if (/pinnie|bib|vest|shirt/.test(t))
     shape = <path d="M5 2.5l3 1.5 3-1.5 3 2.5-2 2v7H4V7L2 5z" {...stroke} />;
   else shape = <circle cx="8" cy="8" r="2.2" fill="currentColor" />;
@@ -284,6 +296,7 @@ function DrillCard({
   const color = (SLOT_COLOR[label] ?? SLOT_COLOR["Swap-in"]).bg;
   const ink = SLOT_INK[label] ?? SLOT_INK["Swap-in"];
   const timed = start != null && minutes != null;
+  const side = SIDELINE[drill.slug];
   return (
     <article
       className="drill"
@@ -302,7 +315,7 @@ function DrillCard({
             {drill.name}
             {back ? <span className="again">Back from week {back}</span> : null}
           </h3>
-          <p className="sum">{drill.summary}</p>
+          <p className="sum">{side.sum}</p>
         </div>
       </header>
       <div className="db">
@@ -310,10 +323,8 @@ function DrillCard({
           <div className="diagram">
             <DrillDiagram kind={drill.diagram} title={drill.name} />
           </div>
-          <p className="lab">Set up</p>
-          <p>{drill.setup}</p>
           <ul className="need">
-            {[drill.space, ...drill.equipment].map((e) => (
+            {side.gear.map((e) => (
               <li key={e}>
                 <NeedIcon text={e} />
                 {e}
@@ -322,26 +333,23 @@ function DrillCard({
           </ul>
         </div>
         <div className="run">
-          <p className="lab">Play</p>
           <ol className="steps">
-            {drill.steps.map((s, i) => (
+            {side.steps.map((s, i) => (
               <li key={i}>{s}</li>
             ))}
           </ol>
-          <p className="lab">Say</p>
-          <ul className="cues">
-            {drill.coachSays.slice(0, 2).map((s, i) => (
-              <li key={i}>“{s}”</li>
-            ))}
-          </ul>
           <dl className="adj">
+            <div className="say">
+              <dt>Say</dt>
+              <dd>“{side.say}”</dd>
+            </div>
             <div>
               <dt>Too hard?</dt>
-              <dd>{drill.easier}</dd>
+              <dd>{side.easier}</dd>
             </div>
             <div>
               <dt>Too easy?</dt>
-              <dd>{drill.harder}</dd>
+              <dd>{side.harder}</dd>
             </div>
           </dl>
         </div>
@@ -861,7 +869,7 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
             </div>
             <div>
               <p className="wl">How did it go?</p>
-              <Lines n={4} />
+              <Lines n={6} />
             </div>
           </div>
         </Page>
@@ -913,7 +921,7 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
           <li>
             <b>20 minutes before</b>
             <span>
-              Run a warm-up the kids already know. A favourite from practice
+              Run a warm-up the kids already know. A favorite from practice
               beats anything new.
             </span>
           </li>
@@ -1542,28 +1550,25 @@ li.check .box { width: 11pt; height: 11pt; border: 1.4px solid var(--ink); borde
 .when span + span { margin-top: 0; font-weight: 400; color: var(--muted); }
 .dh h3 { margin: 0; font-size: 15pt; line-height: 1.05; }
 .again { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); border-radius: 99pt; padding: 1pt 6pt; margin-left: 7pt; vertical-align: 3pt; white-space: nowrap; }
-.sum { color: var(--muted); margin-top: 3pt; font-size: 10pt; line-height: 1.3; }
-.db { display: grid; grid-template-columns: 2in 1fr; gap: 16pt; margin-top: 7pt; }
+.sum { color: var(--muted); margin-top: 3pt; font-size: 10.5pt; line-height: 1.3; }
+.db { display: grid; grid-template-columns: 2.95in 1fr; gap: 18pt; margin-top: 9pt; align-items: start; }
 .diagram svg { width: 100%; height: auto; display: block; border-radius: 5pt; }
-.lab { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 9.5pt; color: var(--slot-ink); margin-top: 7pt; }
-.run > .lab:first-child { margin-top: 0; }
-.setup p:not(.lab) { font-size: 9.5pt; line-height: 1.32; margin-top: 1pt; }
 ul.need { list-style: none; margin: 5pt 0 0; padding: 0; font-size: 9pt; line-height: 1.25; }
 ul.need li { display: grid; grid-template-columns: 11pt 1fr; gap: 5pt; align-items: start; margin-top: 2.5pt; }
 .ni { width: 11pt; height: 11pt; color: var(--pitch); margin-top: .5pt; }
-.setup ul.need { display: flex; flex-wrap: wrap; gap: 2pt 10pt; margin-top: 6pt; }
+.setup ul.need { display: grid; grid-template-columns: 1fr 1fr; gap: 3pt 10pt; margin-top: 7pt; font-size: 9.5pt; }
 .setup ul.need li { display: inline-flex; align-items: center; gap: 4pt; margin: 0; }
 .setup ul.need .ni { margin: 0; }
-ol.steps { list-style: none; counter-reset: s; margin: 3pt 0 0; padding: 0; }
-ol.steps li { counter-increment: s; position: relative; padding-left: 19pt; font-size: 10pt; line-height: 1.36; margin-bottom: 4pt; }
-ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 1.2pt; width: 13pt; height: 13pt; border-radius: 50%; background: var(--slot); color: #fff; font-size: 7.5pt; font-weight: 700; line-height: 13pt; text-align: center; }
-ul.cues { list-style: none; margin: 3pt 0 0; padding: 0; }
-ul.cues li { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 10.5pt; line-height: 1.22; border-left: 2.5pt solid var(--slot); padding: 1pt 0 1pt 8pt; margin-bottom: 4pt; }
-.adj { margin: 7pt 0 0; border-top: 1px solid var(--line); padding-top: 5pt; }
-.adj > div { display: grid; grid-template-columns: 0.62in 1fr; gap: 6pt; font-size: 9pt; line-height: 1.3; margin-top: 2.5pt; }
+ol.steps { list-style: none; counter-reset: s; margin: 0; padding: 0; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 23pt; font-size: 11.5pt; line-height: 1.3; margin-bottom: 7pt; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0.5pt; width: 15pt; height: 15pt; border-radius: 50%; background: var(--slot); color: #fff; font-size: 8.5pt; font-weight: 700; line-height: 15pt; text-align: center; }
+.adj { margin: 9pt 0 0; border-top: 1px solid var(--line); padding-top: 6pt; }
+.adj > div { display: grid; grid-template-columns: 0.72in 1fr; gap: 8pt; font-size: 10.5pt; line-height: 1.3; margin-top: 4pt; align-items: baseline; }
+.adj .say dd { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 12pt; line-height: 1.2; color: var(--slot-ink); }
 .adj dt { font-weight: 700; color: var(--ink); }
 .adj dd { margin: 0; color: #2d3a31; }
-.wk-foot { display: grid; grid-template-columns: 1.15fr 1.35fr 1fr; gap: 16pt; margin-top: 10pt; }
+.pb:has(> .wk-foot) { display: flex; flex-direction: column; padding-bottom: 10pt; }
+.wk-foot { display: grid; grid-template-columns: 1.15fr 1.35fr 1fr; gap: 16pt; margin-top: auto; padding-top: 12pt; }
 .wk-foot > div { border-top: 2pt solid var(--pitch); padding-top: 6pt; }
 .wk-foot p { font-size: 9pt; line-height: 1.3; }
 .wk-foot .small { font-size: 8pt; margin-top: 4pt; }
@@ -1714,7 +1719,7 @@ function backCover(): ReactNode {
 function doc(body: ReactNode, extraCss = "", check = false): string {
   const html = renderToStaticMarkup(<>{body}</>);
   const script = check
-    ? `<script>document.fonts.ready.then(()=>{const bad=[...document.querySelectorAll('.pb')].filter(b=>b.scrollHeight>b.clientHeight+1).map(b=>b.parentElement.dataset.page+':'+(b.scrollHeight-b.clientHeight));document.body.setAttribute('data-overflow',bad.join(',')||'none');document.body.setAttribute('data-pages',document.querySelectorAll('.page').length);});</script>`
+    ? `<script>document.fonts.ready.then(()=>{const bad=[...document.querySelectorAll('.pb')].filter(b=>b.scrollHeight>b.clientHeight+1).map(b=>b.parentElement.dataset.page+':'+(b.scrollHeight-b.clientHeight));document.body.setAttribute('data-overflow',bad.join(',')||'none');document.body.setAttribute('data-pages',document.querySelectorAll('.page').length);const wrap=[...document.querySelectorAll('.drill ol.steps li,.drill .adj dd')].filter(e=>e.getBoundingClientRect().height>parseFloat(getComputedStyle(e).lineHeight)*1.5).map(e=>e.textContent.trim());document.body.setAttribute('data-wrapped',encodeURIComponent(JSON.stringify([...new Set(wrap)])));});</script>`
     : "";
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Floodlight Season Pack</title><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="${FONTS}"><style>${CSS}${extraCss}</style></head><body>${html}${script}</body></html>`;
 }
@@ -2066,7 +2071,7 @@ function singleListing(age: Age, n: number): EtsyListing {
   const years = g.years.toLowerCase();
   const items = [
     `• 8 timed practices (${guide.practiceLength} minutes each), two pages per practice`,
-    "• A field diagram, setup, steps and “say this” lines for every drill",
+    "• Every drill on one card: a field drawing, 3 short steps and one line to say",
     "• An easier and a harder version of every drill",
     ...(swapIns.length
       ? [`• ${swapIns.length} swap-in games for when a drill isn't working`]

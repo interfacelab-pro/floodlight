@@ -76,6 +76,15 @@ for (const age of ages) {
     problems++;
     console.log(`✗ ${age}: text runs off page(s) ${overflow} (page:pixels)`);
   }
+  // Drill card lines are meant to be read at a glance: each step and adjustment fits on one line.
+  const wrapped = JSON.parse(
+    decodeURIComponent(dom.match(/data-wrapped="([^"]*)"/)?.[1] ?? "%5B%5D"),
+  );
+  if (wrapped.length) {
+    problems++;
+    console.log(`✗ ${age}: drill card lines that wrap onto two lines:`);
+    for (const t of wrapped) console.log(`    ${t}`);
+  }
 
   // 2. The PDF.
   const htmlFile = path.join(tmp, `${age}.html`);
