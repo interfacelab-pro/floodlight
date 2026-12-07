@@ -7,7 +7,7 @@
  * rebuild the PDFs and the Etsy listing photos into products/season-pack/.
  */
 import { renderToStaticMarkup } from "react-dom/server";
-import { Fragment, type ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import DrillDiagram from "@/components/coach/DrillDiagram";
 import { DRILLS } from "@/lib/coaching/drills";
 import { FOCUS_OPTIONS, getAgeGroup } from "@/lib/coaching/ages";
@@ -72,6 +72,15 @@ const SLOT_COLOR: Record<string, { bg: string; fg: string }> = {
   "Swap-in": { bg: "#1d5a34", fg: "#fff" },
 };
 
+/** Darker shade of each slot colour, for text on white. */
+const SLOT_INK: Record<string, string> = {
+  "Warm-up": "#b9460c",
+  "Activity 1": "#2c7343",
+  "Activity 2": "#5545c2",
+  "Game time": "#b3304f",
+  "Swap-in": "#1d5a34",
+};
+
 const PHASE_LABEL: Record<Drill["phase"], string> = {
   warmup: "Warm-up",
   activity: "Activity",
@@ -90,6 +99,8 @@ const formatLabel = (age: Age) => FORMAT_PRESETS[age].label.split(" · ")[1];
 export interface Week {
   week: (typeof SEASON)[number];
   plan: Plan;
+  /** For drills the team has played before: slot → the week it first appeared. */
+  back: Record<number, number>;
 }
 
 /** Eight practices for one age group. Each week uses fresh drills where it can; week 8 brings back their favourites. */
@@ -97,6 +108,8 @@ export function seasonPlans(age: Age): { weeks: Week[]; swapIns: Drill[] } {
   const length = guideFor(age).practiceLength;
   const players = ROSTER[age];
   const used = new Set<string>();
+  const first = new Map<string, number>(); // slug → week it first appeared
+  const last = new Map<string, number>(); // slug → week it last appeared
   const weeks = SEASON.map((wk) => {
     const input = { age, players, length, focus: wk.focus };
     const picks: string[] = [];
@@ -109,11 +122,24 @@ export function seasonPlans(age: Age): { weeks: Week[]; swapIns: Drill[] } {
         choice = [...ranked]
           .filter((d) => used.has(d.slug))
           .sort((a, b) => b.fun - a.fun)[0];
-      choice ??= ranked.find((d) => !used.has(d.slug)) ?? ranked[0];
+      // A fresh drill if there is one. If the age has run out, bring back the one
+      // played longest ago, so repeats are spread out instead of back to back.
+      choice ??=
+        ranked.find((d) => !used.has(d.slug)) ??
+        [...ranked].sort(
+          (a, b) => (last.get(a.slug) ?? 0) - (last.get(b.slug) ?? 0),
+        )[0];
       picks.push(choice.slug);
     });
-    if (wk.week !== 8) picks.forEach((s) => used.add(s));
-    return { week: wk, plan: buildPlan(input, picks) };
+    const back: Record<number, number> = {};
+    picks.forEach((slug, slot) => {
+      const seen = first.get(slug);
+      if (seen) back[slot] = seen;
+      else first.set(slug, wk.week);
+      last.set(slug, wk.week);
+      if (wk.week !== 8) used.add(slug);
+    });
+    return { week: wk, plan: buildPlan(input, picks), back };
   });
   const order = { warmup: 0, activity: 1, game: 2 };
   const swapIns = DRILLS.filter(
@@ -209,66 +235,116 @@ function Tag({ label, extra }: { label: string; extra?: string }) {
   );
 }
 
+/** Small line icons for the "you need" list, so it scans like a recipe's ingredients. */
+function NeedIcon({ text }: { text: string }) {
+  const t = text.toLowerCase();
+  const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.4 };
+  let shape: ReactNode;
+  if (/yard|space|field|area|half|grid|channel/.test(t))
+    shape = (
+      <>
+        <rect x="1.5" y="3" width="13" height="10" rx="1" {...stroke} />
+        <path d="M8 3v10" {...stroke} />
+      </>
+    );
+  else if (/ball/.test(t))
+    shape = (
+      <>
+        <circle cx="8" cy="8" r="5.6" {...stroke} />
+        <path d="M8 5.2l2.4 1.8-.9 2.8H6.5l-.9-2.8z" fill="currentColor" />
+      </>
+    );
+  else if (/cone|disc|marker/.test(t))
+    shape = <path d="M8 2.5L12.5 13h-9z" {...stroke} />;
+  else if (/goal|net/.test(t)) shape = <path d="M2 13V4h12v9" {...stroke} />;
+  else if (/pinnie|bib|vest|shirt/.test(t))
+    shape = <path d="M5 2.5l3 1.5 3-1.5 3 2.5-2 2v7H4V7L2 5z" {...stroke} />;
+  else shape = <circle cx="8" cy="8" r="2.2" fill="currentColor" />;
+  return (
+    <svg className="ni" viewBox="0 0 16 16" aria-hidden="true">
+      {shape}
+    </svg>
+  );
+}
+
 function DrillCard({
   drill,
   label,
   minutes,
   start,
+  back,
 }: {
   drill: Drill;
   label: string;
   minutes?: number;
   start?: number;
+  /** Week this drill first appeared, if the team has played it before. */
+  back?: number;
 }) {
-  const extra =
-    minutes != null
-      ? `${minutes} min${start != null ? ` · starts ${clock(start)}` : ""}`
-      : PHASE_LABEL[drill.phase];
+  const color = (SLOT_COLOR[label] ?? SLOT_COLOR["Swap-in"]).bg;
+  const ink = SLOT_INK[label] ?? SLOT_INK["Swap-in"];
+  const timed = start != null && minutes != null;
   return (
-    <article className="drill">
-      <div className="dh">
-        <Tag label={label} extra={extra} />
-        <h3>{drill.name}</h3>
-      </div>
-      <p className="sum">{drill.summary}</p>
-      <div className="db">
+    <article
+      className="drill"
+      style={{ "--slot": color, "--slot-ink": ink } as CSSProperties}
+    >
+      <header className="dh">
+        <div className="when">
+          <b className={timed ? undefined : "word"}>
+            {timed ? clock(start) : PHASE_LABEL[drill.phase]}
+          </b>
+          <span>{timed ? label : "Swap-in"}</span>
+          {timed ? <span>{minutes} min</span> : null}
+        </div>
         <div>
+          <h3>
+            {drill.name}
+            {back ? <span className="again">Back from week {back}</span> : null}
+          </h3>
+          <p className="sum">{drill.summary}</p>
+        </div>
+      </header>
+      <div className="db">
+        <div className="setup">
           <div className="diagram">
             <DrillDiagram kind={drill.diagram} title={drill.name} />
           </div>
-          <p className="meta">
-            <b>Space</b> {drill.space}
-          </p>
-          <p className="meta">
-            <b>You need</b> {drill.equipment.join(", ")}
-          </p>
+          <p className="lab">Set up</p>
+          <p>{drill.setup}</p>
+          <ul className="need">
+            {[drill.space, ...drill.equipment].map((e) => (
+              <li key={e}>
+                <NeedIcon text={e} />
+                {e}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div>
-          <p>
-            <span className="label">Set up</span> {drill.setup}
-          </p>
+        <div className="run">
+          <p className="lab">Play</p>
           <ol className="steps">
             {drill.steps.map((s, i) => (
               <li key={i}>{s}</li>
             ))}
           </ol>
-          <div className="say">
-            <span className="label">Say this</span>{" "}
-            {drill.coachSays.map((s, i) => (
-              <span key={i} className="quote">
-                “{s}”
-              </span>
+          <p className="lab">Say</p>
+          <ul className="cues">
+            {drill.coachSays.slice(0, 2).map((s, i) => (
+              <li key={i}>“{s}”</li>
             ))}
-          </div>
+          </ul>
+          <dl className="adj">
+            <div>
+              <dt>Too hard?</dt>
+              <dd>{drill.easier}</dd>
+            </div>
+            <div>
+              <dt>Too easy?</dt>
+              <dd>{drill.harder}</dd>
+            </div>
+          </dl>
         </div>
-      </div>
-      <div className="adj">
-        <p>
-          <span className="label">Too hard?</span> {drill.easier}
-        </p>
-        <p>
-          <span className="label">Too easy?</span> {drill.harder}
-        </p>
       </div>
     </article>
   );
@@ -724,15 +800,16 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
         <Page n={n} kicker={kicker} section={section}>
           <div className="wk-head">
             <div>
-              <span className="wk-num">Week {w.week.week}</span>
+              <p className="wk-num">
+                Week {w.week.week} · {focusLabel(w.week.focus)} ·{" "}
+                {w.plan.input.length} minutes
+              </p>
               <h1>{w.week.theme}</h1>
               <p className="lede">{w.week.idea}</p>
             </div>
-            <div className="chips">
-              <span>{w.plan.input.length} minutes</span>
-              <span>Focus: {focusLabel(w.week.focus)}</span>
-              <span>Date: ________</span>
-            </div>
+            <p className="date">
+              Date <i />
+            </p>
           </div>
           <Timeline plan={w.plan} />
           {blocks.slice(0, 2).map((b) => (
@@ -742,6 +819,7 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
               label={b.label}
               minutes={b.minutes}
               start={b.start}
+              back={w.back[b.slot]}
             />
           ))}
         </Page>
@@ -757,14 +835,18 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
               label={b.label}
               minutes={b.minutes}
               start={b.start}
+              back={w.back[b.slot]}
             />
           ))}
           <div className="wk-foot">
             <div>
-              <span className="label">Pack the bag</span>
-              <ul className="dots tight">
+              <p className="wl">Pack the bag</p>
+              <ul className="need">
                 {w.plan.equipment.map((e) => (
-                  <li key={e}>{e}</li>
+                  <li key={e}>
+                    <NeedIcon text={e} />
+                    {e}
+                  </li>
                 ))}
               </ul>
               <p className="small">
@@ -772,14 +854,14 @@ function packPages(age: Age): { pages: PageDef[]; weeks: Week[] } {
               </p>
             </div>
             <div>
-              <span className="label">Huddle · {huddle?.minutes} min</span>
+              <p className="wl">Huddle · {huddle?.minutes} min</p>
               <p>{huddle?.type === "break" ? huddle.note : ""}</p>
-              <span className="label mt-xs">Coach tip</span>
+              <p className="wl mt-xs">Coach tip</p>
               <p>{COACH_TIPS[(w.week.week - 1) % COACH_TIPS.length]}</p>
             </div>
             <div>
-              <span className="label">How did it go?</span>
-              <Lines n={5} />
+              <p className="wl">How did it go?</p>
+              <Lines n={4} />
             </div>
           </div>
         </Page>
@@ -1250,11 +1332,11 @@ function GameSheet({
       <div className="two mt-xs">
         <div>
           <span className="label">Half time: one thing to say</span>
-          <Lines n={2} />
+          <Lines n={4} />
         </div>
         <div>
           <span className="label">Work on at the next practice</span>
-          <Lines n={2} />
+          <Lines n={4} />
         </div>
       </div>
     </Page>
@@ -1382,14 +1464,15 @@ h3 { font-size: 11.5pt; font-weight: 800; margin-bottom: 4pt; }
 p { margin: 0; }
 .lede { font-size: 10.5pt; line-height: 1.42; color: #2d3a31; margin-top: 6pt; max-width: 6.6in; }
 .lede.intro { margin: 0 0 10pt; }
-.label { font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; font-weight: 700; color: var(--pitch); }
+.label { font-family: "Bricolage Grotesque", sans-serif; font-size: 9.5pt; font-weight: 800; color: var(--pitch); }
 .small { font-size: 8pt; color: var(--muted); margin-top: 4pt; }
 .mt { margin-top: 16pt; } .mt-s { margin-top: 12pt; } .mt-xs { margin-top: 8pt; display: block; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20pt; margin-top: 14pt; }
-ul.dots { margin: 0; padding-left: 12pt; } ul.dots li { margin: 3pt 0; } ul.dots.tight li { margin: 1pt 0; }
+ul.dots { margin: 0; padding-left: 12pt; } ul.dots li { margin: 3.5pt 0; font-size: 9.5pt; line-height: 1.38; } ul.dots.tight li { margin: 1pt 0; }
 .lines > div { border-bottom: 1px solid var(--line-strong, #c4baa2); height: 17pt; }
 .tip { background: var(--cone-tint); border-radius: 8pt; padding: 9pt 11pt; margin-top: 12pt; }
 .tip .label { color: var(--cone-deep); }
+.tip p { font-size: 9.5pt; }
 .tip p { margin-top: 2pt; }
 
 /* Start here */
@@ -1410,36 +1493,39 @@ ol.toc .t { font-weight: 700; } ol.toc .d { color: var(--muted); font-size: 8.5p
 .skip { display: flex; flex-wrap: wrap; gap: 4pt; }
 .skip span { border: 1.2px solid var(--line); border-radius: 99pt; padding: 2pt 8pt; text-decoration: line-through; text-decoration-color: var(--cone); color: var(--muted); }
 dl { margin: 0; } dt { font-weight: 700; } dd { margin: 1pt 0 0; color: #2d3a31; }
-dl.work > div { margin-bottom: 7pt; }
+dl.work > div { margin-bottom: 8pt; }
+dl.work dd, dl.mistakes dd { font-size: 9.5pt; line-height: 1.38; }
 dl.mistakes { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 20pt; }
 
 /* Season */
 table { border-collapse: collapse; width: 100%; }
 table.season { margin-top: 14pt; }
 table.season th { text-align: left; font-size: 7pt; text-transform: uppercase; letter-spacing: .09em; color: var(--muted); padding: 0 6pt 5pt; border-bottom: 1.5px solid var(--ink); }
-table.season td { padding: 8pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.season td { padding: 10pt 6pt; border-bottom: 1px solid var(--line); vertical-align: top; }
 table.season .wk { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 18pt; color: var(--pitch); width: 0.45in; line-height: 1; }
 table.season .blank { width: 0.9in; border-bottom: 1px solid var(--line); }
 table.season td b { display: block; font-size: 10pt; }
 table.season .focus { display: inline-block; margin-top: 2pt; font-size: 7pt; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--cone-deep); }
-table.season .games { display: block; margin-top: 3pt; font-size: 7.5pt; color: var(--muted); }
+table.season .games { display: block; margin-top: 3pt; font-size: 8.5pt; color: var(--muted); }
 table.season .pg { text-align: right; font-weight: 700; width: 0.4in; }
 .note-box { margin-top: 14pt; }
 
 /* Checklist */
 ul.checks { list-style: none; margin: 0; padding: 0; }
-li.check { display: grid; grid-template-columns: 13pt 1fr; gap: 6pt; margin: 4.5pt 0; }
-li.check .box { width: 10pt; height: 10pt; border: 1.4px solid var(--ink); border-radius: 2.5pt; margin-top: 1pt; }
+li.check { display: grid; grid-template-columns: 14pt 1fr; gap: 6pt; margin: 6.5pt 0; font-size: 10pt; line-height: 1.38; }
+li.check .box { width: 11pt; height: 11pt; border: 1.4px solid var(--ink); border-radius: 2.5pt; margin-top: 1pt; }
 .bag { background: #faf8f2; border: 1.2px solid var(--line); border-radius: 10pt; padding: 12pt; align-self: start; }
 
 /* Week */
 .wk-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16pt; }
-.wk-num { display: inline-block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: #fff; background: var(--pitch); border-radius: 99pt; padding: 2pt 8pt; margin-bottom: 5pt; }
+.wk-num { font-size: 9.5pt; font-weight: 700; color: var(--pitch); margin-bottom: 3pt; }
+.date { display: flex; align-items: flex-end; gap: 5pt; font-size: 9pt; font-weight: 700; color: var(--muted); margin-bottom: 2pt; }
+.date i { width: 1.1in; height: 12pt; border-bottom: 1px solid #b8ae96; }
 .wk-head h1 { font-size: 26pt; }
 .wk-head .lede { margin-top: 3pt; font-size: 10pt; }
 .chips { display: flex; flex-direction: column; gap: 3pt; align-items: flex-end; flex-shrink: 0; }
 .chips span { font-size: 8pt; font-weight: 700; border: 1.2px solid var(--line); border-radius: 99pt; padding: 2pt 8pt; white-space: nowrap; }
-.timeline { margin: 10pt 0 9pt; }
+.timeline { margin: 8pt 0 8pt; }
 .strip { display: flex; height: 24pt; border-radius: 6pt; overflow: hidden; gap: 1.5pt; }
 .blk { display: flex; flex-direction: column; justify-content: center; padding: 0 5pt; font-size: 7pt; line-height: 1.1; overflow: hidden; white-space: nowrap; }
 .blk b { font-size: 7.5pt; }
@@ -1447,30 +1533,48 @@ li.check .box { width: 10pt; height: 10pt; border: 1.4px solid var(--ink); borde
 .ticks span { overflow: visible; white-space: nowrap; }
 .ticks .end { flex: 0 0 auto; margin-left: -14pt; }
 .tl-note { font-size: 7.5pt; color: var(--muted); margin-top: 2pt; }
-.drill { border: 1.2px solid var(--line); border-radius: 10pt; padding: 9pt 12pt 9pt; break-inside: avoid; }
-.drill + .drill { margin-top: 9pt; }
-.dh { display: flex; align-items: center; gap: 8pt; }
-.dh h3 { margin: 0; font-size: 13pt; }
-.tag { display: inline-block; font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; padding: 2.5pt 7pt; border-radius: 99pt; white-space: nowrap; }
-.sum { color: var(--muted); margin-top: 3pt; font-size: 9pt; }
-.db { display: grid; grid-template-columns: 2.2in 1fr; gap: 12pt; margin-top: 7pt; }
-.diagram svg { width: 100%; height: auto; display: block; }
-.meta { font-size: 8pt; margin-top: 4pt; color: var(--muted); line-height: 1.3; }
-.meta b { color: var(--ink); font-size: 7pt; text-transform: uppercase; letter-spacing: .07em; margin-right: 2pt; }
-ol.steps { margin: 4pt 0 0; padding-left: 13pt; }
-ol.steps li { margin: 1.5pt 0; }
-.say { margin-top: 6pt; background: var(--pitch-tint); border-radius: 6pt; padding: 5pt 8pt; }
-.quote { margin-right: 6pt; }
-.adj { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt; margin-top: 7pt; padding-top: 6pt; border-top: 1px dashed var(--line); font-size: 8.5pt; }
-.wk-foot { display: grid; grid-template-columns: 1.15fr 1.3fr 1fr; gap: 14pt; margin-top: 12pt; }
-.wk-foot > div { border-top: 1.5px solid var(--ink); padding-top: 6pt; }
-.wk-foot p { margin-top: 2pt; }
-.wk-foot .lines > div { height: 15pt; }
+.drill { border: 1.2px solid var(--line); border-left: 4.5pt solid var(--slot); border-radius: 9pt; padding: 9pt 13pt 9pt 12pt; break-inside: avoid; overflow: hidden; }
+.drill + .drill { margin-top: 8pt; }
+.dh { display: grid; grid-template-columns: 0.8in 1fr; gap: 10pt; align-items: start; }
+.when b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 20pt; line-height: .95; letter-spacing: -0.03em; color: var(--slot-ink); }
+.when span { display: block; margin-top: 2pt; font-size: 8pt; font-weight: 700; line-height: 1.15; color: var(--slot-ink); }
+.when b.word { font-size: 13pt; line-height: 1.05; letter-spacing: -0.01em; padding-top: 2pt; }
+.when span + span { margin-top: 0; font-weight: 400; color: var(--muted); }
+.dh h3 { margin: 0; font-size: 15pt; line-height: 1.05; }
+.again { font-family: "Atkinson Hyperlegible", sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 0; color: var(--muted); border: 1px solid var(--line); border-radius: 99pt; padding: 1pt 6pt; margin-left: 7pt; vertical-align: 3pt; white-space: nowrap; }
+.sum { color: var(--muted); margin-top: 3pt; font-size: 10pt; line-height: 1.3; }
+.db { display: grid; grid-template-columns: 2in 1fr; gap: 16pt; margin-top: 7pt; }
+.diagram svg { width: 100%; height: auto; display: block; border-radius: 5pt; }
+.lab { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 9.5pt; color: var(--slot-ink); margin-top: 7pt; }
+.run > .lab:first-child { margin-top: 0; }
+.setup p:not(.lab) { font-size: 9.5pt; line-height: 1.32; margin-top: 1pt; }
+ul.need { list-style: none; margin: 5pt 0 0; padding: 0; font-size: 9pt; line-height: 1.25; }
+ul.need li { display: grid; grid-template-columns: 11pt 1fr; gap: 5pt; align-items: start; margin-top: 2.5pt; }
+.ni { width: 11pt; height: 11pt; color: var(--pitch); margin-top: .5pt; }
+.setup ul.need { display: flex; flex-wrap: wrap; gap: 2pt 10pt; margin-top: 6pt; }
+.setup ul.need li { display: inline-flex; align-items: center; gap: 4pt; margin: 0; }
+.setup ul.need .ni { margin: 0; }
+ol.steps { list-style: none; counter-reset: s; margin: 3pt 0 0; padding: 0; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 19pt; font-size: 10pt; line-height: 1.36; margin-bottom: 4pt; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 1.2pt; width: 13pt; height: 13pt; border-radius: 50%; background: var(--slot); color: #fff; font-size: 7.5pt; font-weight: 700; line-height: 13pt; text-align: center; }
+ul.cues { list-style: none; margin: 3pt 0 0; padding: 0; }
+ul.cues li { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 10.5pt; line-height: 1.22; border-left: 2.5pt solid var(--slot); padding: 1pt 0 1pt 8pt; margin-bottom: 4pt; }
+.adj { margin: 7pt 0 0; border-top: 1px solid var(--line); padding-top: 5pt; }
+.adj > div { display: grid; grid-template-columns: 0.62in 1fr; gap: 6pt; font-size: 9pt; line-height: 1.3; margin-top: 2.5pt; }
+.adj dt { font-weight: 700; color: var(--ink); }
+.adj dd { margin: 0; color: #2d3a31; }
+.wk-foot { display: grid; grid-template-columns: 1.15fr 1.35fr 1fr; gap: 16pt; margin-top: 10pt; }
+.wk-foot > div { border-top: 2pt solid var(--pitch); padding-top: 6pt; }
+.wk-foot p { font-size: 9pt; line-height: 1.3; }
+.wk-foot .small { font-size: 8pt; margin-top: 4pt; }
+.wl { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 10pt; color: var(--pitch); margin-bottom: 2pt; }
+.wl.mt-xs { margin-top: 7pt; }
+.wk-foot .lines > div { height: 16pt; }
 
 /* Game day */
 ol.routine { list-style: none; margin: 14pt 0 0; padding: 0; border-left: 3pt solid var(--pitch); }
-ol.routine li { display: grid; grid-template-columns: 1.5in 1fr; gap: 10pt; padding: 7pt 0 7pt 12pt; border-bottom: 1px solid var(--line); }
-ol.routine b { font-family: "Bricolage Grotesque", sans-serif; font-size: 11pt; }
+ol.routine li { display: grid; grid-template-columns: 1.5in 1fr; gap: 10pt; padding: 11pt 0 11pt 12pt; border-bottom: 1px solid var(--line); font-size: 10pt; line-height: 1.4; }
+ol.routine b { font-family: "Bricolage Grotesque", sans-serif; font-size: 12pt; }
 
 /* Rotation charts */
 .chart { margin-bottom: 14pt; break-inside: avoid; }
@@ -1498,26 +1602,26 @@ table.roster, table.sheet { margin-top: 12pt; }
 table.roster th, table.sheet th { font-size: 7pt; text-transform: uppercase; letter-spacing: .07em; color: #fff; background: var(--pitch); border-color: var(--pitch); padding: 4pt 5pt; text-align: left; }
 table.roster td, table.sheet td { height: 28pt; padding: 0 5pt; font-size: 8pt; color: var(--muted); }
 table.roster td:first-child, table.sheet td:first-child { width: 0.3in; text-align: center; font-weight: 700; color: var(--ink); }
-table.sheet td { height: 23pt; }
+table.sheet td { height: 27pt; }
 table.sheet th:nth-child(2) { width: 1.9in; }
 .goal-box { margin-top: 12pt; background: var(--cone-tint); border-radius: 8pt; padding: 8pt 11pt 4pt; }
 .goal-box .label { color: var(--cone-deep); }
 
 /* Letter */
-.letter { margin-top: 14pt; border: 1.2px solid var(--line); border-radius: 10pt; padding: 16pt 20pt; font-size: 10pt; line-height: 1.45; background: #fcfbf7; }
-.letter p { margin: 0 0 8pt; }
+.letter { margin-top: 14pt; border: 1.2px solid var(--line); border-radius: 10pt; padding: 18pt 22pt; font-size: 11pt; line-height: 1.5; background: #fcfbf7; }
+.letter p { margin: 0 0 9pt; }
 .letter ul { margin: 0 0 8pt; padding-left: 16pt; }
 
 /* What if */
-dl.whatif { display: grid; grid-template-columns: 1fr 1fr; gap: 12pt 22pt; margin-top: 16pt; }
+dl.whatif { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt 24pt; margin-top: 18pt; }
 dl.whatif > div { border-top: 1.5px solid var(--ink); padding-top: 6pt; }
-dl.whatif dt { font-family: "Bricolage Grotesque", sans-serif; font-size: 11.5pt; font-weight: 800; }
-dl.whatif dd { margin-top: 3pt; }
+dl.whatif dt { font-family: "Bricolage Grotesque", sans-serif; font-size: 12.5pt; font-weight: 800; }
+dl.whatif dd { margin-top: 4pt; font-size: 10pt; line-height: 1.42; }
 
 /* Blank plan */
 .blank-block { display: grid; grid-template-columns: 2.6in 1fr; gap: 14pt; margin-top: 12pt; padding-top: 10pt; border-top: 1.5px solid var(--ink); }
 .sketch { margin-top: 6pt; height: 1.45in; border-radius: 8pt; border: 1.4px solid #b8ae96; background: repeating-linear-gradient(90deg, #f4f8f1 0 22pt, #fff 22pt 44pt); }
-.bb-right .lines > div { height: 18pt; }
+.bb-right .lines > div { height: 16pt; }
 .bb-right .label { display: block; margin-top: 4pt; }
 
 /* Awards */
