@@ -38,11 +38,10 @@ export default async function FlyerPage() {
 
       <article className="mx-auto flex max-w-[8.5in] flex-col rounded-2xl bg-white p-6 shadow-[0_2px_0_var(--line)] print:max-w-none print:rounded-none print:p-0 print:shadow-none sm:p-14">
         <Wordmark />
-        <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)] sm:mt-8 sm:text-sm sm:tracking-[0.2em]">For volunteer coaches · U6 to U12</p>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-[2.1rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl sm:leading-[0.98]">
+        <h1 className="mt-6 sm:mt-8 font-[family-name:var(--font-display)] text-[2.1rem] font-extrabold leading-[1.02] tracking-tight sm:text-6xl sm:leading-[0.98]">
           New to coaching? Your practices are sorted.
         </h1>
-        <p className="mt-4 max-w-xl text-lg text-[var(--muted)] sm:text-xl">Free, ready-to-run soccer practice plans. No account, nothing to buy.</p>
+        <p className="mt-4 max-w-xl text-lg text-[var(--muted)] sm:text-xl">Free, ready-to-run soccer practice plans for volunteer coaches, U6 to U12. No account, nothing to buy.</p>
 
         <ul className="mt-8 grid gap-5 sm:grid-cols-2 print:grid-cols-2">
           {POINTS.map(([t, b]) => (

@@ -5,7 +5,7 @@ import { getAgeGroup } from "@/lib/coaching/ages";
 /**
  * A card linking to one age guide. Same family as ArticleCard (photo on top, then text), with the
  * age group set into the photo's corner, the way shop-by-age and by-age hubs lead with the age.
- * Ages and game format sit under it on one line, so nothing floats off to the side on a phone.
+ * Ages and game format sit on one line under the headline, so nothing floats off to the side on a phone.
  */
 export default function GuideCard({
   guide: g,
@@ -41,16 +41,16 @@ export default function GuideCard({
         </span>
       </div>
       <div className={`flex flex-1 flex-col ${compact ? "px-5 pb-5 pt-2" : "px-6 pb-6 pt-3 sm:px-8 sm:pb-8"}`}>
-        <p className="text-sm font-bold text-[var(--cone-deep)]">
-          {a.years} · Plays {a.gameFormat}
-        </p>
         <H
-          className={`mt-1.5 font-[family-name:var(--font-display)] font-extrabold leading-tight tracking-tight group-hover:underline ${
+          className={`font-[family-name:var(--font-display)] font-extrabold leading-tight tracking-tight group-hover:underline ${
             compact ? "text-xl" : "text-2xl"
           }`}
         >
           How to coach {a.label} soccer
         </H>
+        <p className="mt-1 text-sm font-semibold text-[var(--muted)]">
+          {a.years} · Plays {a.gameFormat}
+        </p>
         {!compact && <p className="mt-2 flex-1 text-[var(--muted)]">{summary}</p>}
         <span className={`font-bold text-[var(--pitch)] ${compact ? "mt-3 text-sm" : "mt-5"}`}>Read the {a.label} guide →</span>
       </div>

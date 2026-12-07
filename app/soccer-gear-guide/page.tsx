@@ -140,8 +140,7 @@ export default function GearGuidePage() {
       <JsonLd data={faqJsonLd(FAQS)} />
 
       <header className="mx-auto max-w-6xl px-4 pb-8 pt-10 sm:px-6 sm:pt-14">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Gear guide</p>
-        <h1 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+        <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
           What youth soccer players and coaches actually need.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">
@@ -240,7 +239,7 @@ export default function GearGuidePage() {
       </section>
 
       <div className="border-t border-[var(--line)] bg-[var(--surface-2)]">
-        <FaqSection faqs={FAQS} title="Gear questions parents ask." eyebrow="Questions" />
+        <FaqSection faqs={FAQS} title="Gear questions parents ask." />
       </div>
     </div>
   );

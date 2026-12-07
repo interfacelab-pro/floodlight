@@ -26,8 +26,7 @@ export default function ArticleCard({ article: a, compact = false }: { article: 
         )}
       </div>
       <div className={`flex flex-1 flex-col ${compact ? "p-5" : "p-6"}`}>
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--cone-deep)]">{a.eyebrow}</p>
-        <h3 className={`mt-2 font-[family-name:var(--font-display)] font-extrabold leading-tight tracking-tight group-hover:underline ${compact ? "text-xl" : "text-2xl"}`}>
+        <h3 className={`font-[family-name:var(--font-display)] font-extrabold leading-tight tracking-tight group-hover:underline ${compact ? "text-xl" : "text-2xl"}`}>
           {a.title}
         </h3>
         {!compact && <p className="mt-2 flex-1 text-[var(--muted)]">{a.description}</p>}

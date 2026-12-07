@@ -46,15 +46,12 @@ export default function Home() {
       <section className="paper-grain relative">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-12 pt-10 sm:px-6 md:grid-cols-[1.1fr_1fr] md:pb-24 md:pt-20">
           <div className="animate-fade-up">
-            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3 py-1 text-sm font-bold">
-              <span className="h-2 w-2 rounded-full bg-[var(--cone)]" /> For U6 to U12 volunteer coaches
-            </p>
-            <h1 className="mt-5 font-[family-name:var(--font-display)] text-[2.75rem] font-extrabold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
+            <h1 className="font-[family-name:var(--font-display)] text-[2.75rem] font-extrabold leading-[0.98] tracking-tight sm:text-6xl lg:text-7xl">
               You said yes to coaching.
               <span className="mt-2 block text-[var(--pitch)]">We&apos;ve got Tuesday&apos;s practice.</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-[var(--muted)]">
-              A timed practice with field pictures and the words to say. Ready in a minute. Free, no account.
+              A timed practice for U6 to U12, with field pictures and the words to say. Ready in a minute. Free, no account.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -110,8 +107,7 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-20">
           <div className="grid items-center gap-12 md:grid-cols-[1fr_0.9fr]">
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">How it works</p>
-              <h2 className="mt-2 font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-tight">
+              <h2 className="font-[family-name:var(--font-display)] text-4xl font-extrabold leading-tight tracking-tight">
                 From the car park to kick-off in about a minute.
               </h2>
               <ol className="mt-8 space-y-6">
@@ -221,16 +217,14 @@ export default function Home() {
               className="aspect-[3/2] w-full object-cover"
             />
             <div className="p-8 pt-6">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">First season kit</p>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight group-hover:underline">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight group-hover:underline">
               Just volunteered? Start here.
             </h2>
             <p className="mt-2 text-[var(--muted)]">A checklist, a welcome email for parents, the gear list and an 8-week plan.</p>
             </div>
           </a>
           <a href="/playing-time" className="group flex flex-col justify-end rounded-[32px] bg-[var(--pitch)] p-8 text-white transition-transform hover:-translate-y-1">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Playing time planner</p>
-            <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight group-hover:underline">
+            <h2 className="font-[family-name:var(--font-display)] text-3xl font-extrabold leading-tight tracking-tight group-hover:underline">
               Fair minutes for every kid, sorted before kick-off.
             </h2>
             <p className="mt-2 text-white/80">Type your players&apos; names. Get a sub card for game day. Keepers rotate too.</p>

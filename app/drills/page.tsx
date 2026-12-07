@@ -38,8 +38,7 @@ export default function DrillsPage() {
           sizes="(min-width: 1152px) 1152px, 100vw"
           className="mb-8 aspect-[2/1] w-full rounded-[28px] object-cover object-[50%_50%] sm:aspect-[12/5]"
         />
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Drill library</p>
-        <h1 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
+        <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
           {DRILLS.length} youth soccer drills that keep every kid moving.
         </h1>
         <p className="mt-4 max-w-2xl text-lg text-[var(--muted)]">

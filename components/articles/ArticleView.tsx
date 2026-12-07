@@ -42,20 +42,10 @@ export default function ArticleView({ article: a }: { article: Article }) {
     author: { "@type": "Organization", name: "Floodlight", url: SITE_URL },
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
-  const breadcrumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: "Coaching guides", item: `${SITE_URL}/guides` },
-      { "@type": "ListItem", position: 3, name: a.title, item: url },
-    ],
-  };
 
   return (
     <div className="paper-grain">
       <JsonLd data={articleLd} />
-      <JsonLd data={breadcrumbs} />
       <JsonLd data={faqJsonLd(a.faqs)} />
 
       {scheduled && (
@@ -70,13 +60,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
         and a contents list in the left margin on wide screens.
       */}
       <header className={`${COLUMN} pt-8 sm:pt-12`}>
-        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-[var(--muted)]">
-          <a href="/guides" className="hover:text-[var(--foreground)] hover:underline">Guides</a>
-          <span aria-hidden className="mx-2 text-[var(--line-strong)]">/</span>
-          <span>{a.eyebrow.split(" · ")[0]}</span>
-        </nav>
-        <p className="mt-6 text-[13px] font-bold uppercase tracking-[0.16em] text-[var(--cone-deep)]">{a.eyebrow}</p>
-        <h1 className="mt-3 text-balance font-[family-name:var(--font-display)] text-[34px] font-extrabold leading-[1.06] tracking-tight sm:text-[46px]">{a.title}</h1>
+        <h1 className="text-balance font-[family-name:var(--font-display)] text-[34px] font-extrabold leading-[1.06] tracking-tight sm:text-[46px]">{a.title}</h1>
 
         <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
           <div className="flex items-center gap-3">
@@ -175,8 +159,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
           <div className="sticky top-28 ml-auto mr-8 w-[208px] space-y-8 2xl:mr-12 2xl:w-[240px]">
             {toc.length > 2 && <TableOfContents items={toc} />}
             <div className="rounded-2xl bg-[var(--pitch-deep)] p-5 text-white">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-white/70">Free coaching tool</p>
-              <p className="mt-2 font-[family-name:var(--font-display)] text-lg font-extrabold leading-tight">{a.cta.title}</p>
+              <p className="font-[family-name:var(--font-display)] text-lg font-extrabold leading-tight">{a.cta.title}</p>
               <a href={a.cta.href} className="mt-4 inline-flex rounded-full bg-[var(--cone)] px-4 py-2 text-sm font-bold text-white shadow-[0_3px_0_var(--cone-deep)] transition-transform hover:-translate-y-0.5">
                 {a.cta.label} →
               </a>
@@ -221,7 +204,7 @@ export default function ArticleView({ article: a }: { article: Article }) {
         </div>
       </section>
 
-      <FaqSection faqs={a.faqs} title="Quick answers." eyebrow="Questions coaches ask" />
+      <FaqSection faqs={a.faqs} title="Quick answers." />
 
       {/* ── Keep reading ── */}
       {(relatedArticles.length > 0 || relatedGuides.length > 0) && (

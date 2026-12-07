@@ -42,8 +42,7 @@ export default async function PracticePlanPage({ searchParams }: { searchParams:
       <JsonLd data={APP_JSON_LD} />
       <JsonLd data={faqJsonLd(BUILDER_FAQ)} />
       <div className="mx-auto max-w-6xl px-4 pb-6 pt-10 sm:px-6 sm:pt-14 print:hidden">
-        <p className="text-sm font-bold uppercase tracking-[0.18em] text-[var(--cone-deep)]">Practice Plan Builder</p>
-        <h1 className="mt-2 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">
+        <h1 className="max-w-3xl font-[family-name:var(--font-display)] text-4xl font-extrabold leading-[1.02] tracking-tight sm:text-5xl">
           {initialDrills ? "Your practice is ready." : "A full practice in under a minute."}
         </h1>
         {!initialDrills && (
@@ -53,7 +52,7 @@ export default async function PracticePlanPage({ searchParams }: { searchParams:
         )}
       </div>
       <PlanBuilder key={initialDrills?.join(",") ?? "new"} initialInput={input} initialDrills={initialDrills} fromUrl={fromUrl} />
-      <FaqSection faqs={BUILDER_FAQ} title="How the practice plan builder works." eyebrow="Good to know" />
+      <FaqSection faqs={BUILDER_FAQ} title="How the practice plan builder works." />
     </div>
   );
 }
